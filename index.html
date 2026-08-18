@@ -112,74 +112,70 @@
   @media(max-width:760px){.cycle2-svg{display:none}
     .cycle2-labels{grid-template-columns:1fr;text-align:left;gap:18px}}
 
-  .flow{margin-bottom:52px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}
-  .flow-transversal{background:var(--azul-slate);color:#fff;padding:15px 22px;display:flex;
-    align-items:center;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--naranja)}
-  .flow-tag{font-size:12.5px;font-weight:700;
-    background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px}
-  .flow-desc{font-size:14px;font-weight:600}
-  .flow-stages{display:flex;align-items:stretch}
-  .flow-stage{flex:1;padding:22px 24px}
-  .flow-stage:not(:last-child){border-right:1px dashed var(--border-strong)}
-  .flow-stage-head{font-size:15px;font-weight:700;color:var(--azul);margin-bottom:12px;display:flex;align-items:center;gap:9px}
-  .flow-stage--pending .flow-stage-head{color:var(--gray-400)}
-  .flow-stage ul{list-style:none}
-  .flow-stage li{font-size:13.5px;padding:4px 0 4px 16px;position:relative}
-  .flow-stage li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;
-    border-radius:50%;background:var(--naranja)}
-  .flow-pending{color:var(--gray-400);font-style:italic}
-  .flow-pending::before{background:var(--gray-400)!important}
-  .flow-arrow{align-self:center;color:var(--gray-400);padding:0 4px;display:flex}
-  .flow-arrow .material-symbols-outlined{font-size:24px}
-  @media(max-width:680px){.flow-stages{flex-direction:column}
-    .flow-stage:not(:last-child){border-right:none;border-bottom:1px dashed var(--border-strong)}
-    .flow-arrow{transform:rotate(90deg);padding:6px 0;justify-content:center}}
+  .obj-tabs{display:flex;flex-wrap:wrap;gap:26px;border-bottom:1px solid var(--border);margin-bottom:12px}
+  .obj-tab{font-family:var(--font);font-size:13.5px;font-weight:600;color:var(--gray-400);
+    background:none;border:none;border-bottom:3px solid transparent;padding:11px 1px;margin-bottom:-1px;
+    cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:8px}
+  .obj-tab:hover{color:var(--carbon)}
+  .obj-tab.is-on{color:var(--carbon)}
+  .obj-tab-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--gray-100)}
+  .obj-tab[data-obj="todas"] .obj-tab-dot{background:conic-gradient(var(--azul) 0 120deg,var(--verde) 120deg 240deg,var(--naranja) 240deg 360deg)}
+  .obj-tab[data-obj="todas"].is-on{border-bottom-color:var(--azul)}
+  .obj-tab[data-obj="1"] .obj-tab-dot{background:var(--azul)}
+  .obj-tab[data-obj="1"].is-on{border-bottom-color:var(--azul)}
+  .obj-tab[data-obj="2"] .obj-tab-dot{background:var(--verde)}
+  .obj-tab[data-obj="2"].is-on{border-bottom-color:var(--verde)}
+  .obj-tab[data-obj="3"] .obj-tab-dot{background:var(--naranja)}
+  .obj-tab[data-obj="3"].is-on{border-bottom-color:var(--naranja)}
+  .obj-desc{font-size:14px;line-height:1.6;color:var(--gray-400);margin:20px 0 28px;max-width:70ch}
+  .obj-desc:empty{display:none;margin:0}
 
-  .toolbar{display:flex;justify-content:flex-end;margin-bottom:18px}
-  .toolbar button{font-family:var(--font);font-size:13px;font-weight:600;color:var(--azul);
-    background:transparent;border:1px solid var(--border-strong);border-radius:999px;
-    padding:8px 16px;cursor:pointer;transition:.15s}
-  .toolbar button:hover{background:var(--azul);color:#fff;border-color:var(--azul)}
-  .mom{margin-bottom:50px}
-  .mom-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
-  .mom-line{flex:none;width:4px;align-self:stretch;min-height:52px;background:var(--naranja);border-radius:4px}
-  .mom-kicker{font-size:13px;font-weight:700;color:var(--naranja)}
-  .mom-title{font-size:23px;font-weight:700;color:var(--carbon);line-height:1.15;margin:4px 0 6px}
-  .mom-desc{font-size:14px;font-weight:500;color:var(--gray-400)}
-  .mom-empty{display:flex;gap:12px;align-items:flex-start;border:1.5px dashed var(--border-strong);
-    border-radius:var(--radius);padding:22px 24px;color:var(--gray-400)}
-  .mom-empty .material-symbols-outlined{font-size:22px;margin-top:1px}
-  .mom-empty p{font-size:14px;line-height:1.55;max-width:60ch}
+  .act-index{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+  @media(max-width:820px){.act-index{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.act-index{grid-template-columns:1fr}}
+  .act-idx{display:flex;align-items:center;gap:14px;text-align:left;font-family:var(--font);
+    padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:#fff;
+    cursor:pointer;transition:.15s}
+  .act-idx:hover{border-color:var(--azul)}
+  .act-idx.is-on{border-color:var(--azul);background:var(--azul)}
+  .act-idx.is-on .act-idx-num{background:#fff;color:var(--azul)}
+  .act-idx.is-on .act-idx-title{color:#fff}
+  .act-idx.is-hidden{display:none}
+  .act-idx-num{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--gray-400);
+    width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;transition:.15s}
+  .act-idx-title{font-size:14.5px;font-weight:600;color:var(--carbon);line-height:1.3;transition:.15s}
+  .act-idx[data-obj="1"] .act-idx-num{background:var(--azul)}
+  .act-idx[data-obj="1"].is-on .act-idx-num{background:#fff;color:var(--azul)}
+  .act-idx[data-obj="2"] .act-idx-num{background:var(--verde);color:#fff}
+  .act-idx[data-obj="2"].is-on{border-color:var(--verde);background:var(--verde)}
+  .act-idx[data-obj="2"].is-on .act-idx-num{background:#fff;color:var(--carbon)}
+  .act-idx[data-obj="3"] .act-idx-num{background:var(--naranja)}
+  .act-idx[data-obj="3"].is-on{border-color:var(--naranja);background:var(--naranja)}
+  .act-idx[data-obj="3"].is-on .act-idx-num{background:#fff;color:var(--naranja)}
 
-  .act{border:1px solid var(--border);border-radius:var(--radius);background:#fff;margin-bottom:14px;
-    overflow:hidden;transition:box-shadow .2s,border-color .2s}
-  .act[open]{box-shadow:var(--shadow-azul);border-color:var(--border-strong)}
-  .act-head{list-style:none;cursor:pointer;display:flex;gap:18px;align-items:flex-start;padding:21px 24px}
-  .act-head::-webkit-details-marker{display:none}
-  .act-head:hover .act-title{color:var(--azul)}
-  .act-num{flex:none;font-size:15px;font-weight:700;color:#fff;background:var(--naranja);
-    width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-top:2px}
-  .act-headmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
-  .act-title{font-size:19px;font-weight:700;color:var(--carbon);line-height:1.2;transition:color .15s}
-  .act-badges{display:flex;flex-wrap:wrap;gap:7px}
-  .amb-badge{font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--azul);
-    border:1px solid var(--border-strong);border-radius:999px;padding:3px 10px;background:#fff}
-  .act-prop{font-size:14px;line-height:1.55;color:var(--gray-400);max-width:80ch}
-  .act[open] .act-prop{color:var(--text)}
-  .act-chev{flex:none;color:var(--azul);transition:transform .25s;margin-top:4px}
-  .act[open] .act-chev{transform:rotate(180deg)}
-  .act-body{padding:0 24px 26px 80px}
-  @media(max-width:620px){.act-body{padding:0 20px 24px}}
-  .act-when{display:flex;gap:11px;align-items:flex-start;background:var(--gray-50);
-    border-radius:8px;padding:13px 16px;margin-bottom:22px;font-size:14px;line-height:1.55}
-  .act-when .material-symbols-outlined{color:var(--azul);font-size:20px;margin-top:1px}
-  .when-label{display:block;font-size:12.5px;font-weight:700;
-    color:var(--azul);margin-bottom:2px}
+  .act-detail{border:1px solid var(--border);border-radius:var(--radius);background:#fff;
+    box-shadow:var(--shadow-azul)}
+  .act-panel{display:none;padding:30px 30px 32px}
+  .act-panel.is-on{display:block}
+  @media(max-width:620px){.act-panel{padding:24px 20px 26px}}
+  .act-panel-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px;
+    padding-bottom:24px;border-bottom:1px solid var(--border)}
+  .act-panel-num{flex:none;font-size:16px;font-weight:700;color:#fff;background:var(--gray-400);
+    width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .act-panel-obj{font-size:12.5px;font-weight:700;color:var(--azul)}
+  .act-panel-title{font-size:22px;font-weight:700;color:var(--carbon);line-height:1.18;margin:4px 0 8px}
+  .act-panel-prop{font-size:14.5px;line-height:1.6;color:var(--text);max-width:80ch}
+  .act-panel[data-obj="1"] .act-panel-num{background:var(--azul)}
+  .act-panel[data-obj="2"] .act-panel-num{background:var(--verde);color:#fff}
+  .act-panel[data-obj="2"] .act-panel-obj{color:var(--carbon)}
+  .act-panel[data-obj="3"] .act-panel-num{background:var(--naranja)}
+  .act-panel[data-obj="3"] .act-panel-obj{color:var(--naranja)}
   .act-grid{display:grid;grid-template-columns:1fr 300px;gap:34px}
   @media(max-width:820px){.act-grid{grid-template-columns:1fr;gap:26px}}
   .minihead{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;
     color:var(--carbon);margin-bottom:16px}
   .minihead .material-symbols-outlined{font-size:19px;color:var(--naranja)}
+  .minihead--sub{margin-top:20px}
   .steps{list-style:none;display:flex;flex-direction:column;gap:14px}
   .steps li{display:flex;gap:14px;align-items:flex-start}
   .step-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gray-100);
@@ -191,7 +187,7 @@
   .tool-chip{font-size:12.5px;font-weight:500;color:var(--carbon);background:#fff;
     border:1px solid var(--border-strong);border-radius:7px;padding:7px 11px;line-height:1.3;
     display:inline-flex;align-items:center;gap:4px}
-  .tool-chip--link{color:var(--azul);font-weight:600;cursor:pointer;transition:.15s}
+  .tool-chip--link{color:var(--azul);font-weight:600;cursor:pointer;transition:.15s;text-decoration:none}
   .tool-chip--link:hover{border-color:var(--azul);background:var(--azul);color:#fff}
   .tool-chip--link .material-symbols-outlined{font-size:14px}
 
@@ -248,14 +244,7 @@
   .tool-nota .material-symbols-outlined{font-size:17px;color:var(--naranja);margin-top:1px}
   .tool-nota p{font-size:12.5px;line-height:1.55;color:var(--carbon)}
 
-  /* glosario */
-  .glos{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;border-top:1px solid var(--border)}
-  @media(max-width:760px){.glos{grid-template-columns:1fr}}
-  .glos-item{padding:16px 2px;border-bottom:1px solid var(--border)}
-  .glos-item dt{font-size:14.5px;font-weight:700;color:var(--carbon);margin-bottom:3px}
-  .glos-item dd{font-size:13.5px;line-height:1.6}
-
-  footer{background:#2A2B30;color:rgba(255,255,255,.78)}
+  footer{background:#7A80A3;color:rgba(255,255,255,.78)}
   .foot-inner{max-width:var(--maxw);margin:0 auto;padding:56px 28px 34px;display:flex;
     gap:48px;flex-wrap:wrap;align-items:flex-start}
   .foot-inner img{height:34px;width:auto;display:block}
@@ -276,10 +265,9 @@
   <div class="nav-inner">
     <a href="#top" aria-label="Huella Local"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxzdmcgaWQ9IkNhcGFfMSIgZGF0YS1uYW1lPSJDYXBhIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTQ3MC45MyAzMDUuOTgiPgogIAogIDxnPgogICAgPHBhdGggZmlsbD0iIzc4QUE2RCIgZD0iTTMzMS40LDEyOC4wMmMxLjItLjI0LDEuNjgtLjk2LDIuMjktMS40Nyw2LjE1LTUuMTksMTIuNzUtOS42MywyMC41NS0xMiw3Ljc0LTIuMzUsMTUuNTctMi42MSwyMy40NC0uNzcsOC43OCwyLjA1LDE1LjIzLDcuMTcsMTkuNTQsMTUuMDMsMi45Nyw1LjQyLDQuNTQsMTEuMjcsNS4zOCwxNy4zMy43NCw1LjMuOTYsMTAuNjQuOTUsMTUuOTktLjA0LDIxLjg4LS4wMiw0My43Ni0uMDEsNjUuNjUsMCwuNTgsMCwxLjE1LDAsMS43M3EtLjAyLDIuMzEtMi4yNywyLjM0Yy0uMDgsMC0uMTYsMC0uMjUsMC05Ljg5LDAtMTkuNzksMC0yOS42OCwwLTIuNTgsMC0yLjQzLjE3LTIuNDMtMi40LDAtMTAuOTQsMC0yMS44OCwwLTMyLjgyLDAtMTEuNDMuMDEtMjIuODcsMC0zNC4zLDAtMy43MS0uMzQtNy4zOS0xLjQtMTAuOTctMS44Ny02LjM0LTUuNjUtOS4yLTEyLjI5LTkuMzQtNC40OC0uMS04LjY2LjkyLTEyLjQ4LDMuMjktMy4yNCwyLjAxLTYuMSw0LjQ4LTguODQsNy4xMS0uOTYuOTItMSwxLjk3LTEsMy4xNC4wMSwyMy4yOC4wMiw0Ni41Ni4wMiw2OS44NCwwLDEuNTYuMDIsMy4xMy0uMDIsNC42OS0uMDQsMS43MS0uMDYsMS43NS0xLjg0LDEuNzYtMTAuMjIuMDItMjAuNDUuMDItMzAuNjcsMC0xLjgxLDAtMS44NC0uMDUtMS44NS0yLjAzLS4wMi02LjY2LS4wMy0xMy4zMy0uMDMtMTkuOTksMC00NSwwLTkwLDAtMTM0Ljk5LDAtMS44MS0uMDctMy42Mi0uMDktNS40My0uMDItMS43Ni4wMi0xLjgxLDEuNzUtMS44NiwxLjA3LS4wMywyLjE0LDAsMy4yMiwwLDkuMDcsMCwxOC4xNC0uMDEsMjcuMjEsMCwyLjI4LDAsMi4zLjAzLDIuMywyLjM0LDAsMTIuMTcuMDIsMjQuMzUtLjA0LDM2LjUyLS4wMyw2LjM0LS44OCwxMi42My0xLjIzLDE4Ljk1LS4wNC44Mi0uMTUsMS42My0uMjUsMi42N1oiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik01MDQuMzMsMjE1LjQ2Yy0uOTEsMS0xLjc5LDEuOTctMi42NiwyLjk0LTMuNiw0LTcuNjMsNy41My0xMi4yOCwxMC4yNi0xMC41Nyw2LjIyLTIxLjg4LDcuNDUtMzMuNjIsNC4zMi05LTIuNC0xNS4xOS04LjI3LTE5LjE1LTE2LjU5LTIuODMtNS45NS00LjE2LTEyLjI4LTQuODEtMTguNzgtLjQ5LTQuOTItLjU5LTkuODUtLjU4LTE0Ljc5LjAyLTIxLjE0LDAtNDIuMjgsMC02My40MiwwLS41OCwwLTEuMTUsMC0xLjczLjAyLTIuMzEuMDItMi4zMywyLjI3LTIuMzMsNy41LDAsMTUsMCwyMi41MSwwLDIuNTYsMCw1LjExLS4wMSw3LjY3LDAsMi4yNC4wMSwyLjI1LjAzLDIuMjUsMi4zNSwwLDE1LjE0LDAsMzAuMjcsMCw0NS40MSwwLDcuMjQtLjAyLDE0LjQ4LDAsMjEuNzIsMCwzLjguMzcsNy41NiwxLjQ3LDExLjIxLDEuODEsNi4wMiw1LjQ0LDguNzYsMTEuNzEsOS4wOSw2LjE5LjMyLDExLjUxLTEuNjEsMTYtNS44NC40OC0uNDUuOTUtLjkxLDEuNDEtMS4zOXE0LjUzLTQuNzcsNC41Mi0xMS4zYzAtMjIuNywwLTQ1LjQxLDAtNjguMTEsMC0uNDEsMC0uODIsMC0xLjIzLjA2LTEuODUuMDYtMS44OSwxLjk4LTEuODksMTAuMjItLjAxLDIwLjQ1LS4wMSwzMC42NywwLDIsMCwyLjAzLjA0LDIuMDQsMi4wOS4wMSw5LjMsMCwxOC41OSwwLDI3Ljg5LDAsMjcuOCwwLDU1LjYxLS4wMSw4My40MSwwLDMuMzQuNDYsMy4wOC0yLjk4LDMuMDktNy42Ny4wMS0xNS4zMywwLTIzLDAtMi4zOCwwLTIuMzYtLjAyLTIuNzItMi4zOS0uNjQtNC4yMy0xLjMxLTguNDUtMS45Ny0xMi42Ny0uMDYtLjM5LS4wMi0uODMtLjczLTEuMzFaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjNzhBQTZEIiBkPSJNODg1Ljc1LDIxOS43MWMtMS4zNS40NS0yLjA3LDEuMzgtMi45NCwyLjA5LTUuNjcsNC42MS0xMS43Niw4LjQ1LTE4Ljc4LDEwLjctNy41NiwyLjQyLTE1LjIsMi44Mi0yMi44OS43NS0xMC44OS0yLjkzLTE4LjM0LTkuOC0yMi4zMi0yMC4yNC0zLjA0LTcuOTktMy4yOC0xNi4yNC0uODMtMjQuNDYsMi40Mi04LjE0LDcuNzctMTQsMTQuODgtMTguMzcsNy4wOS00LjM2LDE0Ljg2LTcuMDIsMjIuOS04Ljk5LDcuNzctMS45LDE1LjY1LTMuMjEsMjMuNi00LjA0LjQxLS4wNC44MS0uMTQsMS4yMi0uMTcsMS4xNC0uMDksMS41My0uNjIsMS4zNi0xLjc5LTEuMTItNy40NS00LjUyLTEzLjY2LTE0LjUyLTE0Ljg2LTYuMzEtLjc1LTEyLjMuNDMtMTguMTksMi40Ny01LjE1LDEuNzgtMTAuMDEsNC4yMi0xNC43NSw2Ljg5LTEuNjQuOTItMS42OC45MS0yLjU3LS43NC0zLjM1LTYuMTQtNi42Ny0xMi4yOS0xMC4wMS0xOC40My0xLjQtMi41OC0xLjQyLTIuNiwxLjAyLTQuMDQsNi44NC00LjAyLDE0LjAzLTcuMjQsMjEuNTUtOS43OCw4LjM2LTIuODMsMTYuOTktNC4wMywyNS43NS00LjE0LDUuNjktLjA3LDExLjM1LjU1LDE2Ljg1LDIuMiwxMi4xOSwzLjY1LDIwLjUzLDExLjQ0LDI1LjEyLDIzLjI2LDMuMzIsOC41Niw0LjQxLDE3LjUsNC40MywyNi42MS4wMywxOS4zMy4wMSwzOC42Ni4wMSw1Ny45OSwwLDIuNDcuMDIsNC45NC0uMDIsNy40LS4wMiwxLjc1LS4wNSwxLjgtMS43OCwxLjgxLTguMjQuMDItMTYuNDktLjAyLTI0LjczLjA0LTEuMzguMDEtMS44NS0uNTUtMi4wOC0xLjc2LS40OS0yLjU4LTEuMDQtNS4xNi0xLjU5LTcuNzMtLjE4LS44NS0uNDUtMS42OS0uNzEtMi42N1pNODgxLjk4LDE4OC4yNWgtLjAxYzAtMi42MywwLTUuMjYsMC03Ljg5LDAtMi43Mi0uMDItMi43NC0yLjc5LTIuMy0zLjU4LjU2LTcuMTMsMS4yNy0xMC42MywyLjIxLTQuNjQsMS4yNC05LjEzLDIuODQtMTMuMDYsNS42OC0zLjk0LDIuODQtNi4wNSw2LjU1LTUuNzcsMTEuNTcuMjYsNC41NCwyLjQ2LDcuNzksNi43Nyw5LjMsMy42OCwxLjI4LDcuNDcsMS4yNywxMS4yMi40NSw1LjU0LTEuMjIsOS42NC00LjgxLDEzLjYtOC41OS42Ny0uNjQuNy0xLjQzLjY5LTIuMjctLjAyLTIuNzEsMC01LjQzLDAtOC4xNFoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik02MjcuNTQsMTgzLjU3Yy0xMC43MiwwLTIxLjQzLDAtMzIuMTUsMC0yLjkyLDAtMi45NS4wMy0yLjE5LDIuODEuMzksMS40Mi44NCwyLjg0LDEuMzcsNC4yMiwzLjcsOS41OSwxMC44NCwxNS4wOSwyMC44MSwxNi45NCwxMC42NywxLjk3LDIwLjYxLS40MiwzMC4wMi01LjUxcTIuNTctMS4zOSwzLjkxLDEuMDRjMy4wNiw1LjU1LDYuMSwxMS4xLDkuMTYsMTYuNjUuODUsMS41NSwxLjMxLDEuNTEtLjc0LDIuODMtNy44NCw1LjA2LTE2LjM2LDguNDgtMjUuNDYsMTAuNDQtMTIuMjgsMi42NC0yNC40MywyLjE1LTM2LjI4LTIuMTMtMTYuNjUtNi4wMy0yNy44OS0xNy41NS0zMy4zNS0zNC4zMS01LjMyLTE2LjMzLTUuMTktMzIuODEsMS4zLTQ4Ljc5LDcuNC0xOC4yMSwyMC43NC0zMC4wMyw0MC4yMy0zNC4xMywxMC45OS0yLjMxLDIxLjgzLTEuMTYsMzIuMTYsMy40Nyw5LjY2LDQuMzMsMTYuNDUsMTEuNjEsMjEuMDYsMjEuMDEsMy40MSw2Ljk2LDUuMTEsMTQuMzcsNS45MywyMi4wMy43NCw2LjkxLjQxLDEzLjgtLjUsMjAuNjctLjA0LjMzLS4wNy42Ni0uMTMuOTgtLjM3LDEuNzUtLjUzLDEuODgtMi4yNywxLjg4LTEwLjk2LDAtMjEuOTMsMC0zMi44OSwwLDAtLjAzLDAtLjA1LDAtLjA4Wk01OTIuNDksMTYwLjc2YzEuMDQsMCwxLjg1LDAsMi42NiwwLDcsMCwxNCwwLDIxLjAxLDAsNS4zNSwwLDEwLjcxLjAxLDE2LjA2LDAsMS44LDAsMS44Ni0uMDUsMS44NC0xLjc1LS4wNi00LjM1LTEuMDItOC40OC0zLjI3LTEyLjI0LTIuMDMtMy4zOS01LjAxLTUuNi04Ljc2LTYuODItMy41My0xLjE0LTcuMTUtMS4xOS0xMC43Ni0uNy0xMS44MiwxLjYtMTguMSwxMi41OS0xOC43OCwyMS41MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik03NTQuNjIsMTM1Ljk5YzAtMjEuMy0uMDEtNDIuNi4wMy02My45MSwwLTEuNDMtLjgyLTMuMjEuMzItNC4yNC45OS0uODksMi42OS0uMyw0LjA3LS4zLDkuMDctLjAyLDE4LjE0LDAsMjcuMiwwLC42NiwwLDEuMzIuMDIsMS45OC4wMy44MiwwLDEuMTkuNDIsMS4xOCwxLjIyLS4wMS43NCwwLDEuNDgsMCwyLjIyLDAsNDIuMDMsMCw4NC4wNiwwLDEyNi4wOSwwLDEuNzMsMCwzLjQ1LjYxLDUuMTEuOTQsMi41NywzLjIxLDQuNDksNi4xOCw0LjM3LDMuNjYtLjE0LDMuNjItLjAxLDQuMTksMy42OSwxLDYuNSwyLjA2LDEyLjk5LDMuMSwxOS40OC4zMiwxLjk2LjM1LDIuMDEtMS41MiwyLjYxLTYuMTIsMS45Ny0xMi40MSwyLjQ1LTE4LjgsMi4wNi00LjgzLS4zLTkuNDQtMS4zNS0xMy43Mi0zLjY5LTUuMjktMi44OS04LjgtNy4zMi0xMS4xMS0xMi43OS0yLjA3LTQuOTEtMy4wNS0xMC4wNi0zLjQzLTE1LjMzLS4zOC01LjI1LS4yNy0xMC41Mi0uMjctMTUuNzktLjAzLTE2Ljk0LS4wMS0zMy44OS0uMDEtNTAuODNoLS4wMVoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik02ODcuNSwxMzUuNDhjMC0yMS41NCwwLTQzLjA4LDAtNjQuNjMsMC0uNjYuMDMtMS4zMiwwLTEuOTctLjA0LS45NC40LTEuMzYsMS4zMy0xLjMzLjMzLjAxLjY2LDAsLjk5LDAsOS45NywwLDE5Ljk0LDAsMjkuOTEuMDEuNDEsMCwuODIuMDIsMS4yNC4wMy44MywwLDEuMTcuNDUsMS4xNSwxLjI1LS4wMS43NCwwLDEuNDgsMCwyLjIyLDAsNDEuNzcsMCw4My41NCwwLDEyNS4zMSwwLDEuODEtLjAzLDMuNjIuNTcsNS4zNywxLjAyLDIuOTcsMi44Myw1LjE1LDYuNzUsNC44NywzLjI2LS4yMywzLjE5LS4wNywzLjcsMy4yNiwxLjAxLDYuNTgsMi4xMSwxMy4xNCwzLjE5LDE5LjcxLjM1LDIuMTQuNCwyLjItMS42MSwyLjgyLTguNzgsMi43MS0xNy42OCwzLjExLTI2LjU3Ljc3LTcuNTktMi0xMy4wNS02Ljc1LTE2LjQxLTEzLjg4LTIuNzEtNS43Ni0zLjctMTEuODktNC4xMS0xOC4xNi0uMTItMS44LS4xMy0zLjYyLS4xMy01LjQyLDAtMjAuMDYsMC00MC4xMiwwLTYwLjE5WiI+PC9wYXRoPgogIDwvZz4KICA8Zz4KICAgIDxwYXRoIGZpbGw9IiNCOEJENTciIGQ9Ik0yMzQuNCwyMjIuNDFjLTEwLjMtOS40OC0xOC4wOS0yMC40My0yMS40Ni0zNC4xOS0xLjY3LTYuODEtMi41Mi0xMy43NC0zLjQ2LTIwLjY2LTEuNDItMTAuNDMtMy4xMy0yMC44LTYuNTgtMzAuODEtNC43Mi0xMy43MS0xMi41LTI1LjI3LTIzLjg3LTM0LjQxLTkuNDQtNy41OS0xOS41OC0xMy45My0zMS4xLTE3Ljg5LTguNy0yLjk5LTE3LjYyLTQuNjUtMjYuODgtNC43My05Ljk4LS4wOS0xOS43NCwxLjEzLTI5LjIzLDQuMTUtMTMuMjcsNC4yMi0yNC4zMSwxMS45Ny0zMy43NywyMi4wMy03Ljg2LDguMzYtMTQuNTQsMTcuNjUtMjEuMTgsMjYuOTctNC40OSw2LjMtOC42NiwxMi44Mi0xMy43MiwxOC43LTUuNTYsNi40Ny0xMS44MSwxMi4xNS0xOS4wNCwxNi43NC0uODMuNTMtMS42NSwxLjEtMi42MSwxLjM3Qy42LDE2OS45NywwLDE2OS42MSwwLDE2OC42N2MwLTYsLjAxLTEyLC4wOS0xOCwuMDItMS4yMi45OC0yLjA2LDEuNzItMi45MiwzLjQtMy45Miw2Ljg2LTcuNzgsMTAuMjItMTEuNzMsNC4zOS01LjE1LDcuODItMTAuOTksMTEuNzEtMTYuNSw3LjAzLTkuOTcsMTQuNDYtMTkuNjEsMjMuMzUtMjguMDMsMTQuODktMTQuMTEsMzIuMDMtMjQuMTIsNTIuMzItMjguMjgsMTAuNDItMi4xNCwyMC45MS0yLjM1LDMxLjQ3LS44OSwxNi4yMiwyLjI0LDMxLjM0LDcuNjEsNDUuNDIsMTUuODMsMjMuNjQsMTMuOCwzOC45LDM0LjAyLDQ1Ljk5LDYwLjQxLDIuNjEsOS43MSw0LjEzLDE5LjYxLDUuNDcsMjkuNTUuNjYsNC44OSwxLjMzLDkuNzcsMi4zMSwxNC42MSwxLjI4LDYuMzMsNC4wMiwxMS45Nyw3LjkzLDE3LjA3LjYuNzgsMS4yMiwxLjU2LDEuNzUsMi4zOC43NCwxLjE2LDEuMDEsMi40LjU0LDMuNzYtMS44LDUuMjktMy41OSwxMC41OC01LjQsMTUuODctLjA3LjItLjI5LjM2LS41Mi42MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNCOEJENTciIGQ9Ik00My4yMywyNjguOTJjMS42OS0uOTMsMy4zOS0xLjg5LDUuMTItMi44LDEwLjItNS4zOSwyMC4yLTExLjEzLDI5LjU3LTE3Ljg5LDIzLjg3LTE3LjIzLDQyLjQyLTM5LjA2LDU2LjM5LTY0Ljg2LDItMy42OSw0LTcuMzgsNS42NS0xMS4yNCw1LjcxLTEzLjI5LTEuOTctMjcuNzUtMTYuMjMtMzAuNC01LjQtMS0xMC41LS4wMi0xNS4xLDMuMS00LjE5LDIuODUtNy4yOSw2LjYyLTkuNDcsMTEuMTctMy4yLDYuNjktNi45MSwxMy4xLTExLjA0LDE5LjI1LTEzLjY1LDIwLjM0LTMxLjM1LDM2LjI5LTUyLjc4LDQ4LjE2LTUuMTIsMi44NC0xMC4zNSw1LjQ0LTE1Ljc1LDcuNy0xLjg3Ljc5LTEuODkuNzQtMi43NC0xLjA0LTEuOTQtNC4wOS0zLjY2LTguMjctNS4zNC0xMi40Ny0uOC0yLS40Mi0xLjk0LDEuMTMtMi43NSw2Ljc5LTMuNTUsMTMuNjctNi45MiwyMC4yMy0xMC44OSwxNy43Ni0xMC43NCwzMi4wOC0yNC44OCw0Mi41NC00Mi44MywzLjAyLTUuMTksNS44NS0xMC40OCw4Ljc4LTE1LjczLDMuMzMtNS45Nyw3LjU2LTExLjE2LDEzLjE5LTE1LjEzLDguMjQtNS44MSwxNy41Mi03LjI5LDI3LjMxLTYuNCw4LjExLjczLDE1LjQxLDMuNTksMjEuNDQsOS4xNCwxMS41MiwxMC42MSwxOC43MywyOC44NCwxMC4wNiw0Ny4wMS0xMC4zMiwyMS42My0yMy4zOCw0MS4zNC00MC4wMyw1OC42Ny0xNi4xMywxNi43OS0zNC42NywzMC4zLTU1LjIzLDQxLjE2LS42NS4zNS0xLjMzLjY0LTIuMDEuOTQtMS41LjY2LTIuODkuNDYtNC4xNy0uNTUtLjUyLS40MS0xLjAzLS44Mi0xLjUxLTEuMjctMi44MS0yLjY2LTUuNjMtNS4zMS04LjQyLTgtLjU4LS41NS0xLjMyLS45OS0xLjYyLTIuMDVaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjQjhCRDU3IiBkPSJNNi43LDIwMy4yM2MtMS4zMS01LjA0LTIuNDItMTAuMTctMy40Mi0xNS4zMy0uMjUtMS4yOC4zLTIuMjMsMS4yMS0zLjA1LDEuMTEtMS4wMSwyLjQ1LTEuNjUsMy43Ni0yLjM0LDEwLjU3LTUuNTYsMjAuMy0xMi4yNywyOC41Mi0yMSw3LjMzLTcuOCwxMi45OS0xNi43NywxNy44OS0yNi4yMywyLjU4LTQuOTcsNS4yMi05Ljg5LDguNTktMTQuNCwxMC4yOC0xMy43OSwyNC4wMy0yMi4yOCw0MC42MS0yNi4zMiwxOC4wNy00LjQsMzUuMjEtMS4zOSw1MS40NCw3LjE4LDE1LjAyLDcuOTMsMjYuMDMsMTkuNjksMzIuNjQsMzUuNDEsMi44Niw2LjgsNC4yNiwxMy45OCw1LjY5LDIxLjE1LDEuODksOS41MywyLjk4LDE5LjE3LDMuOTMsMjguODIsMS4yNiwxMi43Myw2LjA5LDIzLjc4LDE1LjMzLDMyLjgyLDQuNzcsNC42Nyw5LjU3LDkuMjksMTQuNTcsMTMuNzEsMS40LDEuMjQsMS40MiwxLjI2LjUzLDIuOC0yLjQ3LDQuMjctNC45Niw4LjU0LTcuNDQsMTIuOC0uNDYuOC0uODQsMS43My0xLjk4LjY4LTcuNzctNy4xMS0xNS45OS0xMy43Ni0yMi43OC0yMS44OS0xMC42My0xMi43NS0xNS45OC0yNy4zNy0xNi40MS00My45NS0uMzMtMTIuNzMtMi40OS0yNS4yLTcuMDctMzcuMTUtMy42MS05LjQzLTguNzUtMTcuODQtMTYuODgtMjQuMi03LjM3LTUuNzctMTUuNzYtOS4xNi0yNC44Ny0xMC45Mi03LjI2LTEuNC0xNC41NC0xLjc2LTIxLjg2LS4zMS0xMC40NywyLjA3LTE5LjE0LDcuMjgtMjYuNDgsMTQuOS01LjkxLDYuMTQtOS45NywxMy40Ni0xMy43MywyMC45OC00LjE4LDguMzYtOS40MSwxNi4wMi0xNS41MiwyMy4wOS04LjA1LDkuMzEtMTcuNDcsMTYuOTctMjguMTIsMjMuMS01LjQyLDMuMTItMTAuOTYsNi4wNS0xNi40NSw5LjA2LS40OS4yNy0uOTQuNjctMS43LjU3WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0I4QkQ1NyIgZD0iTTI0NC40MiwxODMuNzljLTIuNjItMTIuNTgtNS4xMy0yNC44MS03LjczLTM3LjAyLTEuOTgtOS4zMy00LjAxLTE4LjY2LTcuMTEtMjcuNjktNS41Ny0xNi4yMy0xNS4yMy0yOS42OS0yOC44LTQwLjE2LTE1LjExLTExLjY2LTMxLjY0LTIwLjc3LTUwLjEyLTI2LjA1LTEwLjM5LTIuOTctMjAuOTktNC4wNy0zMS43Ny0zLjkyLTE2LjM5LjIzLTMyLjMsMi44OC00Ny41LDkuMi0xNi42Nyw2LjkzLTMwLjY0LDE3LjU3LTQyLjU1LDMxLjAyLTUuNTgsNi4zLTEwLjU2LDEzLjA1LTE1LjA5LDIwLjEzLTMuNDIsNS4zNC03LjE5LDEwLjQzLTEwLjg2LDE1LjYtLjIzLjMzLS41MS42Mi0uNzUuOTItLjY5LS4xNC0uNS0uNjMtLjQ1LS45NywxLjMtOS4xMSwyLjYtMTguMjMsNS40Ny0yNy4wMywzLjI4LTEwLjA2LDguMjYtMTkuMTYsMTUuMzYtMjcuMDUsNC41OS01LjExLDkuOTQtOS4zNywxNS40Mi0xMy40NiwxNy4wMS0xMi42OCwzNS45Ny0yMC44OSw1Ni45My0yNC4yOSwyOS45OC00Ljg2LDU4LjgtMS4xMyw4Ni4xNywxMi4yNSwxNC4zOSw3LjA0LDI3LjIsMTYuMzYsMzkuMDMsMjcuMTIsNi4zOSw1LjgxLDEyLjA0LDEyLjE2LDE2LjIzLDE5Ljc0LDQuODcsOC44Miw3Ljc4LDE4LjI5LDkuMjQsMjguMjEsMi4yNywxNS4zNCwyLjkxLDMwLjc3LDEuODksNDYuMjUtLjMsNC41OS0uOTEsOS4xNi0xLjQ2LDEzLjczLS4xNCwxLjE2LS4yOCwyLjQzLTEuNTUsMy40N1oiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNCOEJENTciIGQ9Ik0yMTAuOTMsMjYyLjE1Yy0xLjIxLDEuNzMtMi43NSwzLjIyLTQuMTgsNC43OS0yLjE2LDIuMzctNC4zMiw0Ljc1LTYuNDksNy4xMi0xLjE3LDEuMjgtMS4yNCwxLjM0LTIuNTIuMjUtMy41Ny0zLjA0LTcuMS02LjE0LTEwLjYzLTkuMjMtNS4zOC00LjczLTEwLjc0LTkuNDgtMTYuMTItMTQuMjEtMS44LTEuNTgtMy42OS0zLjAyLTUuODUtNC4xLTMuODktMS45Ni03LjYxLTEuNzEtMTEuMjIuNy0xLjQ1Ljk3LTIuNzMsMi4xMi0zLjkzLDMuMzctNy43OSw4LjA2LTE2LjA5LDE1LjU5LTI0LjgsMjIuNjItMTAuNTcsOC41NC0yMS41MywxNi41Ni0zMi43LDI0LjMtMi42OCwxLjg2LTUuMzgsMi4xNC04LjM1LjYtNC44OS0yLjUzLTkuODQtNC45NC0xNC43NC03LjM4LS4wMi0uOS43LS45MiwxLjE0LTEuMTgsMjMuMjgtMTMuNDEsNDQuNS0yOS40LDYyLjM2LTQ5LjU5LDkuMTMtMTAuMzMsMTcuMjQtMjEuMzksMjMuNi0zMy42NywxLjA2LTIuMDQsMi4xOC00LjA2LDMuMzYtNi4wNC42My0xLjA2LDEuMzItMi4xMSwyLjE2LTIuOTksMi4zMi0yLjQ1LDQuOTItMS45NCw2LjE2LDEuMTcuMy43Ni41MiwxLjU2LjY4LDIuMzcsMy40OCwxNy43NywxMi4zMywzMi41OSwyNC44OSw0NS40LDQuNzksNC44OSwxMC4wMSw5LjI5LDE1LjIsMTMuNzQuNjcuNTgsMS41LDEuMDIsMS45OSwxLjk2WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0I4QkQ1NyIgZD0iTTM1LjUzLDQzLjdjMTEuMjgtMTQuMzYsMjQuOTQtMjUuNjUsNDAuODMtMzQuMzVDODYuMzgsMy44Niw5Ny4xMiwxLjEyLDEwOC40My4zMWMxMy45OC0xLjAxLDI3Ljc4LjYxLDQxLjU5LDIuNTMsMTQuODcsMi4wNywyNy4zNyw4Ljk2LDM5LDE3Ljk2LDEyLjE4LDkuNDIsMjIuMjgsMjAuNzEsMzAuODcsMzMuNDEuNzIsMS4wNywxLjQ0LDIuMTQsMS42MSwzLjYzLS45Mi0uNzMtMS44NS0xLjQ2LTIuNzYtMi4yLTE1LjA5LTEyLjE5LTMxLjQ5LTIyLjE4LTQ5LjctMjkuMDMtMTMuMTEtNC45My0yNi42Ni03Ljg3LTQwLjY4LTguNjUtMjAuOTMtMS4xNy00MC45OSwyLjc0LTYwLjQ2LDEwLjE0LTEwLjcyLDQuMDctMjAuOTksOS4xLTMwLjgzLDE1LjAxLS40MS4yNC0uNzcuNjMtMS41NS42WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0I4QkQ1NyIgZD0iTTEyOC44NSwxNjMuNzZjMCwxLjI3LS42NSwyLjk1LTEuNDQsNC41OS04LjYsMTcuODItMTkuNDEsMzQuMTMtMzMuMTIsNDguNS0xMi43MywxMy4zNC0yNy4zLDI0LjIzLTQzLjM5LDMzLjE2LTMuOTYsMi4yLTcuOTgsNC4yOC0xMS45OCw2LjQtLjcyLjM4LTEuNDguNzQtMi4yNSwxLTEuOTUuNjYtMy4yLjQtNC4zNS0xLjI1LTIuNTktMy43MS01LjA1LTcuNTEtNy41Ny0xMS4yNi0uMzQtLjUxLS4yOC0uOS4yOC0xLjE5LjQ0LS4yMy44OC0uNDUsMS4zMS0uNyw3LjAzLTMuOTUsMTQuMTMtNy44LDIxLjA5LTExLjg4LDI2LjU4LTE1LjU3LDQ2Ljc4LTM3LjEyLDYwLjYyLTY0LjYxLDEuMzMtMi42NCwyLjY1LTUuMyw0LjI5LTcuNzcsMy4wMS00LjU1LDcuMDgtNS42LDExLjk2LTMuMTMsMy4xMSwxLjU3LDQuNjEsNC4wOSw0LjU2LDguMTRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjQjhCRDU3IiBkPSJNMTA1LjI0LDMwNC40Yy4yNi0xLjIxLDEuMTUtMS41OSwxLjg1LTIuMSwxMi4xOS04Ljg0LDI0LjM3LTE3LjY4LDM2LjYtMjYuNDcsMy40MS0yLjQ1LDcuMDUtNC41NiwxMC44NS02LjM1LDYuMS0yLjg4LDExLjk3LTIuNSwxNy40OSwxLjQ3LDUuNzQsNC4xMiwxMS4yNCw4LjU1LDE2LjczLDEyLjg5LS4wNi44Ni0uNzEuOTktMS4xNywxLjI3LTUuMSwzLjAyLTEwLjI1LDUuOTQtMTUuMjgsOS4wNi0yLjE4LDEuMzUtMy45OCwxLjIzLTUuOC0uNDMtLjA2LS4wNi0uMTMtLjEtLjItLjE1LTUuMTUtMy44LTcuNC0zLjkzLTEyLjc1LS41My0yLjIyLDEuNDEtNC4zNCwyLjk4LTYuNDgsNC41MS0xLjg3LDEuMzQtMy43NCwyLjY5LTUuNTYsNC4xLTMuOTEsMy4wMy04LjE3LDQuNTEtMTMuMjcsNC4yOS02LjMzLS4yNi0xMi42Ny0uNTMtMTktLjctMS4zOS0uMDQtMi43My0uMzEtNC4wMS0uODZaIj48L3BhdGg+CiAgPC9nPgogIDxnPgogICAgPHBhdGggZmlsbD0iI0UyODc1NyIgZD0iTTEwMDUuOTIsMTczLjUxYy4wNS0xMy40LDMuMDctMjUuOTksMTAuODUtMzcuMDcsMTAuMjMtMTQuNTYsMjQuNDEtMjIuNSw0Mi4yMS0yMy42NywxNi4yOS0xLjA3LDMwLjU3LDMuOTEsNDIuNDgsMTUuMTIsOC40LDcuOSwxMy42NCwxNy42OCwxNi4xNCwyOC44NywzLjM5LDE1LjE2LDIuNzksMzAuMTUtMy42MSw0NC40Ni04LjQ2LDE4LjkxLTIzLjMsMzAuMDUtNDMuNzksMzIuOC0yOS4xOSwzLjkxLTU1Ljg2LTE0LjE1LTYyLjU0LTQ0LjM0LS42Mi0yLjgxLTEuMDctNS42Ni0xLjM0LTguNTItLjI0LTIuNTQtLjI4LTUuMDktLjQxLTcuNjRaTTEwODQuMjEsMTczLjM4Yy0uMjItMy41Mi0uMzMtNy4wNi0uOTEtMTAuNTYtLjg2LTUuMTUtMi4zMS0xMC4xLTUuMjktMTQuNDctNS4xNC03LjUyLTE1LjMxLTEwLjEzLTIzLjUtNi4wOS00Ljc5LDIuMzYtNy42OCw2LjMzLTkuNzEsMTEuMDYtMi4zLDUuMzgtMy4wNiwxMS4wOC0zLjMyLDE2Ljg1LS4zNyw4LjE5LjMxLDE2LjIzLDMuNTMsMjMuOTQsMy41NSw4LjQ5LDkuNDksMTIuNTUsMTguNzMsMTIuNDUsNC40OS0uMDUsOC4zNS0xLjYzLDExLjYxLTQuNzEsMy4yNy0zLjA5LDUuMTktNi45Niw2LjUtMTEuMTgsMS43Ni01LjYzLDIuMTEtMTEuNDYsMi4zNi0xNy4zWiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0UyODc1NyIgZD0iTTEzMTQuMjIsMjE5LjQ5Yy0xLjQyLDEuMTUtMi41NSwyLjA4LTMuNywzLTcuMDUsNS42My0xNC43Niw5LjktMjMuNzcsMTEuNDYtNy4wNSwxLjIyLTE0LC43OC0yMC42Ni0xLjg3LTExLjY0LTQuNjQtMTguMTQtMTMuNTEtMjAuNDQtMjUuNTktLjk2LTUuMDUtLjg2LTEwLjE0LjItMTUuMiwyLjAyLTkuNjUsNy44OC0xNi40NCwxNi4xMi0yMS40NCw2LjkxLTQuMTgsMTQuNDctNi43MSwyMi4yNS04LjY1LDcuNzYtMS45NCwxNS42NS0zLjE4LDIzLjYtNC4wNiwyLjk4LS4zMywzLjAzLS40LDIuNS0zLjMtMS40Ni04LjAxLTYuMTQtMTIuNDUtMTQuMTgtMTMuNTItNi43My0uOS0xMy4xLjU4LTE5LjM2LDIuODUtNC42NiwxLjY5LTkuMDQsMy45OC0xMy4zOSw2LjMyLTEuOTYsMS4wNS0xLjk5LDEuMDgtMi45OC0uNzItMy40My02LjI4LTYuODQtMTIuNTctMTAuMjMtMTguODctMS4wOC0yLjAxLTEuMDQtMi4wNC45Mi0zLjE5LDEwLjEtNS44OCwyMC43My0xMC40NCwzMi4yOC0xMi42Miw5Ljg5LTEuODcsMTkuOC0yLjI1LDI5LjY4LjAyLDEzLjg3LDMuMTksMjMuMTcsMTEuNTcsMjguMSwyNC44NSwyLjI4LDYuMTUsMy4zOCwxMi41MywzLjgzLDE5LjAzLjQ0LDYuNC40OSwxMi44MS40OCwxOS4yMy0uMDQsMTcuMTEtLjAyLDM0LjIyLS4wMiw1MS4zMiwwLC41OC0uMDUsMS4xNiwwLDEuNzMuMTIsMS4yLS40MywxLjY2LTEuNTgsMS41Ni0uNDEtLjAzLS44MiwwLTEuMjQsMC03LjU4LDAtMTUuMTcuMDItMjIuNzUtLjAxLTMuMTctLjAxLTIuNzQuNTUtMy41MS0zLjAxLS41Ni0yLjU3LTEuMDYtNS4xNS0xLjYxLTcuNzItLjA4LS4zOS0uMjYtLjc2LS41NS0xLjZaTTEzMTAuNzMsMTg3Ljg2cy0uMDQsMC0uMDYsMGMwLTIuNjMuMDMtNS4yNiwwLTcuODktLjAzLTIuMjUtLjA4LTIuMzEtMi4zOS0xLjk3LTUuNTQuODMtMTEuMDIsMS45NS0xNi4zLDMuODgtMi45NSwxLjA4LTUuNzksMi4zOC04LjI3LDQuMzQtMS45NywxLjU1LTMuNiwzLjM2LTQuNiw1LjctMi45NCw2LjkxLjU0LDEzLjk3LDcuNzcsMTUuNDIsMy43NC43NSw3LjUzLjY4LDExLjIyLS42LDQuMjMtMS40Nyw3LjU4LTQuMjEsMTAuODItNy4xOCwxLjMxLTEuMiwxLjk1LTIuNTEsMS44NS00LjMyLS4xMy0yLjQ2LS4wMy00LjkzLS4wMy03LjRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRTI4NzU3IiBkPSJNMTIxNC43LDE0Ny4xOGMtMS4yMi0uOTEtMi4zMy0xLjc3LTMuNDctMi41Ny04Ljc1LTYuMDgtMjAuODEtNS4zNi0yOC44NywxLjY0LTUuNjIsNC44OC04LjU0LDExLjIxLTkuODMsMTguMzMtMS4zMSw3LjIxLTEuMTEsMTQuNDEuODUsMjEuNTEsMS4wOCwzLjkyLDIuNzksNy41NSw1LjIzLDEwLjgyLDYuNTYsOC43OCwxNi45NSwxMS42OCwyNy4zNCw4LjM4LDMuMjQtMS4wMyw2LjI0LTIuNTgsOS4wNS00LjQ3LDEuMjItLjgyLDIuNDQtMS42NiwzLjY1LTIuNDguNzIuMjguOTEuOTYsMS4yNCwxLjUxLDMuODIsNi4zNCw3LjY0LDEyLjY5LDExLjQ0LDE5LjA0LDEuMDgsMS44LDEuMDcsMS44My0uNTgsMy4xNi03LjQ4LDYuMDEtMTYuMDEsOS43MS0yNS40MiwxMS40My0xMS40NCwyLjA5LTIyLjY4LDEuMjgtMzMuNTYtMi44NS0xNC44Ni01LjY0LTI1LjI2LTE2LjAxLTMwLjgyLTMwLjc5LTYuMzctMTYuOTQtNi43NC0zNC4yLS4wNC01MS4xMSw2Ljc1LTE3LjA1LDE5LjQ5LTI4LjAzLDM3LTMzLjM2LDExLjM0LTMuNDUsMjIuODQtMy45NiwzNC4zNi0uNjQsNi4zMywxLjgzLDEyLjA0LDQuODgsMTcuMjQsOC44OSwxLjc5LDEuMzgsMS44LDEuNDQuNDYsMy4yNi00Ljg0LDYuNTUtOS43LDEzLjA5LTE0LjU2LDE5LjYyLS4xNC4xOS0uMzUuMzQtLjcuNjZaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRTI4NzU3IiBkPSJNOTgwLjM2LDEzNC4zN2MwLDIxLjE0LDAsNDIuMjgtLjAxLDYzLjQyLDAsMi4wMS4yMiwzLjkzLDEuMTksNS43MiwxLjA3LDEuOTcsMi42NywzLjA4LDQuOTgsMy4wNC4wOCwwLC4xNywwLC4yNSwwLDEuMjguMTYsMi45NC0uNjcsMy43NS4zNS43Mi45MS42MSwyLjQ5LjgyLDMuNzgsMS4wMyw2LjMzLDIuMDUsMTIuNjYsMy4wNywxOC45OC4zNCwyLjA3LjM2LDIuMDktMS42OCwyLjc3LTIuMTkuNzMtNC40NSwxLjIxLTYuNzQsMS41Mi01LjkxLjgxLTExLjgzLjk0LTE3LjcxLS4zMS0xMC4yLTIuMTctMTYuNy04LjQzLTE5Ljk5LTE4LjE3LTEuNTktNC43LTIuNDItOS41Ny0yLjU1LTE0LjUyLS4xMy00Ljg1LS4xNi05LjctLjE2LTE0LjU2LDAtMzcuMjYsMC03NC41MiwwLTExMS43OSwwLTEuNjQtLjA0LTMuMjktLjA3LTQuOTMtLjA0LTIuMTMtLjA1LTIuMTQsMi4xOC0yLjE2LDIuMTQtLjAxLDQuMjksMCw2LjQzLDAsNy42NywwLDE1LjMzLDAsMjMsLjAyLjU4LDAsMS4xNi4wMywxLjczLDAsMS4wMS0uMDQsMS41Ni4zNCwxLjUsMS40My0uMDQuNjYsMCwxLjMyLDAsMS45NywwLDIxLjE0LDAsNDIuMjgsMCw2My40MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNFMjg3NTciIGQ9Ik0xMzc0LjE1LDEzNS40OGMwLTIxLjYzLDAtNDMuMjcsMC02NC45LDAtMy4xMy0uNDMtMy4wNCwzLjA5LTMuMDQsOS40LDAsMTguOCwwLDI4LjIsMCwuNjYsMCwxLjMyLjAzLDEuOTguMDIuOS0uMDEsMS4zOS4zNSwxLjM2LDEuMzEtLjAzLjc0LDAsMS40OCwwLDIuMjIsMCw0MS42MiwwLDgzLjI1LDAsMTI0Ljg3LDAsMS44OS0uMDQsMy43OC41Niw1LjYyLDEuMDcsMy4yNiwyLjksNS4yOSw2Ljg5LDQuOTksMy4xMi0uMjMsMy4wNi0uMDcsMy41NiwzLjE2LDEuMDMsNi41OCwyLjEzLDEzLjE0LDMuMjIsMTkuNzEuMzcsMi4yMy40MywyLjMtMS43OCwyLjk3LTguODgsMi42OC0xNy44OCwzLjExLTI2LjgyLjU5LTkuMjYtMi42MS0xNC44NC05LjEtMTcuNy0xOC4wNy0xLjk3LTYuMTctMi41Ni0xMi41NS0yLjU2LTE4Ljk5LDAtMjAuMTUsMC00MC4zMSwwLTYwLjQ2WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0UyODc1NyIgZD0iTTE0NTEuMjYsMTA0LjYyYy0xMC44NCwwLTE5LjY3LTguODMtMTkuNjctMTkuNjdzOC44My0xOS42OCwxOS42Ny0xOS42OCwxOS42OCw4LjgzLDE5LjY4LDE5LjY4LTguODMsMTkuNjctMTkuNjgsMTkuNjdaTTE0NTEuMjYsNjguNDZjLTkuMDksMC0xNi40OSw3LjQtMTYuNDksMTYuNDlzNy40LDE2LjQ5LDE2LjQ5LDE2LjQ5LDE2LjQ5LTcuNCwxNi40OS0xNi40OS03LjQtMTYuNDktMTYuNDktMTYuNDlaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRTI4NzU3IiBkPSJNMTQ0NC40MSw5Mi40NnYtMTYuNDJoNi45N2MxLjc2LDAsMy4wMy4xNSwzLjgzLjQ0Ljc5LjMsMS40My44MiwxLjksMS41OC40OC43NS43MiwxLjYxLjcyLDIuNTgsMCwxLjIzLS4zNiwyLjI1LTEuMDgsMy4wNi0uNzIuOC0xLjgxLDEuMzEtMy4yNSwxLjUxLjcyLjQyLDEuMzEuODgsMS43NywxLjM4LjQ3LjUsMS4xLDEuMzksMS44OSwyLjY3bDIsMy4yaC0zLjk3bC0yLjQtMy41N2MtLjg1LTEuMjgtMS40My0yLjA4LTEuNzUtMi40MS0uMzEtLjM0LS42NC0uNTYtMS0uNjgtLjM1LS4xMi0uOTEtLjE5LTEuNjctLjE5aC0uNjd2Ni44NWgtMy4zMVpNMTQ0Ny43Miw4Mi45OWgyLjQ1YzEuNTksMCwyLjU4LS4wNywyLjk4LS4yLjM5LS4xNC43LS4zNy45My0uNy4yMi0uMzIuMzQtLjczLjM0LTEuMjMsMC0uNTUtLjE1LTEtLjQ0LTEuMzQtLjMtLjM0LS43MS0uNTUtMS4yNS0uNjUtLjI3LS4wNC0xLjA3LS4wNi0yLjQyLS4wNmgtMi41OXY0LjE2WiI+PC9wYXRoPgogIDwvZz4KPC9zdmc+" alt="Fundación Huella Local"></a>
     <nav class="nav-links">
-      <a href="#contexto">Contexto</a>
+      <a href="#contexto">Ciclo del proyecto</a>
       <a href="#actividades">Actividades</a>
       <a href="#herramientas">Herramientas</a>
-      <a href="#glosario">Glosario</a>
     </nav>
   </div>
 </header>
@@ -314,7 +302,6 @@
 <section id="contexto" class="sec-muted">
   <div class="wrap">
     <div class="sec-head">
-      <span class="overline overline--azul">Contexto</span>
       <h2>Ciclo del proyecto</h2>
       <p>Toda iniciativa de infraestructura o espacio público atraviesa cuatro etapas.</p>
     </div>
@@ -359,374 +346,345 @@
 <section id="actividades">
   <div class="wrap">
     <div class="sec-head">
-      <span class="overline overline--azul">Las actividades</span>
-      <h2>Doce actividades, ordenadas por objetivo del proceso</h2>
-      <p>Cada actividad indica su propósito, el paso a paso y las herramientas que necesita.</p>
+      <h2>Actividades</h2>
+      <p>Estas actividades ofrecen una guía práctica para conducir procesos de diseño participativo, promoviendo la colaboración y situando a las personas en el centro de cada decisión.</p>
     </div>
 
-  <div class="flow" aria-hidden="true">
-    <div class="flow-stages">
-      <div class="flow-stage">
-        <div class="flow-stage-head">Objetivo 1 · Entregar información</div>
-        <ul><li>01 · Convocar</li><li>02 · Enmarcar el proyecto</li></ul>
-      </div>
-      <div class="flow-arrow"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></div>
-      <div class="flow-stage">
-        <div class="flow-stage-head">Objetivo 2 · Levantamiento de necesidades</div>
-        <ul><li>03 · Identificación de usos y actividades</li><li>04 · Exploración del paisaje</li><li>05 · Recorrido simulado</li><li>06 · Trazado de recorridos cotidianos</li><li>07 · Funcionamiento del espacio</li></ul>
-      </div>
-      <div class="flow-arrow"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></div>
-      <div class="flow-stage">
-        <div class="flow-stage-head">Objetivo 3 · Validación y codiseño</div>
-        <ul><li>08 · Proyección de espacios</li><li>09 · Galería de referentes</li><li>10 · Elección de elementos</li><li>11 · Firmas y compromisos de cierre</li><li>12 · Validación de acuerdos</li></ul>
-      </div>
+    <div class="obj-tabs" id="actFilters" role="group" aria-label="Filtrar actividades por objetivo">
+      <button class="obj-tab is-on" data-obj="todas" data-desc="" type="button"><span class="obj-tab-dot"></span>Todas</button>
+      <button class="obj-tab" data-obj="1" data-desc="Nivelar los conocimientos en el territorio, transparentar los plazos estatales y regular las expectativas de la comunidad." type="button"><span class="obj-tab-dot"></span>Entregar información</button>
+      <button class="obj-tab" data-obj="2" data-desc="Diagnosticar de forma participativa la habitabilidad actual del territorio, detectando dinámicas de uso, problemáticas y aspiraciones locales." type="button"><span class="obj-tab-dot"></span>Levantamiento de necesidades</button>
+      <button class="obj-tab" data-obj="3" data-desc="Contrastar las propuestas de arquitectura con la comunidad, sancionar detalles específicos de mobiliario y ratificar los acuerdos espaciales de forma simbólica y formal." type="button"><span class="obj-tab-dot"></span>Validación y codiseño</button>
     </div>
-  </div>
-    <div class="toolbar"><button id="toggleAll" type="button">Expandir todo</button></div>
+    <p class="obj-desc" id="objDesc"></p>
 
-    <div class="mom" id="mom-objetivo1">
-      <div class="mom-head">
-        <div class="mom-line"></div>
-        <div class="mom-titles">
-          <span class="mom-kicker">Objetivo 1</span>
-          <h3 class="mom-title">Entregar información</h3>
-          <span class="mom-desc">Nivelar los conocimientos en el territorio, transparentar los plazos estatales y regular las expectativas de la comunidad.</span>
+    <div class="act-index" id="actIndex" role="tablist" aria-label="Índice de actividades">
+      <button class="act-idx is-on" id="act-1" type="button" role="tab" aria-selected="true" aria-controls="act-panel-1" data-act="1" data-obj="1"><span class="act-idx-num">01</span><span class="act-idx-title">Convocar</span></button>
+      <button class="act-idx" id="act-2" type="button" role="tab" aria-selected="false" aria-controls="act-panel-2" data-act="2" data-obj="1"><span class="act-idx-num">02</span><span class="act-idx-title">Enmarcar el proyecto</span></button>
+      <button class="act-idx" id="act-3" type="button" role="tab" aria-selected="false" aria-controls="act-panel-3" data-act="3" data-obj="2"><span class="act-idx-num">03</span><span class="act-idx-title">Identificación de usos y actividades</span></button>
+      <button class="act-idx" id="act-4" type="button" role="tab" aria-selected="false" aria-controls="act-panel-4" data-act="4" data-obj="2"><span class="act-idx-num">04</span><span class="act-idx-title">Exploración del paisaje</span></button>
+      <button class="act-idx" id="act-5" type="button" role="tab" aria-selected="false" aria-controls="act-panel-5" data-act="5" data-obj="2"><span class="act-idx-num">05</span><span class="act-idx-title">Recorrido simulado</span></button>
+      <button class="act-idx" id="act-6" type="button" role="tab" aria-selected="false" aria-controls="act-panel-6" data-act="6" data-obj="2"><span class="act-idx-num">06</span><span class="act-idx-title">Trazado de recorridos cotidianos</span></button>
+      <button class="act-idx" id="act-7" type="button" role="tab" aria-selected="false" aria-controls="act-panel-7" data-act="7" data-obj="2"><span class="act-idx-num">07</span><span class="act-idx-title">Funcionamiento del espacio</span></button>
+      <button class="act-idx" id="act-8" type="button" role="tab" aria-selected="false" aria-controls="act-panel-8" data-act="8" data-obj="3"><span class="act-idx-num">08</span><span class="act-idx-title">Proyección de espacios</span></button>
+      <button class="act-idx" id="act-9" type="button" role="tab" aria-selected="false" aria-controls="act-panel-9" data-act="9" data-obj="3"><span class="act-idx-num">09</span><span class="act-idx-title">Galería de referentes</span></button>
+      <button class="act-idx" id="act-10" type="button" role="tab" aria-selected="false" aria-controls="act-panel-10" data-act="10" data-obj="3"><span class="act-idx-num">10</span><span class="act-idx-title">Elección de elementos</span></button>
+      <button class="act-idx" id="act-11" type="button" role="tab" aria-selected="false" aria-controls="act-panel-11" data-act="11" data-obj="3"><span class="act-idx-num">11</span><span class="act-idx-title">Firmas y compromisos de cierre</span></button>
+      <button class="act-idx" id="act-12" type="button" role="tab" aria-selected="false" aria-controls="act-panel-12" data-act="12" data-obj="3"><span class="act-idx-num">12</span><span class="act-idx-title">Validación de acuerdos</span></button>
+    </div>
+
+    <div class="act-detail" id="actDetail">
+      <div class="act-panel is-on" id="act-panel-1" data-act="1" data-obj="1" role="tabpanel" aria-labelledby="act-1">
+        <div class="act-panel-head">
+          <span class="act-panel-num">01</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 1 · Entregar información</span>
+            <h3 class="act-panel-title">Convocar</h3>
+            <p class="act-panel-prop">Gestionar de manera anticipada la asistencia comunitaria y de actores estratégicos clave previo al desarrollo de cada encuentro participativo.</p>
+          </div>
         </div>
-      </div>
-      <div class="mom-acts">
-      <details class="act" id="act-1" name="grp-objetivo1">
-        <summary class="act-head">
-          <span class="act-num">01</span>
-          <span class="act-headmain">
-            <span class="act-title">Convocar</span>
-            <span class="act-prop">Gestionar de manera anticipada la asistencia comunitaria y de actores estratégicos clave previo al desarrollo de cada encuentro participativo.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Diseñar las piezas gráficas con los datos esenciales (qué, cuándo, dónde y para qué).</p></li>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Diseñar las piezas gráficas con los datos esenciales (qué, cuándo, dónde y para qué).</p></li>
 <li><span class="step-n">2</span><p>Identificar a los líderes sociales y actores clave indispensables para redactarles y enviarles la invitación personalizada.</p></li>
 <li><span class="step-n">3</span><p>Difundir la invitación general de manera masiva utilizando canales digitales (WhatsApp, redes sociales) y soportes físicos en puntos estratégicos del barrio.</p></li>
 <li><span class="step-n">4</span><p>Confirmar telefónica o presencialmente la asistencia de los dirigentes comunitarios en los días previos a la jornada.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Invitación general</span><span class="tool-chip">Invitación personalizada</span><span class="tool-chip">Teléfono móvil</span><span class="tool-chip">Hojas impresas</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><a class="tool-chip tool-chip--link" href="#t-invitacion-general" data-tool="t-invitacion-general">Invitación general<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a><a class="tool-chip tool-chip--link" href="#t-invitacion-personalizada" data-tool="t-invitacion-personalizada">Invitación personalizada<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Teléfono móvil</span><span class="tool-chip">Hojas impresas</span></div>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="act" id="act-2" name="grp-objetivo1">
-        <summary class="act-head">
-          <span class="act-num">02</span>
-          <span class="act-headmain">
-            <span class="act-title">Enmarcar el proyecto</span>
-            <span class="act-prop">Explicar el origen de la iniciativa, los actores involucrados, el financiamiento y los plazos de la inversión pública para regular las expectativas de tiempo de la comunidad desde el inicio.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Reunir a los participantes en un plenario o mesa de trabajo común al inicio del taller.</p></li>
+      <div class="act-panel" id="act-panel-2" data-act="2" data-obj="1" role="tabpanel" aria-labelledby="act-2">
+        <div class="act-panel-head">
+          <span class="act-panel-num">02</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 1 · Entregar información</span>
+            <h3 class="act-panel-title">Enmarcar el proyecto</h3>
+            <p class="act-panel-prop">Explicar el origen de la iniciativa, los actores involucrados, el financiamiento y los plazos de la inversión pública para regular las expectativas de tiempo de la comunidad desde el inicio.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Reunir a los participantes en un plenario o mesa de trabajo común al inicio del taller.</p></li>
 <li><span class="step-n">2</span><p>Explicar de forma visual el origen del proyecto, qué instituciones lo financian y el rol específico que tiene la fundación.</p></li>
 <li><span class="step-n">3</span><p>Detallar de manera sencilla el ciclo de vida de la inversión pública para explicar la duración real que toman los trámites del Estado.</p></li>
 <li><span class="step-n">4</span><p>Abrir un espacio plenario breve para responder y aclarar dudas o inquietudes iniciales de los asistentes.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Presentación para talleres</span><span class="tool-chip">Videos breves informativos</span><span class="tool-chip">Folletos o dípticos de avances</span><span class="tool-chip">Ciclo de vida del proyecto</span><span class="tool-chip">Proyector</span><span class="tool-chip">Computador</span><span class="tool-chip">Copias impresas</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><a class="tool-chip tool-chip--link" href="#t-presentacion-ip" data-tool="t-presentacion-ip">Presentación para talleres<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a><a class="tool-chip tool-chip--link" href="#t-video" data-tool="t-video">Videos breves informativos<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a><a class="tool-chip tool-chip--link" href="#t-informativo-avances" data-tool="t-informativo-avances">Folletos o dípticos de avances<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a><a class="tool-chip tool-chip--link" href="#t-ciclo-vida" data-tool="t-ciclo-vida">Ciclo de vida del proyecto<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Proyector</span><span class="tool-chip">Computador</span><span class="tool-chip">Copias impresas</span></div>
           </div>
         </div>
-      </details></div>
-    </div>
-
-    <div class="mom" id="mom-objetivo2">
-      <div class="mom-head">
-        <div class="mom-line"></div>
-        <div class="mom-titles">
-          <span class="mom-kicker">Objetivo 2</span>
-          <h3 class="mom-title">Levantamiento de necesidades</h3>
-          <span class="mom-desc">Diagnosticar de forma participativa la habitabilidad actual del territorio, detectando dinámicas de uso, problemáticas y aspiraciones locales.</span>
-        </div>
       </div>
-      <div class="mom-acts">
-      <details class="act" id="act-3" name="grp-objetivo2">
-        <summary class="act-head">
-          <span class="act-num">03</span>
-          <span class="act-headmain">
-            <span class="act-title">Identificación de usos y actividades</span>
-            <span class="act-prop">Registrar de forma detallada cómo se utiliza el espacio que será intervenido, identificando quiénes van, qué actividades realizan, en qué horarios y qué problemas de infraestructura enfrentan.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Disponer el plano del terreno sobre la mesa de trabajo, cubierto con papel diamante para poder dibujar encima sin dañarlo.</p></li>
+
+      <div class="act-panel" id="act-panel-3" data-act="3" data-obj="2" role="tabpanel" aria-labelledby="act-3">
+        <div class="act-panel-head">
+          <span class="act-panel-num">03</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 2 · Levantamiento de necesidades</span>
+            <h3 class="act-panel-title">Identificación de usos y actividades</h3>
+            <p class="act-panel-prop">Registrar de forma detallada cómo se utiliza el espacio que será intervenido, identificando quiénes van, qué actividades realizan, en qué horarios y qué problemas de infraestructura enfrentan.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Disponer el plano del terreno sobre la mesa de trabajo, cubierto con papel diamante para poder dibujar encima sin dañarlo.</p></li>
 <li><span class="step-n">2</span><p>Ubicar y marcar sobre el papel los elementos físicos clave que los participantes reconocen actualmente en el espacio (juegos, árboles, luminarias, etc.).</p></li>
 <li><span class="step-n">3</span><p>Completar la tabla de usos para describir cada uno de estos elementos según quiénes los usan, qué hacen, con qué frecuencia y en qué horarios específicos.</p></li>
 <li><span class="step-n">4</span><p>Asociar problemas o carencias concretas de infraestructura a cada punto o elemento identificado (ej. falta de luz o bancos en mal estado).</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Planos del terreno</span><span class="tool-chip">Tabla de usos</span><span class="tool-chip">Set de stickers temáticos</span><span class="tool-chip">Papel diamante</span><span class="tool-chip">Plumones de colores</span><span class="tool-chip">Notas adhesivas</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><a class="tool-chip tool-chip--link" href="#t-mapas" data-tool="t-mapas">Planos del terreno<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a><a class="tool-chip tool-chip--link" href="#t-tabla-usos" data-tool="t-tabla-usos">Tabla de usos<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a><a class="tool-chip tool-chip--link" href="#t-stickers" data-tool="t-stickers">Set de stickers temáticos<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Papel diamante</span><span class="tool-chip">Plumones de colores</span><span class="tool-chip">Notas adhesivas</span></div>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="act" id="act-4" name="grp-objetivo2">
-        <summary class="act-head">
-          <span class="act-num">04</span>
-          <span class="act-headmain">
-            <span class="act-title">Exploración del paisaje</span>
-            <span class="act-prop">Levantar ideas, percepciones, atributos y vocaciones de uso para terrenos baldíos o espacios residuales que no tienen un uso comunitario definido.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Realizar una conversación inicial grupal en plenario para recoger la historia y memoria del sitio eriazo.</p></li>
+      <div class="act-panel" id="act-panel-4" data-act="4" data-obj="2" role="tabpanel" aria-labelledby="act-4">
+        <div class="act-panel-head">
+          <span class="act-panel-num">04</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 2 · Levantamiento de necesidades</span>
+            <h3 class="act-panel-title">Exploración del paisaje</h3>
+            <p class="act-panel-prop">Levantar ideas, percepciones, atributos y vocaciones de uso para terrenos baldíos o espacios residuales que no tienen un uso comunitario definido.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Realizar una conversación inicial grupal en plenario para recoger la historia y memoria del sitio eriazo.</p></li>
 <li><span class="step-n">2</span><p>Iniciar una caminata exploratoria silenciosa por el terreno, la cual puede hacerse de manera individual o en parejas.</p></li>
 <li><span class="step-n">3</span><p>Pedir a cada participante que se detenga ante un punto de interés que le llame la atención y encuadre el paisaje utilizando el marco físico.</p></li>
 <li><span class="step-n">4</span><p>Tomar una fotografía del encuadre obtenido con su teléfono móvil y escribir en el marco de cartón o madera una palabra clave que resuma su percepción o sueño para ese punto.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Marcos de encuadre</span><span class="tool-chip">Teléfonos móviles</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><a class="tool-chip tool-chip--link" href="#t-marcos-encuadre" data-tool="t-marcos-encuadre">Marcos de encuadre<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Teléfonos móviles</span></div>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="act" id="act-5" name="grp-objetivo2">
-        <summary class="act-head">
-          <span class="act-num">05</span>
-          <span class="act-headmain">
-            <span class="act-title">Recorrido simulado</span>
-            <span class="act-prop">Diagnosticar proyectos de tramos lineales extensos (como calles largas, ciclovías o paseos) dentro de una sala, cuando una caminata física real no es viable por distancia, clima o limitaciones de movilidad de los vecinos.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Diseñar de manera previa a la jornada un fotomontaje continuo de la ruta, uniendo fotos consecutivas del terreno tomadas en visitas técnicas o con Street View.</p></li>
+      <div class="act-panel" id="act-panel-5" data-act="5" data-obj="2" role="tabpanel" aria-labelledby="act-5">
+        <div class="act-panel-head">
+          <span class="act-panel-num">05</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 2 · Levantamiento de necesidades</span>
+            <h3 class="act-panel-title">Recorrido simulado</h3>
+            <p class="act-panel-prop">Diagnosticar proyectos de tramos lineales extensos (como calles largas, ciclovías o paseos) dentro de una sala, cuando una caminata física real no es viable por distancia, clima o limitaciones de movilidad de los vecinos.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Diseñar de manera previa a la jornada un fotomontaje continuo de la ruta, uniendo fotos consecutivas del terreno tomadas en visitas técnicas o con Street View.</p></li>
 <li><span class="step-n">2</span><p>Pegar la panografía de forma horizontal en una pared o muro de la sala a la altura de los ojos.</p></li>
 <li><span class="step-n">3</span><p>Invitar a los participantes a recorrer el muro con libertad, simulando el trayecto y pegando notas adhesivas sobre las fotos para señalar problemas, hitos o características del recorrido.</p></li>
 <li><span class="step-n">4</span><p>Repasar grupalmente tramo por tramo las observaciones del muro junto al facilitador para resumir las principales ideas fuerza.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Panografía (fotomontaje mural)</span><span class="tool-chip">Notas adhesivas</span><span class="tool-chip">Plumones</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><a class="tool-chip tool-chip--link" href="#t-panografia" data-tool="t-panografia">Panografía (fotomontaje mural)<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Notas adhesivas</span><span class="tool-chip">Plumones</span></div>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="act" id="act-6" name="grp-objetivo2">
-        <summary class="act-head">
-          <span class="act-num">06</span>
-          <span class="act-headmain">
-            <span class="act-title">Trazado de recorridos cotidianos</span>
-            <span class="act-prop">Ayudar a los vecinos a ubicarse espacialmente y registrar sus trayectos habituales para evaluar flujos, dinámicas y obstáculos viales sobre proyectos de circulación.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Pegar el plano lineal en la mesa de trabajo y añadir fotos de fachadas conocidas de vecinos para facilitar que las personas se ubiquen rápidamente en el mapa.</p></li>
+      <div class="act-panel" id="act-panel-6" data-act="6" data-obj="2" role="tabpanel" aria-labelledby="act-6">
+        <div class="act-panel-head">
+          <span class="act-panel-num">06</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 2 · Levantamiento de necesidades</span>
+            <h3 class="act-panel-title">Trazado de recorridos cotidianos</h3>
+            <p class="act-panel-prop">Ayudar a los vecinos a ubicarse espacialmente y registrar sus trayectos habituales para evaluar flujos, dinámicas y obstáculos viales sobre proyectos de circulación.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Pegar el plano lineal en la mesa de trabajo y añadir fotos de fachadas conocidas de vecinos para facilitar que las personas se ubiquen rápidamente en el mapa.</p></li>
 <li><span class="step-n">2</span><p>Solicitar a los participantes que tracen de forma gráfica sus recorridos cotidianos habituales sobre el papel diamante usando plumones.</p></li>
 <li><span class="step-n">3</span><p>Registrar sobre los trazos de ruta los problemas viales, baches, obstáculos o puntos de inseguridad identificados.</p></li>
 <li><span class="step-n">4</span><p>Evaluar grupalmente los flujos dibujados para priorizar las intervenciones técnicas en los puntos de mayor tránsito común.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Planimetría lineal del sector</span><span class="tool-chip">Fotos de fachadas conocidas</span><span class="tool-chip">Papel diamante</span><span class="tool-chip">Plumones de colores</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><a class="tool-chip tool-chip--link" href="#t-mapas" data-tool="t-mapas">Planimetría lineal del sector<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Fotos de fachadas conocidas</span><span class="tool-chip">Papel diamante</span><span class="tool-chip">Plumones de colores</span></div>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="act" id="act-7" name="grp-objetivo2">
-        <summary class="act-head">
-          <span class="act-num">07</span>
-          <span class="act-headmain">
-            <span class="act-title">Funcionamiento del espacio</span>
-            <span class="act-prop">Diagnosticar necesidades, problemas de distribución y flujos de usuarios (funcionarios vs. público general) en sala, simulando de forma práctica la habitabilidad de un edificio o equipamiento cerrado.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Presentar el plano actual del edificio e invitar a los asistentes a simular mentalmente su recorrido de ingreso habitual.</p></li>
+      <div class="act-panel" id="act-panel-7" data-act="7" data-obj="2" role="tabpanel" aria-labelledby="act-7">
+        <div class="act-panel-head">
+          <span class="act-panel-num">07</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 2 · Levantamiento de necesidades</span>
+            <h3 class="act-panel-title">Funcionamiento del espacio</h3>
+            <p class="act-panel-prop">Diagnosticar necesidades, problemas de distribución y flujos de usuarios (funcionarios vs. público general) en sala, simulando de forma práctica la habitabilidad de un edificio o equipamiento cerrado.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Presentar el plano actual del edificio e invitar a los asistentes a simular mentalmente su recorrido de ingreso habitual.</p></li>
 <li><span class="step-n">2</span><p>Analizar habitación por habitación los problemas de distribución, flujos y barreras actuales.</p></li>
 <li><span class="step-n">3</span><p>Distribuir a las personas en mesas de trabajo con planos del nuevo proyecto de edificación y tarjetas de colores (ej. morado para funcionarios, verde para público).</p></li>
 <li><span class="step-n">4</span><p>Posicionar y mover las tarjetas sobre el plano técnico para definir la correcta adyacencia de salas y asegurar la separación de flujos técnicos y públicos.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Planos de distribución técnica</span><span class="tool-chip">Tarjetas de colores</span><span class="tool-chip">Plumones</span><span class="tool-chip">Notas adhesivas</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><a class="tool-chip tool-chip--link" href="#t-mapas" data-tool="t-mapas">Planos de distribución técnica<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a><span class="tool-chip">Tarjetas de colores</span></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Plumones</span><span class="tool-chip">Notas adhesivas</span></div>
           </div>
         </div>
-      </details></div>
-    </div>
-
-    <div class="mom" id="mom-objetivo3">
-      <div class="mom-head">
-        <div class="mom-line"></div>
-        <div class="mom-titles">
-          <span class="mom-kicker">Objetivo 3</span>
-          <h3 class="mom-title">Validación y codiseño</h3>
-          <span class="mom-desc">Contrastar las propuestas de arquitectura con la comunidad, sancionar detalles específicos de mobiliario y ratificar los acuerdos espaciales de forma simbólica y formal.</span>
-        </div>
       </div>
-      <div class="mom-acts">
-      <details class="act" id="act-8" name="grp-objetivo3">
-        <summary class="act-head">
-          <span class="act-num">08</span>
-          <span class="act-headmain">
-            <span class="act-title">Proyección de espacios</span>
-            <span class="act-prop">Trazar la propuesta técnica sobre el terreno real a escala 1:1 para que la comunidad evalúe y dimensione físicamente la escala, los límites y la distribución de los espacios futuros con el propio cuerpo.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Reunir al equipo de arquitectura y a los vecinos directamente sobre el terreno real donde se emplazará la futura obra.</p></li>
+
+      <div class="act-panel" id="act-panel-8" data-act="8" data-obj="3" role="tabpanel" aria-labelledby="act-8">
+        <div class="act-panel-head">
+          <span class="act-panel-num">08</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 3 · Validación y codiseño</span>
+            <h3 class="act-panel-title">Proyección de espacios</h3>
+            <p class="act-panel-prop">Trazar la propuesta técnica sobre el terreno real a escala 1:1 para que la comunidad evalúe y dimensione físicamente la escala, los límites y la distribución de los espacios futuros con el propio cuerpo.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Reunir al equipo de arquitectura y a los vecinos directamente sobre el terreno real donde se emplazará la futura obra.</p></li>
 <li><span class="step-n">2</span><p>Trazar en el suelo los límites reales de la propuesta arquitectónica (como las dimensiones de una multicancha o la ubicación de un escenario) mediante cuerdas o tiza.</p></li>
 <li><span class="step-n">3</span><p>Posicionar físicamente a los participantes dentro de las áreas delimitadas para que experimenten el espacio.</p></li>
 <li><span class="step-n">4</span><p>Formular preguntas sobre las vistas, la capacidad de las zonas y la idoneidad del trazado, registrando las modificaciones de manera gráfica en los planos rígidos.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Planos en tableros rígidos</span><span class="tool-chip">Lienzas y cuerdas tensadas</span><span class="tool-chip">Tiza o pintura lavable</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><a class="tool-chip tool-chip--link" href="#t-mapas" data-tool="t-mapas">Planos en tableros rígidos<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Lienzas y cuerdas tensadas</span><span class="tool-chip">Tiza o pintura lavable</span></div>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="act" id="act-9" name="grp-objetivo3">
-        <summary class="act-head">
-          <span class="act-num">09</span>
-          <span class="act-headmain">
-            <span class="act-title">Galería de referentes</span>
-            <span class="act-prop">Definir la imagen estética colectiva y el carácter del proyecto mediante la evaluación visual y guiada de imágenes de otras obras públicas existentes.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Presentar visualmente los referentes técnicos en plenario, guiando la atención del público hacia detalles constructivos o de diseño específicos (como pilares o lucarnas).</p></li>
+      <div class="act-panel" id="act-panel-9" data-act="9" data-obj="3" role="tabpanel" aria-labelledby="act-9">
+        <div class="act-panel-head">
+          <span class="act-panel-num">09</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 3 · Validación y codiseño</span>
+            <h3 class="act-panel-title">Galería de referentes</h3>
+            <p class="act-panel-prop">Definir la imagen estética colectiva y el carácter del proyecto mediante la evaluación visual y guiada de imágenes de otras obras públicas existentes.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Presentar visualmente los referentes técnicos en plenario, guiando la atención del público hacia detalles constructivos o de diseño específicos (como pilares o lucarnas).</p></li>
 <li><span class="step-n">2</span><p>Disponer las fotografías impresas en fila a lo largo de una mesa de trabajo despejada.</p></li>
 <li><span class="step-n">3</span><p>Invitar a las personas a caminar alrededor de la mesa y examinar detenidamente las imágenes en su propio tiempo.</p></li>
 <li><span class="step-n">4</span><p>Entregar dos stickers verdes y dos rojos por participante para que voten de forma individual directamente sobre las fotografías.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Fotografías de referentes</span><span class="tool-chip">Mesa larga de trabajo</span><span class="tool-chip">Stickers bicolores (verde/rojo)</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><span class="tool-chip">Fotografías de referentes</span></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Mesa larga de trabajo</span><span class="tool-chip">Stickers bicolores (verde/rojo)</span></div>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="act" id="act-10" name="grp-objetivo3">
-        <summary class="act-head">
-          <span class="act-num">10</span>
-          <span class="act-headmain">
-            <span class="act-title">Elección de elementos</span>
-            <span class="act-prop">Seleccionar y validar de manera participativa el diseño, materialidad o mobiliario específico que se fabricará en obra y que resulta crítico para la propuesta arquitectónica.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Explicar los lineamientos materiales y de diseño generales para justificar la repetición y coherencia de los elementos (ej. concepto de paseo o familia de mobiliario).</p></li>
+      <div class="act-panel" id="act-panel-10" data-act="10" data-obj="3" role="tabpanel" aria-labelledby="act-10">
+        <div class="act-panel-head">
+          <span class="act-panel-num">10</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 3 · Validación y codiseño</span>
+            <h3 class="act-panel-title">Elección de elementos</h3>
+            <p class="act-panel-prop">Seleccionar y validar de manera participativa el diseño, materialidad o mobiliario específico que se fabricará en obra y que resulta crítico para la propuesta arquitectónica.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Explicar los lineamientos materiales y de diseño generales para justificar la repetición y coherencia de los elementos (ej. concepto de paseo o familia de mobiliario).</p></li>
 <li><span class="step-n">2</span><p>Entregar a los participantes las alternativas impresas en fichas pequeñas para que puedan revisarlas de manera individual y cercana.</p></li>
 <li><span class="step-n">3</span><p>Debatir grupalmente los pros y contras de cada materialidad o diseño frente a factores de durabilidad, clima y contexto rural/urbano.</p></li>
 <li><span class="step-n">4</span><p>Someter las opciones a votación a mano alzada, separando la elección de cada tipo de mobiliario de forma independiente.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Paletas de alternativas</span><span class="tool-chip">Fichas de alternativas (A5/A4)</span><span class="tool-chip">Lápices</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><span class="tool-chip">Paletas de alternativas</span><span class="tool-chip">Fichas de alternativas (A5/A4)</span></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Lápices</span></div>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="act" id="act-11" name="grp-objetivo3">
-        <summary class="act-head">
-          <span class="act-num">11</span>
-          <span class="act-headmain">
-            <span class="act-title">Firmas y compromisos de cierre</span>
-            <span class="act-prop">Formalizar la aprobación del diseño definitivo requerido para postulaciones públicas (como FNDR) y registrar de forma paralela los compromisos vecinales de uso y cuidado de la obra futura.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Presentar pedagógicamente el diseño final del proyecto y explicar detalladamente cómo incorpora los acuerdos tomados en los talleres previos.</p></li>
+      <div class="act-panel" id="act-panel-11" data-act="11" data-obj="3" role="tabpanel" aria-labelledby="act-11">
+        <div class="act-panel-head">
+          <span class="act-panel-num">11</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 3 · Validación y codiseño</span>
+            <h3 class="act-panel-title">Firmas y compromisos de cierre</h3>
+            <p class="act-panel-prop">Formalizar la aprobación del diseño definitivo requerido para postulaciones públicas (como FNDR) y registrar de forma paralela los compromisos vecinales de uso y cuidado de la obra futura.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Presentar pedagógicamente el diseño final del proyecto y explicar detalladamente cómo incorpora los acuerdos tomados en los talleres previos.</p></li>
 <li><span class="step-n">2</span><p>Disponer la lámina formal con el render del proyecto para que las personas firmen y los dirigentes sociales estampen los timbres de sus juntas de vecinos (documento de aprobación oficial indispensable para la postulación municipal).</p></li>
 <li><span class="step-n">3</span><p>Disponer en una mesa contigua la lámina de compromisos paralela para que cada vecino escriba y pegue una nota adhesiva detallando cómo se compromete a cuidar o activar el espacio público cuando esté construido.</p></li>
 <li><span class="step-n">4</span><p>Reforzar los plazos de la postulación estatal y detallar el periodo subsiguiente de trabajo técnico de oficina sin presencia física de la fundación.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Lámina de render para firmas</span><span class="tool-chip">Lámina de compromisos</span><span class="tool-chip">Timbres de organizaciones</span><span class="tool-chip">Notas adhesivas</span><span class="tool-chip">Plumones</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><span class="tool-chip">Lámina de render para firmas</span><span class="tool-chip">Lámina de compromisos</span></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Timbres de organizaciones</span><span class="tool-chip">Notas adhesivas</span><span class="tool-chip">Plumones</span></div>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="act" id="act-12" name="grp-objetivo3">
-        <summary class="act-head">
-          <span class="act-num">12</span>
-          <span class="act-headmain">
-            <span class="act-title">Validación de acuerdos</span>
-            <span class="act-prop">Ratificar de manera rápida y masiva las decisiones, acuerdos e ideas críticas alcanzadas durante la jornada de trabajo plenario.</span>
-          </span>
-          <span class="act-chev material-symbols-outlined" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="act-body">
-          <div class="act-grid">
-            <div class="act-steps">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
-              <ol class="steps"><li><span class="step-n">1</span><p>Presentar de forma resumida en plenario los acuerdos principales y las observaciones de diagnóstico o validación recogidas durante la sesión.</p></li>
+      <div class="act-panel" id="act-panel-12" data-act="12" data-obj="3" role="tabpanel" aria-labelledby="act-12">
+        <div class="act-panel-head">
+          <span class="act-panel-num">12</span>
+          <div>
+            <span class="act-panel-obj">Objetivo 3 · Validación y codiseño</span>
+            <h3 class="act-panel-title">Validación de acuerdos</h3>
+            <p class="act-panel-prop">Ratificar de manera rápida y masiva las decisiones, acuerdos e ideas críticas alcanzadas durante la jornada de trabajo plenario.</p>
+          </div>
+        </div>
+        <div class="act-grid">
+          <div class="act-steps">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">footprint</span> Cómo se hace</h4>
+            <ol class="steps"><li><span class="step-n">1</span><p>Presentar de forma resumida en plenario los acuerdos principales y las observaciones de diagnóstico o validación recogidas durante la sesión.</p></li>
 <li><span class="step-n">2</span><p>Someter cada acuerdo crítico a una validación visual rápida utilizando paletas bicolores para una respuesta ágil.</p></li>
 <li><span class="step-n">3</span><p>Contabilizar y registrar las mayorías que validan o rechazan los puntos.</p></li>
 <li><span class="step-n">4</span><p>Formalizar los consensos alcanzados en la minuta física que será enviada directamente al equipo técnico para el desarrollo de la arquitectura.</p></li></ol>
-            </div>
-            <div class="act-tools">
-              <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
-              <div class="tool-list"><span class="tool-chip">Minuta de acuerdos</span><span class="tool-chip">Paletas de votación</span><span class="tool-chip">Lápices e insumos de escritura</span></div>
-            </div>
+          </div>
+          <div class="act-tools">
+            <h4 class="minihead"><span class="material-symbols-outlined" aria-hidden="true">build</span> Herramientas</h4>
+            <div class="tool-list"><a class="tool-chip tool-chip--link" href="#t-minuta" data-tool="t-minuta">Minuta de acuerdos<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a><a class="tool-chip tool-chip--link" href="#t-paletas-votacion" data-tool="t-paletas-votacion">Paletas de votación<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a></div>
+            <h4 class="minihead minihead--sub"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> Materiales</h4>
+            <div class="tool-list"><span class="tool-chip">Lápices e insumos de escritura</span></div>
           </div>
         </div>
-      </details></div>
+      </div>
     </div>
   </div>
 </section>
@@ -734,16 +692,10 @@
 <section id="herramientas" class="sec-muted">
   <div class="wrap">
     <div class="sec-head">
-      <span class="overline overline--azul">La caja de herramientas</span>
-      <h2>25 herramientas para convocar, informar, facilitar y registrar</h2>
-      <p>Cada ficha explica qué es la herramienta, en qué formato existe, en qué etapa del
-        proyecto se usa y un ejemplo real de uso.</p>
+      <h2>Herramientas</h2>
+      <p>Estas herramientas funcionan como un apoyo práctico para desarrollar las actividades de diseño participativo. Permiten organizar el trabajo, recoger distintas perspectivas y facilitar la construcción conjunta de soluciones.</p>
     </div>
-    <div class="filters" role="group" aria-label="Filtrar herramientas"><button class="fbtn is-on" data-f="todas" type="button">Todas</button><button class="fbtn" data-f="convocar" type="button">Convocar</button><button class="fbtn" data-f="informar" type="button">Informar</button><button class="fbtn" data-f="facilitar" type="button">Facilitar en terreno</button><button class="fbtn" data-f="registrar" type="button">Planificar y registrar</button></div>
-    <div class="legend">
-      <span class="legend-label">Etapas del proyecto</span>
-      <div class="leg-et"><span class="et-chip et-1">1</span><span>Viabilidad</span></div><div class="leg-et"><span class="et-chip et-2">2</span><span>Diseño participativo</span></div><div class="leg-et"><span class="et-chip et-3">3</span><span>Aprobación</span></div><div class="leg-et"><span class="et-chip et-4">4</span><span>Ejecución</span></div>
-    </div>
+    <div class="filters" id="toolFilters" role="group" aria-label="Filtrar herramientas"><button class="fbtn is-on" data-f="todas" type="button">Todas</button><button class="fbtn" data-f="convocar" type="button">Convocar</button><button class="fbtn" data-f="informar" type="button">Informar</button><button class="fbtn" data-f="facilitar" type="button">Facilitar en terreno</button><button class="fbtn" data-f="registrar" type="button">Planificar y registrar</button></div>
     <div class="tgrid" id="tgrid">
     <article class="tcard" id="t-invitacion-general" data-cat="convocar">
       <div class="tcard-media"><img src="assets/img/tools/invitacion-general.jpg" alt="Ilustración de un boletín o afiche doblado" loading="lazy"></div>
@@ -753,9 +705,7 @@
       <h3 class="tcard-name">Invitación general</h3>
       <p class="tcard-desc">Pieza gráfica con los datos esenciales de un encuentro: qué, cuándo, dónde y para qué. El formato horizontal funciona bien impreso y pegado en muros o almacenes; el vertical, para enviar por WhatsApp, correo o redes.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche impreso</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Convocar a todo un barrio al primer taller de diseño de su plaza.</span></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1AitrsoZNSkGMnIptHnhytnJnbD6q6RMp?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-invitacion-personalizada" data-cat="convocar">
@@ -766,9 +716,7 @@
       <h3 class="tcard-name">Invitación personalizada</h3>
       <p class="tcard-desc">Carta o mensaje dirigido a una persona cuya presencia es clave para el proyecto: dirigentes vecinales, representantes de organizaciones. Va con nombre y apellido, y explica por qué su participación importa.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Invitar a las presidentas de las juntas de vecinos de una comuna a un taller.</span></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1bEASW8uwSAdtJO0i30cX5Rrsh3SzG96a?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-informativo-avances" data-cat="informar">
@@ -779,10 +727,7 @@
       <h3 class="tcard-name">Informativo de avances</h3>
       <p class="tcard-desc">Muestra en qué etapa va el proyecto: qué pasos ya se cumplieron y cuáles vienen. Tiene tres formatos según el canal: cuadrado y vertical para WhatsApp y correo; horizontal para presentaciones.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche · presentación</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span><span class="et-chip et-3">3. Aprobación</span><span class="et-chip et-4">4. Ejecución</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Contar que el proyecto ya fue ingresado al fondo público y explicar qué trámites siguen.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-1" data-open-act="act-1">Actividad 01</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1JDCqpRPDLsMMj1lF_KmfwUYQpDS7dPUY?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-informativo-hitos" data-cat="informar">
@@ -793,10 +738,7 @@
       <h3 class="tcard-name">Informativo de hitos</h3>
       <p class="tcard-desc">Anuncia un hecho importante del proyecto y explica qué significa para la comunidad. Identifica el proyecto y pone el hito en contexto.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span><span class="et-chip et-3">3. Aprobación</span><span class="et-chip et-4">4. Ejecución</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Anunciar el inicio de la licitación de una obra y explicar en qué consiste ese proceso y quiénes participan.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-1" data-open-act="act-1">Actividad 01</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1AfXfisflKkzDW0Kc6_5cbAKejIMw7zp8?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-noticia-detallada" data-cat="informar">
@@ -807,10 +749,7 @@
       <h3 class="tcard-name">Noticia detallada</h3>
       <p class="tcard-desc">Para cuando un hecho necesita más explicación que un informativo breve: un obstáculo en el avance, un acuerdo nuevo o un cambio en el proyecto. Más texto, más contexto.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span><span class="et-chip et-3">3. Aprobación</span><span class="et-chip et-4">4. Ejecución</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Explicar por qué se modificó una parte del diseño después de los acuerdos de un taller.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-1" data-open-act="act-1">Actividad 01</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/15eU7zHQHknMtRmsQ3AbjAtmdeTh8DIu6?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-video" data-cat="informar">
@@ -821,10 +760,7 @@
       <h3 class="tcard-name">Video breve</h3>
       <p class="tcard-desc">Video corto que resume un proyecto o explica un proceso cuando la imagen fija no alcanza.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span><span class="et-chip et-3">3. Aprobación</span><span class="et-chip et-4">4. Ejecución</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Resumir las iniciativas de un territorio para compartirlas con actores clave.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-1" data-open-act="act-1">Actividad 01</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1-6jC9hKKt3DEui2e-sHkIJbzj0k7x3u2?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-presentacion-ip" data-cat="informar">
@@ -835,10 +771,7 @@
       <h3 class="tcard-name">Presentación para talleres</h3>
       <p class="tcard-desc">Láminas con el contenido básico de todo taller participativo: quiénes somos, qué haremos hoy y qué viene después. Sirve de guía para conducir la sesión de principio a fin.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Presentación</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Abrir cualquier taller presentando el propósito de la jornada y los pasos del proyecto.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-1" data-open-act="act-1">Actividad 01</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1Z3IRn3vV-v7ViD85pLENl1qo5ZIi5_SL?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-ciclo-vida" data-cat="informar">
@@ -849,10 +782,7 @@
       <h3 class="tcard-name">Ciclo de vida del proyecto</h3>
       <p class="tcard-desc">Esquema que muestra las etapas que recorre un proyecto de inversión pública, desde la idea hasta la obra construida. Ayuda a entender por qué los proyectos públicos toman tiempo.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Lámina de presentación</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-1">1. Viabilidad</span><span class="et-chip et-2">2. Diseño participativo</span><span class="et-chip et-3">3. Aprobación</span><span class="et-chip et-4">4. Ejecución</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Explicar en una lámina los plazos reales de un proyecto financiado por el Estado.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-1" data-open-act="act-1">Actividad 01</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1btzcwd-iWpwen5QHP3W5eEwemExZC-rT?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-linea-tiempo" data-cat="informar">
@@ -863,10 +793,7 @@
       <h3 class="tcard-name">Línea de tiempo del proyecto</h3>
       <p class="tcard-desc">Resume la historia del proyecto a través de sus hitos: qué ha pasado, cuándo, y en qué momento estamos ahora.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Lámina de presentación</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-1">1. Viabilidad</span><span class="et-chip et-2">2. Diseño participativo</span><span class="et-chip et-3">3. Aprobación</span><span class="et-chip et-4">4. Ejecución</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Repasar la historia del proyecto al inicio de una reunión con la comunidad.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-1" data-open-act="act-1">Actividad 01</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1RXZw2COX55Klhq8dzIalv1zAcz9alPL1?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-lamina-resumen" data-cat="informar">
@@ -877,10 +804,7 @@
       <h3 class="tcard-name">Lámina resumen del proyecto</h3>
       <p class="tcard-desc">Póster que resume el resultado del diseño participativo: así quedará el proyecto. Se imprime en grande y se deja en un lugar visible de la comunidad.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Afiche · WhatsApp · correo</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Impresa en tamaño A1 y pegada en la sede vecinal.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-6" data-open-act="act-6">Actividad 06</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/10ZPwoqDdqxSuMVvSrWBIKlKMhg4a1RuL?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-pista-carreras" data-cat="informar">
@@ -891,11 +815,9 @@
       <h3 class="tcard-name">Pista de carreras</h3>
       <p class="tcard-desc">Lámina tipo juego de mesa que muestra el recorrido completo del proyecto. Impresa en grande, la comunidad va pegando stickers a medida que se cumplen los hitos.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Afiche A1 · presentación</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span><span class="et-chip et-3">3. Aprobación</span><span class="et-chip et-4">4. Ejecución</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Un dirigente vecinal actualiza la pista pegada en la sede cada vez que el proyecto avanza.</span></div>
       
       <div class="tool-nota"><span class="material-symbols-outlined" aria-hidden="true">info</span><p>En revisión: su avance lento puede generar ansiedad cuando los plazos públicos se alargan. Está en pausa en esta versión del kit.</p></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/18XCDTjzTXPfwuc2HpfDLOrnC9um3Fl_Y?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-mapas" data-cat="facilitar">
@@ -906,10 +828,7 @@
       <h3 class="tcard-name">Mapas y planos</h3>
       <p class="tcard-desc">Planos e imágenes aéreas que muestran dónde se ubica el proyecto. Son la base de trabajo para dibujar, marcar y conversar sobre el espacio.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión · presentación</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">En una sede comunitaria con paisajismo, mapear cada espacio y actividad sobre el plano.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-2" data-open-act="act-2">Actividad 02</a><a class="rel-chip" href="#act-5" data-open-act="act-5">Actividad 05</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1hwFLgimr3quoBsGL73TcydTjBsLBsgk0?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-tabla-usos" data-cat="facilitar">
@@ -920,10 +839,7 @@
       <h3 class="tcard-name">Tabla de usos</h3>
       <p class="tcard-desc">Cuadro simple para describir cómo se usa hoy un espacio y cómo se quiere usar mañana: quiénes van, qué hacen, en qué horarios y qué problemas encuentran.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Registrar que la zona de bancos de una plaza se usa de tarde y le falta luz.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-2" data-open-act="act-2">Actividad 02</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1SZCQ-r1aUsxH7p-U9knG_40Uz6ndJV3m?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-panografia" data-cat="facilitar">
@@ -934,10 +850,7 @@
       <h3 class="tcard-name">Panografía</h3>
       <p class="tcard-desc">Fotomontaje continuo de un recorrido largo —una calle, una ruta— impreso en pliegos y pegado en la pared. Permite recorrer el territorio dentro de la sala cuando la caminata no es posible.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Pliegos impresos</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Diagnosticar una ciclovía de varios kilómetros recorriendo el muro de fotos y pegando notas.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-4" data-open-act="act-4">Actividad 04</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1-h9fDh7WtmEl3l_Xl_-xuPTWZPNnIuIj?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-marcos-encuadre" data-cat="facilitar">
@@ -948,10 +861,7 @@
       <h3 class="tcard-name">Marcos de encuadre</h3>
       <p class="tcard-desc">Marcos vacíos para mirar el paisaje a través de ellos, elegir una vista que llame la atención y ponerle una palabra: lo que ese lugar es, o lo que podría llegar a ser.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Cartón o madera</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">En un sitio eriazo, cada participante encuadra una vista y la fotografía con su palabra clave.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-3" data-open-act="act-3">Actividad 03</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/15VWsgX83ivqfKrIOk4LFmitxZYgrhRXP?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-paletas-votacion" data-cat="facilitar">
@@ -962,10 +872,7 @@
       <h3 class="tcard-name">Paletas de votación</h3>
       <p class="tcard-desc">Paletas de dos colores para validar acuerdos a mano alzada, de forma rápida y visible incluso en grupos grandes.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Cerrar un taller votando punto por punto los acuerdos del día.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-6" data-open-act="act-6">Actividad 06</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1qyTfHwdr-Ckve7hUZZ_ED4NWs-gOWall?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-stickers" data-cat="facilitar">
@@ -976,10 +883,7 @@
       <h3 class="tcard-name">Set de stickers</h3>
       <p class="tcard-desc">Adhesivos con elementos posibles del proyecto —árboles, juegos, luminarias— para que la comunidad los ubique sobre el plano. Cada proyecto necesita su propio set, según lo que la normativa y el presupuesto permiten.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Papel adhesivo</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">En una multicancha donde no se puede techar, el set incluye paisajismo y mejoras de superficie, pero no techumbre.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-2" data-open-act="act-2">Actividad 02</a><a class="rel-chip" href="#act-5" data-open-act="act-5">Actividad 05</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/16WH09PgaH_ZMefLMum6iWh69BmEMd1He?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-iconos" data-cat="facilitar">
@@ -990,9 +894,7 @@
       <h3 class="tcard-name">Íconos</h3>
       <p class="tcard-desc">Biblioteca de imágenes simples para preparar y complementar los demás materiales del kit.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Digital</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Usar íconos de salud en el afiche de un proyecto de posta rural.</span></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1DdWFis74YAPzdXJtvjSVxEesInJOaG8w?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-encuesta-diseno" data-cat="facilitar">
@@ -1003,10 +905,7 @@
       <h3 class="tcard-name">Encuesta de diseño</h3>
       <p class="tcard-desc">Cuestionario breve para recoger opiniones y criterios de diseño cuando es difícil reunir a la comunidad en un taller.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión · formulario en línea</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">En la plaza de Mejillones, el diseño y su validación se levantaron con encuestas en la misma plaza, por la dificultad de convocar.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-2" data-open-act="act-2">Actividad 02</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1Ynlo3gN78gNAocq8yjfqb2qkY2NFqoms?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-etiquetas-nombres" data-cat="facilitar">
@@ -1017,9 +916,7 @@
       <h3 class="tcard-name">Etiquetas para nombres</h3>
       <p class="tcard-desc">Adhesivos para que cada participante escriba su nombre. Un gesto simple que cambia el tono de la conversación.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Papel adhesivo</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Al inicio de cualquier taller, junto con la lista de asistencia.</span></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1X4x5okj0uzFJxgqAnt5EwBXDNDNyAse3?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-pauta-metodologica" data-cat="registrar">
@@ -1030,9 +927,7 @@
       <h3 class="tcard-name">Pauta metodológica</h3>
       <p class="tcard-desc">Documento de planificación de cada taller: objetivos, tiempos, materiales y responsables. Es la partitura de la jornada.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">PDF</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Se prepara antes de cada taller participativo, sin excepción.</span></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1DDzBCtR4hx6_yn6m42VK3c3aaFs-y-bl?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-lista-asistencia" data-cat="registrar">
@@ -1043,9 +938,7 @@
       <h3 class="tcard-name">Lista de asistencia</h3>
       <p class="tcard-desc">Registro de quiénes participaron en cada actividad. Respalda el proceso y alimenta el informe de resultados.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-1">1. Viabilidad</span><span class="et-chip et-2">2. Diseño participativo</span><span class="et-chip et-3">3. Aprobación</span><span class="et-chip et-4">4. Ejecución</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Se usa en todo encuentro con la comunidad o con instituciones.</span></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1f27C0ce2WHLp3jgf2gAZ6jORFxQcGNgH?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-minuta" data-cat="registrar">
@@ -1056,10 +949,7 @@
       <h3 class="tcard-name">Minuta de acuerdos</h3>
       <p class="tcard-desc">Resumen escrito de una reunión: datos generales, temas tratados y acuerdos tomados. Se envía por correo para que quede respaldo formal.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Correo</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-1">1. Viabilidad</span><span class="et-chip et-2">2. Diseño participativo</span><span class="et-chip et-3">3. Aprobación</span><span class="et-chip et-4">4. Ejecución</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Resumir una reunión técnica con la contraparte municipal.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-6" data-open-act="act-6">Actividad 06</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1_cieDhXCrn6ImO658b2_L7MfVHXV_gHV?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-informe-resultados" data-cat="registrar">
@@ -1070,10 +960,7 @@
       <h3 class="tcard-name">Informe de resultados del taller</h3>
       <p class="tcard-desc">Ordena todo lo recogido en un taller: quiénes participaron, cómo se trabajó, qué resultados hubo y qué acuerdos se tomaron. Es el puente entre la voz de la comunidad y el encargo técnico de diseño.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Documento digital</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">Resumir el diseño participativo de una plaza: los usos actuales y los usos deseados del espacio.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-6" data-open-act="act-6">Actividad 06</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1T3WMb5K9Q5itK8umWFJjqJM-Y9_Vw4JV?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-encuesta-evaluacion" data-cat="registrar">
@@ -1084,21 +971,8 @@
       <h3 class="tcard-name">Encuesta de evaluación</h3>
       <p class="tcard-desc">Cuestionario final para saber si el proceso tuvo sentido para quienes participaron y qué aprendieron sobre cómo funcionan los proyectos públicos.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión · formulario en línea</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Etapas</span><div class="et-list"><span class="et-chip et-2">2. Diseño participativo</span></div></div>
-      <div class="tool-meta tool-ej"><span class="tool-meta-label">Ejemplo</span><span class="tool-meta-val">En el último taller de un proceso de diseño participativo.</span></div>
-      <div class="tool-meta"><span class="tool-meta-label">Se usa en</span><div class="rel-list"><a class="rel-chip" href="#act-6" data-open-act="act-6">Actividad 06</a></div></div>
-      <span class="tcard-cta tcard-cta--pending"><span class="material-symbols-outlined" aria-hidden="true">hourglass_empty</span>Material en preparación</span>
+      <a class="tcard-cta" href="https://drive.google.com/drive/folders/17nJ0fF63e2UY5X4_bAFrQMFqLsIjRim_?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article></div>
-  </div>
-</section>
-
-<section id="glosario">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="overline overline--azul">Glosario</span>
-      <h2>Las palabras del proceso, en simple</h2>
-    </div>
-    <dl class="glos"><div class="glos-item"><dt>Instancia participativa (IP)</dt><dd>Cualquier encuentro de trabajo con la comunidad: un taller, una reunión, una caminata por el terreno.</dd></div><div class="glos-item"><dt>Inversión pública</dt><dd>Proyectos financiados con fondos del Estado. Siguen un ciclo con etapas y plazos definidos, que suelen ser largos.</dd></div><div class="glos-item"><dt>Imagen objetivo</dt><dd>La idea compartida de cómo será el espacio una vez transformado.</dd></div><div class="glos-item"><dt>Sistematización</dt><dd>Ordenar lo que dijo la comunidad para convertirlo en información útil para el diseño.</dd></div><div class="glos-item"><dt>Ciclo de vida del proyecto</dt><dd>Las cuatro etapas que recorre una iniciativa: viabilidad, diseño participativo, aprobación y ejecución.</dd></div><div class="glos-item"><dt>Actor clave</dt><dd>Persona cuya participación es especialmente importante para el proyecto, como dirigentes de juntas de vecinos.</dd></div></dl>
   </div>
 </section>
 
@@ -1111,7 +985,6 @@
     </div>
     <div class="foot-meta">
       Kit de Diálogo Territorial<br>
-      <b>Versión piloto</b><br>
       www.huellalocal.cl
     </div>
   </div>
@@ -1125,21 +998,43 @@
 
 <script>
 (function(){
-  // expandir/contraer actividades
-  var btn = document.getElementById('toggleAll');
-  var acts = Array.prototype.slice.call(document.querySelectorAll('details.act'));
-  var expanded = false;
-  btn.addEventListener('click', function(){
-    expanded = !expanded;
-    acts.forEach(function(d){
-      if(expanded){ d.removeAttribute('name'); }
-      d.open = expanded;
+  // índice de actividades: seleccionar una actividad y mostrar su card de detalle
+  var idxBtns = Array.prototype.slice.call(document.querySelectorAll('.act-idx'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.act-panel'));
+  var actDetail = document.getElementById('actDetail');
+
+  function selectAct(n, scroll){
+    idxBtns.forEach(function(b){
+      var on = b.getAttribute('data-act') === n;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    btn.textContent = expanded ? 'Contraer todo' : 'Expandir todo';
+    panels.forEach(function(p){ p.classList.toggle('is-on', p.getAttribute('data-act') === n); });
+    if(scroll && actDetail){ actDetail.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  }
+
+  idxBtns.forEach(function(b){
+    b.addEventListener('click', function(){ selectAct(b.getAttribute('data-act'), true); });
+  });
+
+  // filtros de actividades por objetivo
+  var actFbtns = Array.prototype.slice.call(document.querySelectorAll('#actFilters .obj-tab'));
+  var objDesc = document.getElementById('objDesc');
+  actFbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      actFbtns.forEach(function(x){ x.classList.remove('is-on'); });
+      b.classList.add('is-on');
+      var o = b.getAttribute('data-obj');
+      idxBtns.forEach(function(idx){
+        var show = (o === 'todas') || (idx.getAttribute('data-obj') === o);
+        idx.classList.toggle('is-hidden', !show);
+      });
+      if(objDesc){ objDesc.textContent = b.getAttribute('data-desc') || ''; }
+    });
   });
 
   // filtros de herramientas
-  var fbtns = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll('#toolFilters .fbtn'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.tcard'));
   fbtns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -1172,11 +1067,17 @@
       }
       return;
     }
-    // herramienta -> actividad: abrir el details de destino
+    // herramienta -> actividad: mostrar la actividad de destino en el índice
     var rel = ev.target.closest ? ev.target.closest('a[data-open-act]') : null;
     if(rel){
-      var act = document.getElementById(rel.getAttribute('data-open-act'));
-      if(act){ act.open = true; }
+      var targetId = rel.getAttribute('data-open-act');
+      var idxBtn = document.getElementById(targetId);
+      if(idxBtn){
+        actFbtns.forEach(function(x){ x.classList.toggle('is-on', x.getAttribute('data-obj')==='todas'); });
+        idxBtns.forEach(function(idx){ idx.classList.remove('is-hidden'); });
+        if(objDesc){ objDesc.textContent = ''; }
+        selectAct(idxBtn.getAttribute('data-act'), true);
+      }
     }
   });
 })();

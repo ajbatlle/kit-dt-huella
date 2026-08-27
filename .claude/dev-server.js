@@ -24,7 +24,7 @@ const TYPES = {
 
 http.createServer((req, res) => {
   let rel = decodeURIComponent(req.url.split('?')[0]);
-  if (rel === '/') rel = '/tablero.html';
+  if (rel === '/') rel = '/index.html';
 
   const file = path.join(ROOT, rel);
   if (!file.startsWith(ROOT)) {

@@ -187,6 +187,16 @@
   .act-panel-num{flex:none;font-size:16px;font-weight:700;color:#fff;background:var(--gray-400);
     width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-top:2px}
   .act-panel-obj{font-size:12.5px;font-weight:700;color:var(--azul)}
+  .act-pdf{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--font);font-size:12.5px;font-weight:700;color:var(--carbon);
+    background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 13px;
+    cursor:pointer;transition:.14s;white-space:nowrap}
+  .act-pdf:hover{border-color:var(--naranja);color:var(--naranja)}
+  .act-pdf[disabled]{opacity:.55;cursor:progress}
+  .act-pdf .material-symbols-outlined{font-size:16px}
+  @media(max-width:620px){.act-pdf .lbl-pdf{display:none}}
+  .act-all{display:flex;justify-content:flex-end;margin:0 0 18px}
+  .act-all .act-pdf{margin:0}
   .act-panel-title{font-size:22px;font-weight:700;color:var(--carbon);line-height:1.18;margin:4px 0 8px}
   .act-panel-prop{font-size:14.5px;line-height:1.6;color:var(--text);max-width:80ch}
   .act-panel[data-obj="1"] .act-panel-num{background:var(--azul)}
@@ -252,6 +262,14 @@
   .tcard-cta .material-symbols-outlined{font-size:16px}
   .tcard-cta:hover{color:var(--azul-slate)}
   .tcard-cta--pending{color:var(--gray-400);font-weight:600;font-style:italic}
+  /* herramientas que tienen plantilla en el editor: descarga y edición conviven al pie */
+  .tcard-acciones{margin-top:auto;padding-top:4px;display:flex;align-items:center;
+    gap:18px;flex-wrap:wrap}
+  .tcard-acciones .tcard-cta{margin-top:0;padding-top:0}
+  .tcard-editar{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;
+    color:var(--naranja);text-decoration:none;transition:.15s}
+  .tcard-editar:hover{color:var(--carbon)}
+  .tcard-editar .material-symbols-outlined{font-size:16px}
   .tool-meta{display:flex;flex-direction:column;gap:5px}
   .tool-meta-label{font-size:11.5px;font-weight:700;color:var(--gray-400)}
   .tool-meta-val{font-size:13px;line-height:1.55}
@@ -281,49 +299,376 @@
 
   :focus-visible{outline:2px solid var(--naranja);outline-offset:2px;border-radius:4px}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+  /* ═══ TABLERO ═══ */
+  body.tablero{background:#EFEEF1}
+
+  .tnav{position:sticky;top:0;z-index:50;background:rgba(239,238,241,.93);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border)}
+  .tnav-inner{display:flex;align-items:center;gap:28px;height:58px;padding:0 30px}
+  .tnav-logo{flex:none;display:block;border:none;background:none;padding:0;cursor:pointer}
+  .tnav-logo img{height:23px;width:auto;display:block}
+  .tnav-nav{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .tnav-nav::-webkit-scrollbar{display:none}
+  .lbl-short{display:none}
+  .tnav-nav button{font-family:var(--font);font-size:13.5px;font-weight:600;color:var(--gray-400);
+    background:none;border:none;padding:8px 13px;border-radius:7px;cursor:pointer;transition:.14s;white-space:nowrap}
+  .tnav-nav button:hover{color:var(--carbon);background:rgba(122,128,163,.1)}
+  .tnav-nav button.is-on{color:var(--azul)}
+  /* acceso a "¿dónde se inserta el kit?": solo ícono, mismo tamaño en todos los anchos
+     para que el menú y los márgenes no se muevan nunca */
+  .tnav-ctx{margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;font-family:var(--font);color:var(--gray-400);background:none;
+    border:1px solid var(--border);border-radius:7px;padding:0;cursor:pointer;transition:.14s}
+  .tnav-ctx:hover{color:var(--azul);border-color:var(--azul-slate);background:rgba(122,128,163,.07)}
+  .tnav-ctx.is-on{color:#fff;background:var(--carbon);border-color:var(--carbon)}
+  .tnav-ctx .material-symbols-outlined{font-size:18px}
+
+  .content{padding:24px 30px 44px}
+  .viewhead{margin-bottom:22px}
+  .viewhead[hidden]{display:none}
+  .viewhead h1{font-size:23px;font-weight:700;color:var(--carbon);line-height:1.2}
+  .viewhead p{font-size:14px;color:var(--gray-400);line-height:1.55;margin-top:7px;max-width:72ch}
+  .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .pillslot{display:flex;gap:8px;flex-wrap:wrap}
+  .pillslot[hidden]{display:none}
+  .pillrow:empty{display:none}
+
+  .pillrow .fbtn,.pillrow .obj-tab{font-family:var(--font);font-size:13px;font-weight:600;
+    color:var(--carbon);background:#fff;border:1px solid var(--border);border-radius:8px;
+    padding:8px 15px;cursor:pointer;transition:.14s;white-space:nowrap;flex:none}
+  .pillrow .fbtn:hover,.pillrow .obj-tab:hover{border-color:var(--azul);color:var(--azul)}
+  .pillrow .fbtn.is-on,.pillrow .obj-tab.is-on{background:var(--carbon);border-color:var(--carbon);color:#fff}
+  .pillrow .obj-tabs{display:contents;border:none;margin:0}
+  .pillrow .obj-tab{border-bottom:1px solid var(--border)}
+  .pillrow .obj-tab.is-on{border-bottom-color:var(--carbon)}
+  .pillrow .obj-tab-dot{width:7px;height:7px;border-radius:50%;margin-right:7px;display:inline-block;vertical-align:middle}
+  .pillrow .filters{display:contents;margin:0}
+
+  /* ═══ teselas ═══ */
+  .board{display:grid;grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:clamp(120px,calc((100vh - 160px)/4),200px);gap:12px}
+  .tile{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--border);background:#fff;
+    padding:0;display:flex;flex-direction:column;text-align:left;font-family:var(--font);color:inherit;
+    text-decoration:none;appearance:none;-webkit-appearance:none;
+    transition:transform .2s,box-shadow .2s,opacity .3s,filter .3s;
+    animation:tileIn .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--i,0)*50ms)}
+  @keyframes tileIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+  .tile--door{cursor:pointer}
+  .tile--door:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(77,78,86,.14)}
+  .board.is-preview .tile:not(.is-match){opacity:.24;filter:saturate(.12)}
+  .tile-body{flex:1;min-height:0;padding:24px;display:flex;flex-direction:column}
+
+  .t-intro{grid-column:span 2;grid-row:span 2}
+  .t-obj{grid-column:span 1;grid-row:span 2}
+  .t-ciclo{grid-column:span 1;grid-row:span 2}
+  .t-act{grid-column:span 2;grid-row:span 2}
+  .t-her{grid-column:span 2;grid-row:span 2}
+
+  .tile-title{font-size:26px;font-weight:700;color:var(--carbon);line-height:1.12}
+  .tile-sub{font-size:15.5px;font-weight:600;color:var(--azul);margin-top:5px}
+  .tile-desc{font-size:13.5px;line-height:1.6;color:var(--text);margin-top:14px;max-width:52ch}
+  .tile-count{font-size:44px;font-weight:700;line-height:1;color:var(--carbon);margin-top:auto}
+  .tile-name{font-size:20px;font-weight:700;color:var(--carbon);line-height:1.15;margin-top:3px}
+  .tile-go{position:absolute;right:18px;bottom:18px;width:34px;height:34px;border-radius:50%;background:#fff;
+    border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--carbon);transition:.16s}
+  .tile-go .material-symbols-outlined{font-size:17px}
+  .tile--door:hover .tile-go{background:var(--carbon);color:#fff;border-color:var(--carbon)}
+  .t-ciclo .tile-body{justify-content:flex-end}
+  .tile-steps{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .tile-steps li{font-size:13px;font-weight:600;color:var(--gray-400);padding-left:16px;position:relative}
+  .tile-steps li::before{content:'';position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;
+    background:rgba(122,128,163,.35)}
+
+  .t-obj .tile-body{padding:0;justify-content:flex-end}
+  .obj-w-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 16px}
+  .obj-w-head span{font-size:20px;font-weight:700;line-height:1.15;color:var(--carbon)}
+  .obj-w-row{display:flex;align-items:center;gap:10px;width:100%;font-family:var(--font);font-size:13px;
+    font-weight:600;color:var(--carbon);background:none;border:none;border-top:1px solid var(--border);
+    padding:13px 22px;cursor:pointer;text-align:left;transition:.14s}
+  .obj-w-row:hover{background:var(--gray-50);color:var(--azul)}
+  .obj-w-dot{width:9px;height:9px;border-radius:50%;flex:none}
+
+  .her-peek{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:6px;padding-right:42px}
+  .her-peek li{font-size:12.5px;font-weight:600;color:var(--carbon);opacity:.7;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .her-peek li.is-more{opacity:.45}
+
+  /* ═══ mesh gradients ═══ */
+  .mesh{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#4D4E56;contain:paint}
+  .mb{position:absolute;border-radius:50%;filter:blur(42px);will-change:transform;
+    animation-delay:calc(var(--i,0) * -3.5s)}
+  .mb1{width:78%;height:96%;left:-18%;top:-26%;animation:drift1 26s ease-in-out infinite alternate}
+  .mb2{width:70%;height:88%;left:44%;top:16%;animation:drift2 34s ease-in-out infinite alternate}
+  .mb3{width:60%;height:78%;left:14%;top:42%;animation:drift3 21s ease-in-out infinite alternate}
+  @keyframes drift1{0%{transform:none}100%{transform:translate(26%,22%) scale(1.18)}}
+  @keyframes drift2{0%{transform:none}100%{transform:translate(-30%,-18%) scale(1.22)}}
+  @keyframes drift3{0%{transform:none}100%{transform:translate(16%,-26%) scale(.88)}}
+  @media(prefers-reduced-motion:reduce){.mb{animation:none}}
+  .grain{position:absolute;inset:0;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMjAnIGhlaWdodD0nMjIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMicgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHR5cGU9J21hdHJpeCcgdmFsdWVzPScwIDAgMCAwIDEgIDAgMCAwIDAgMSAgMCAwIDAgMCAxICAwIDAgMCAwLjQ1IDAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4K');
+    background-size:220px 220px;mix-blend-mode:overlay;opacity:.55}
+  .mesh::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(44,45,51,.34) 0%,rgba(44,45,51,.20) 46%,rgba(44,45,51,.44) 100%)}
+
+  /* foto montada sobre el gradiente, en multiply, con acercamiento lento (Ken Burns) */
+  .photo{position:absolute;inset:0;overflow:hidden;mix-blend-mode:multiply;opacity:.7}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:54% 42%;
+    animation:ken 34s ease-in-out infinite alternate;will-change:transform}
+  @keyframes ken{0%{transform:scale(1.04)}100%{transform:scale(1.20)}}
+  @media(prefers-reduced-motion:reduce){.photo img{animation:none}}
+
+  .t-intro .mesh{background:#4A4D58}
+  .t-intro .mb1{background:#7A80A3;opacity:.9}
+  .t-intro .mb2{background:#5E6583;opacity:.9}
+  .t-intro .mb3{background:#9098BE;opacity:.45}
+  .t-intro .tile-body{justify-content:flex-end}
+  /* la foto en multiply ya oscurece: el velo del mesh solo se necesita al pie, bajo el texto */
+  .t-intro .mesh::after{background:linear-gradient(180deg,rgba(44,45,51,0) 38%,rgba(44,45,51,.46) 100%)}
+
+  .t-obj .mb1{background:#8DC899;opacity:.68}
+  .t-obj .mb2{background:#7A80A3;opacity:.6}
+  .t-obj .mb3{background:#8DC899;opacity:.45}
+
+  .t-ciclo .mesh{background:#494C57}
+  .t-ciclo .mb1{background:#7A80A3;opacity:.92}
+  .t-ciclo .mb2{background:#9AA1C4;opacity:.5}
+  .t-ciclo .mb3{background:#E28757;opacity:.16}
+
+  .t-act .mb1{background:#8DC899;opacity:.66}
+  .t-act .mb2{background:#E28757;opacity:.72}
+  .t-act .mb3{background:#8DC899;opacity:.4}
+
+  .t-her .mb1{background:#E28757;opacity:.9}
+  .t-her .mb2{background:#7A80A3;opacity:.48}
+  .t-her .mb3{background:#E28757;opacity:.55}
+
+  /* texto sobre mesh */
+  .tile{border-color:rgba(255,255,255,.14)}
+  .tile-body{position:relative;z-index:1}
+  .tile-title,.tile-name,.tile-count{color:#fff}
+  .tile-sub{color:rgba(255,255,255,.84)}
+  .tile-desc{color:rgba(255,255,255,.88)}
+  .tile-steps li{color:rgba(255,255,255,.62)}
+  .tile-steps li::before{background:rgba(255,255,255,.32)}
+  .obj-w-head span{color:#fff}
+  .obj-w-row{color:rgba(255,255,255,.9);border-top-color:rgba(255,255,255,.16)}
+  .obj-w-row:hover{background:rgba(255,255,255,.12);color:#fff}
+  .obj-w-row em{color:rgba(255,255,255,.6)}
+  .her-peek li{color:rgba(255,255,255,.86);opacity:1}
+  .her-peek li.is-more{color:rgba(255,255,255,.55);opacity:1}
+  .tile-go{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.32);color:#fff;
+    backdrop-filter:blur(6px)}
+  .tile--door:hover .tile-go{background:#fff;color:var(--carbon);border-color:#fff}
+  .tile--door:hover{box-shadow:0 16px 36px rgba(44,45,51,.28)}
+
+  /* ═══ hovertext ═══ */
+  .hovertip{position:fixed;z-index:200;pointer-events:none;background:var(--carbon);color:#fff;
+    font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:6px;
+    opacity:0;transform:translateY(5px);transition:opacity .13s,transform .13s;white-space:nowrap;
+    box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .hovertip.is-on{opacity:1;transform:none}
+
+  /* ═══ vistas ═══ */
+  .panel{transition:opacity .22s ease,transform .22s ease}
+  .panel[hidden]{display:none}
+  .panel.is-leaving{opacity:0;transform:translateY(-6px) scale(.995)}
+  .panel.is-entering{opacity:0;transform:translateY(12px)}
+  .panel > section{padding:0}
+  .panel .wrap{max-width:none;padding:0}
+  .panel .sec-head{display:none}
+  .panel .obj-desc{margin-top:0}
+  .tgrid{grid-template-columns:repeat(auto-fill,minmax(262px,1fr))}
+  /* actividades: el índice pasa a columna lateral para que la ficha quede siempre a la vista */
+  #p-actividades .wrap{display:grid;grid-template-columns:288px minmax(0,1fr);gap:16px;align-items:start}
+  #p-actividades .obj-desc{grid-column:1 / -1;margin:0}
+  #p-actividades .act-all{grid-column:1 / -1;margin:0 0 2px}
+  #p-actividades .act-index{grid-template-columns:1fr;gap:8px;margin:0;
+    position:sticky;top:74px;max-height:calc(100vh - 92px);overflow-y:auto;scrollbar-width:thin}
+  #p-actividades .act-detail{margin:0}
+  @media(max-width:900px){
+    #p-actividades .wrap{grid-template-columns:1fr}
+    #p-actividades .act-index{position:static;max-height:none;
+      grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  }
+  .tcard,.act-detail,.act-idx{border-radius:10px}
+
+  /* ═══ ¿dónde se inserta el kit? ═══ */
+  /* tres bloques que se despliegan; solo uno abierto a la vez */
+  #p-contexto .wrap{display:flex;flex-direction:column;gap:10px;min-height:calc(100vh - 250px)}
+  .acc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);
+    border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);
+    animation:tileIn .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+  .acc.is-open{flex:1}
+  .acc-h{display:flex;align-items:center;gap:16px;width:100%;padding:17px 22px;
+    font-family:var(--font);background:none;border:none;cursor:pointer;text-align:left;
+    transition:background .15s}
+  .acc-h:hover{background:var(--gray-50)}
+  .acc-n{flex:none;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;
+    justify-content:center;font-size:14px;font-weight:700;color:var(--naranja);
+    border:1.5px solid rgba(226,135,87,.5);transition:.18s}
+  .acc.is-open .acc-n{background:var(--naranja);border-color:var(--naranja);color:#fff}
+  .acc-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .acc-t{font-size:17px;font-weight:700;color:var(--carbon);line-height:1.2}
+  .acc-s{font-size:12.5px;font-weight:600;color:var(--gray-400);line-height:1.35}
+  .acc-v{margin-left:auto;display:flex;color:var(--naranja);transition:transform .25s}
+  .acc.is-open .acc-v{transform:rotate(180deg)}
+
+  /* las partes de cada bloque: columnas separadas por filetes, sin cajas dentro de la caja */
+  .partes{display:none;border-top:1px solid var(--border)}
+  .acc.is-open .partes{display:flex;flex:1;animation:accIn .3s ease both}
+  @keyframes accIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.acc.is-open .partes{animation:none}}
+  .parte{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px;
+    padding:20px 22px 22px;border-left:1px solid var(--border);transition:background .15s}
+  .parte:first-child{border-left:none}
+  .parte:hover{background:var(--gray-50)}
+  /* el número arriba y el texto abajo: la columna ocupa el alto del bloque abierto */
+  .parte-n{margin-bottom:auto;font-size:30px;font-weight:700;line-height:1;color:var(--naranja)}
+  .parte-t{font-size:15px;font-weight:700;color:var(--carbon);line-height:1.25}
+  .parte-d{font-size:12.5px;line-height:1.6;color:var(--text)}
+
+  @media(max-height:820px){
+    .acc-h{padding:14px 20px}
+    .parte{padding:16px 20px 18px;gap:7px}
+    .parte-n{font-size:26px}
+  }
+  @media(max-width:900px){
+    #p-contexto .wrap{min-height:0}
+    .partes{flex-wrap:wrap}
+    .parte{flex:1 1 45%;border-left:none;border-top:1px solid var(--border)}
+    .parte:first-child,.parte:nth-child(2){border-top:none}
+  }
+  @media(max-width:560px){
+    .parte{flex:1 1 100%}
+    .parte:nth-child(2){border-top:1px solid var(--border)}
+  }
+  @media(max-width:1000px){
+    .tnav-inner{padding:0 20px;gap:16px}
+    .content{padding:20px 20px 36px}
+    .board{grid-template-columns:repeat(2,1fr);grid-auto-rows:158px}
+    .t-intro,.t-act,.t-her{grid-column:span 2}
+    .t-obj,.t-ciclo{grid-column:span 1;grid-row:span 2}
+  }
+  /* el menú no cabe en una línea junto al logo: pasa a dos filas y acorta la etiqueta larga */
+  @media(max-width:700px){
+    .tnav-inner{flex-direction:column;align-items:stretch;gap:0;height:auto;padding:11px 16px 0}
+    .tnav-logo{margin-bottom:11px}
+    .tnav-nav{margin:0 -16px;padding:0 16px 9px}
+    .tnav-nav button{font-size:12.5px;padding:7px 10px}
+    .lbl-full{display:none}
+    .lbl-short{display:inline}
+    /* en dos filas el acceso se ancla arriba a la derecha, a la altura del logo */
+    .tnav-inner{position:relative}
+    .tnav-ctx{position:absolute;top:7px;right:16px;margin:0}
+  }
+  @media(max-width:620px){
+    .board{grid-template-columns:1fr;grid-auto-rows:auto}
+    .t-intro,.t-act,.t-her,.t-ciclo,.t-obj{grid-column:span 1;grid-row:span 1}
+    .t-intro,.t-ciclo,.t-act,.t-her,.t-obj{min-height:220px}
+    .tile-desc{max-width:none}
+    .viewhead h1{font-size:19px}
+  }
+
 </style>
 </head>
-<body>
+<body class="tablero">
 
-<header class="nav">
-  <div class="nav-inner">
-    <a href="#top" aria-label="Huella Local"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxzdmcgaWQ9IkNhcGFfMSIgZGF0YS1uYW1lPSJDYXBhIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTQ3MC45MyAzMDUuOTgiPgogIAogIDxnPgogICAgPHBhdGggZmlsbD0iIzc4QUE2RCIgZD0iTTMzMS40LDEyOC4wMmMxLjItLjI0LDEuNjgtLjk2LDIuMjktMS40Nyw2LjE1LTUuMTksMTIuNzUtOS42MywyMC41NS0xMiw3Ljc0LTIuMzUsMTUuNTctMi42MSwyMy40NC0uNzcsOC43OCwyLjA1LDE1LjIzLDcuMTcsMTkuNTQsMTUuMDMsMi45Nyw1LjQyLDQuNTQsMTEuMjcsNS4zOCwxNy4zMy43NCw1LjMuOTYsMTAuNjQuOTUsMTUuOTktLjA0LDIxLjg4LS4wMiw0My43Ni0uMDEsNjUuNjUsMCwuNTgsMCwxLjE1LDAsMS43M3EtLjAyLDIuMzEtMi4yNywyLjM0Yy0uMDgsMC0uMTYsMC0uMjUsMC05Ljg5LDAtMTkuNzksMC0yOS42OCwwLTIuNTgsMC0yLjQzLjE3LTIuNDMtMi40LDAtMTAuOTQsMC0yMS44OCwwLTMyLjgyLDAtMTEuNDMuMDEtMjIuODcsMC0zNC4zLDAtMy43MS0uMzQtNy4zOS0xLjQtMTAuOTctMS44Ny02LjM0LTUuNjUtOS4yLTEyLjI5LTkuMzQtNC40OC0uMS04LjY2LjkyLTEyLjQ4LDMuMjktMy4yNCwyLjAxLTYuMSw0LjQ4LTguODQsNy4xMS0uOTYuOTItMSwxLjk3LTEsMy4xNC4wMSwyMy4yOC4wMiw0Ni41Ni4wMiw2OS44NCwwLDEuNTYuMDIsMy4xMy0uMDIsNC42OS0uMDQsMS43MS0uMDYsMS43NS0xLjg0LDEuNzYtMTAuMjIuMDItMjAuNDUuMDItMzAuNjcsMC0xLjgxLDAtMS44NC0uMDUtMS44NS0yLjAzLS4wMi02LjY2LS4wMy0xMy4zMy0uMDMtMTkuOTksMC00NSwwLTkwLDAtMTM0Ljk5LDAtMS44MS0uMDctMy42Mi0uMDktNS40My0uMDItMS43Ni4wMi0xLjgxLDEuNzUtMS44NiwxLjA3LS4wMywyLjE0LDAsMy4yMiwwLDkuMDcsMCwxOC4xNC0uMDEsMjcuMjEsMCwyLjI4LDAsMi4zLjAzLDIuMywyLjM0LDAsMTIuMTcuMDIsMjQuMzUtLjA0LDM2LjUyLS4wMyw2LjM0LS44OCwxMi42My0xLjIzLDE4Ljk1LS4wNC44Mi0uMTUsMS42My0uMjUsMi42N1oiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik01MDQuMzMsMjE1LjQ2Yy0uOTEsMS0xLjc5LDEuOTctMi42NiwyLjk0LTMuNiw0LTcuNjMsNy41My0xMi4yOCwxMC4yNi0xMC41Nyw2LjIyLTIxLjg4LDcuNDUtMzMuNjIsNC4zMi05LTIuNC0xNS4xOS04LjI3LTE5LjE1LTE2LjU5LTIuODMtNS45NS00LjE2LTEyLjI4LTQuODEtMTguNzgtLjQ5LTQuOTItLjU5LTkuODUtLjU4LTE0Ljc5LjAyLTIxLjE0LDAtNDIuMjgsMC02My40MiwwLS41OCwwLTEuMTUsMC0xLjczLjAyLTIuMzEuMDItMi4zMywyLjI3LTIuMzMsNy41LDAsMTUsMCwyMi41MSwwLDIuNTYsMCw1LjExLS4wMSw3LjY3LDAsMi4yNC4wMSwyLjI1LjAzLDIuMjUsMi4zNSwwLDE1LjE0LDAsMzAuMjcsMCw0NS40MSwwLDcuMjQtLjAyLDE0LjQ4LDAsMjEuNzIsMCwzLjguMzcsNy41NiwxLjQ3LDExLjIxLDEuODEsNi4wMiw1LjQ0LDguNzYsMTEuNzEsOS4wOSw2LjE5LjMyLDExLjUxLTEuNjEsMTYtNS44NC40OC0uNDUuOTUtLjkxLDEuNDEtMS4zOXE0LjUzLTQuNzcsNC41Mi0xMS4zYzAtMjIuNywwLTQ1LjQxLDAtNjguMTEsMC0uNDEsMC0uODIsMC0xLjIzLjA2LTEuODUuMDYtMS44OSwxLjk4LTEuODksMTAuMjItLjAxLDIwLjQ1LS4wMSwzMC42NywwLDIsMCwyLjAzLjA0LDIuMDQsMi4wOS4wMSw5LjMsMCwxOC41OSwwLDI3Ljg5LDAsMjcuOCwwLDU1LjYxLS4wMSw4My40MSwwLDMuMzQuNDYsMy4wOC0yLjk4LDMuMDktNy42Ny4wMS0xNS4zMywwLTIzLDAtMi4zOCwwLTIuMzYtLjAyLTIuNzItMi4zOS0uNjQtNC4yMy0xLjMxLTguNDUtMS45Ny0xMi42Ny0uMDYtLjM5LS4wMi0uODMtLjczLTEuMzFaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjNzhBQTZEIiBkPSJNODg1Ljc1LDIxOS43MWMtMS4zNS40NS0yLjA3LDEuMzgtMi45NCwyLjA5LTUuNjcsNC42MS0xMS43Niw4LjQ1LTE4Ljc4LDEwLjctNy41NiwyLjQyLTE1LjIsMi44Mi0yMi44OS43NS0xMC44OS0yLjkzLTE4LjM0LTkuOC0yMi4zMi0yMC4yNC0zLjA0LTcuOTktMy4yOC0xNi4yNC0uODMtMjQuNDYsMi40Mi04LjE0LDcuNzctMTQsMTQuODgtMTguMzcsNy4wOS00LjM2LDE0Ljg2LTcuMDIsMjIuOS04Ljk5LDcuNzctMS45LDE1LjY1LTMuMjEsMjMuNi00LjA0LjQxLS4wNC44MS0uMTQsMS4yMi0uMTcsMS4xNC0uMDksMS41My0uNjIsMS4zNi0xLjc5LTEuMTItNy40NS00LjUyLTEzLjY2LTE0LjUyLTE0Ljg2LTYuMzEtLjc1LTEyLjMuNDMtMTguMTksMi40Ny01LjE1LDEuNzgtMTAuMDEsNC4yMi0xNC43NSw2Ljg5LTEuNjQuOTItMS42OC45MS0yLjU3LS43NC0zLjM1LTYuMTQtNi42Ny0xMi4yOS0xMC4wMS0xOC40My0xLjQtMi41OC0xLjQyLTIuNiwxLjAyLTQuMDQsNi44NC00LjAyLDE0LjAzLTcuMjQsMjEuNTUtOS43OCw4LjM2LTIuODMsMTYuOTktNC4wMywyNS43NS00LjE0LDUuNjktLjA3LDExLjM1LjU1LDE2Ljg1LDIuMiwxMi4xOSwzLjY1LDIwLjUzLDExLjQ0LDI1LjEyLDIzLjI2LDMuMzIsOC41Niw0LjQxLDE3LjUsNC40MywyNi42MS4wMywxOS4zMy4wMSwzOC42Ni4wMSw1Ny45OSwwLDIuNDcuMDIsNC45NC0uMDIsNy40LS4wMiwxLjc1LS4wNSwxLjgtMS43OCwxLjgxLTguMjQuMDItMTYuNDktLjAyLTI0LjczLjA0LTEuMzguMDEtMS44NS0uNTUtMi4wOC0xLjc2LS40OS0yLjU4LTEuMDQtNS4xNi0xLjU5LTcuNzMtLjE4LS44NS0uNDUtMS42OS0uNzEtMi42N1pNODgxLjk4LDE4OC4yNWgtLjAxYzAtMi42MywwLTUuMjYsMC03Ljg5LDAtMi43Mi0uMDItMi43NC0yLjc5LTIuMy0zLjU4LjU2LTcuMTMsMS4yNy0xMC42MywyLjIxLTQuNjQsMS4yNC05LjEzLDIuODQtMTMuMDYsNS42OC0zLjk0LDIuODQtNi4wNSw2LjU1LTUuNzcsMTEuNTcuMjYsNC41NCwyLjQ2LDcuNzksNi43Nyw5LjMsMy42OCwxLjI4LDcuNDcsMS4yNywxMS4yMi40NSw1LjU0LTEuMjIsOS42NC00LjgxLDEzLjYtOC41OS42Ny0uNjQuNy0xLjQzLjY5LTIuMjctLjAyLTIuNzEsMC01LjQzLDAtOC4xNFoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik02MjcuNTQsMTgzLjU3Yy0xMC43MiwwLTIxLjQzLDAtMzIuMTUsMC0yLjkyLDAtMi45NS4wMy0yLjE5LDIuODEuMzksMS40Mi44NCwyLjg0LDEuMzcsNC4yMiwzLjcsOS41OSwxMC44NCwxNS4wOSwyMC44MSwxNi45NCwxMC42NywxLjk3LDIwLjYxLS40MiwzMC4wMi01LjUxcTIuNTctMS4zOSwzLjkxLDEuMDRjMy4wNiw1LjU1LDYuMSwxMS4xLDkuMTYsMTYuNjUuODUsMS41NSwxLjMxLDEuNTEtLjc0LDIuODMtNy44NCw1LjA2LTE2LjM2LDguNDgtMjUuNDYsMTAuNDQtMTIuMjgsMi42NC0yNC40MywyLjE1LTM2LjI4LTIuMTMtMTYuNjUtNi4wMy0yNy44OS0xNy41NS0zMy4zNS0zNC4zMS01LjMyLTE2LjMzLTUuMTktMzIuODEsMS4zLTQ4Ljc5LDcuNC0xOC4yMSwyMC43NC0zMC4wMyw0MC4yMy0zNC4xMywxMC45OS0yLjMxLDIxLjgzLTEuMTYsMzIuMTYsMy40Nyw5LjY2LDQuMzMsMTYuNDUsMTEuNjEsMjEuMDYsMjEuMDEsMy40MSw2Ljk2LDUuMTEsMTQuMzcsNS45MywyMi4wMy43NCw2LjkxLjQxLDEzLjgtLjUsMjAuNjctLjA0LjMzLS4wNy42Ni0uMTMuOTgtLjM3LDEuNzUtLjUzLDEuODgtMi4yNywxLjg4LTEwLjk2LDAtMjEuOTMsMC0zMi44OSwwLDAtLjAzLDAtLjA1LDAtLjA4Wk01OTIuNDksMTYwLjc2YzEuMDQsMCwxLjg1LDAsMi42NiwwLDcsMCwxNCwwLDIxLjAxLDAsNS4zNSwwLDEwLjcxLjAxLDE2LjA2LDAsMS44LDAsMS44Ni0uMDUsMS44NC0xLjc1LS4wNi00LjM1LTEuMDItOC40OC0zLjI3LTEyLjI0LTIuMDMtMy4zOS01LjAxLTUuNi04Ljc2LTYuODItMy41My0xLjE0LTcuMTUtMS4xOS0xMC43Ni0uNy0xMS44MiwxLjYtMTguMSwxMi41OS0xOC43OCwyMS41MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik03NTQuNjIsMTM1Ljk5YzAtMjEuMy0uMDEtNDIuNi4wMy02My45MSwwLTEuNDMtLjgyLTMuMjEuMzItNC4yNC45OS0uODksMi42OS0uMyw0LjA3LS4zLDkuMDctLjAyLDE4LjE0LDAsMjcuMiwwLC42NiwwLDEuMzIuMDIsMS45OC4wMy44MiwwLDEuMTkuNDIsMS4xOCwxLjIyLS4wMS43NCwwLDEuNDgsMCwyLjIyLDAsNDIuMDMsMCw4NC4wNiwwLDEyNi4wOSwwLDEuNzMsMCwzLjQ1LjYxLDUuMTEuOTQsMi41NywzLjIxLDQuNDksNi4xOCw0LjM3LDMuNjYtLjE0LDMuNjItLjAxLDQuMTksMy42OSwxLDYuNSwyLjA2LDEyLjk5LDMuMSwxOS40OC4zMiwxLjk2LjM1LDIuMDEtMS41MiwyLjYxLTYuMTIsMS45Ny0xMi40MSwyLjQ1LTE4LjgsMi4wNi00LjgzLS4zLTkuNDQtMS4zNS0xMy43Mi0zLjY5LTUuMjktMi44OS04LjgtNy4zMi0xMS4xMS0xMi43OS0yLjA3LTQuOTEtMy4wNS0xMC4wNi0zLjQzLTE1LjMzLS4zOC01LjI1LS4yNy0xMC41Mi0uMjctMTUuNzktLjAzLTE2Ljk0LS4wMS0zMy44OS0uMDEtNTAuODNoLS4wMVoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik02ODcuNSwxMzUuNDhjMC0yMS41NCwwLTQzLjA4LDAtNjQuNjMsMC0uNjYuMDMtMS4zMiwwLTEuOTctLjA0LS45NC40LTEuMzYsMS4zMy0xLjMzLjMzLjAxLjY2LDAsLjk5LDAsOS45NywwLDE5Ljk0LDAsMjkuOTEuMDEuNDEsMCwuODIuMDIsMS4yNC4wMy44MywwLDEuMTcuNDUsMS4xNSwxLjI1LS4wMS43NCwwLDEuNDgsMCwyLjIyLDAsNDEuNzcsMCw4My41NCwwLDEyNS4zMSwwLDEuODEtLjAzLDMuNjIuNTcsNS4zNywxLjAyLDIuOTcsMi44Myw1LjE1LDYuNzUsNC44NywzLjI2LS4yMywzLjE5LS4wNywzLjcsMy4yNiwxLjAxLDYuNTgsMi4xMSwxMy4xNCwzLjE5LDE5LjcxLjM1LDIuMTQuNCwyLjItMS42MSwyLjgyLTguNzgsMi43MS0xNy42OCwzLjExLTI2LjU3Ljc3LTcuNTktMi0xMy4wNS02Ljc1LTE2LjQxLTEzLjg4LTIuNzEtNS43Ni0zLjctMTEuODktNC4xMS0xOC4xNi0uMTItMS44LS4xMy0zLjYyLS4xMy01LjQyLDAtMjAuMDYsMC00MC4xMiwwLTYwLjE5WiI+PC9wYXRoPgogIDwvZz4KICA8Zz4KICAgIDxwYXRoIGZpbGw9IiNCOEJENTciIGQ9Ik0yMzQuNCwyMjIuNDFjLTEwLjMtOS40OC0xOC4wOS0yMC40My0yMS40Ni0zNC4xOS0xLjY3LTYuODEtMi41Mi0xMy43NC0zLjQ2LTIwLjY2LTEuNDItMTAuNDMtMy4xMy0yMC44LTYuNTgtMzAuODEtNC43Mi0xMy43MS0xMi41LTI1LjI3LTIzLjg3LTM0LjQxLTkuNDQtNy41OS0xOS41OC0xMy45My0zMS4xLTE3Ljg5LTguNy0yLjk5LTE3LjYyLTQuNjUtMjYuODgtNC43My05Ljk4LS4wOS0xOS43NCwxLjEzLTI5LjIzLDQuMTUtMTMuMjcsNC4yMi0yNC4zMSwxMS45Ny0zMy43NywyMi4wMy03Ljg2LDguMzYtMTQuNTQsMTcuNjUtMjEuMTgsMjYuOTctNC40OSw2LjMtOC42NiwxMi44Mi0xMy43MiwxOC43LTUuNTYsNi40Ny0xMS44MSwxMi4xNS0xOS4wNCwxNi43NC0uODMuNTMtMS42NSwxLjEtMi42MSwxLjM3Qy42LDE2OS45NywwLDE2OS42MSwwLDE2OC42N2MwLTYsLjAxLTEyLC4wOS0xOCwuMDItMS4yMi45OC0yLjA2LDEuNzItMi45MiwzLjQtMy45Miw2Ljg2LTcuNzgsMTAuMjItMTEuNzMsNC4zOS01LjE1LDcuODItMTAuOTksMTEuNzEtMTYuNSw3LjAzLTkuOTcsMTQuNDYtMTkuNjEsMjMuMzUtMjguMDMsMTQuODktMTQuMTEsMzIuMDMtMjQuMTIsNTIuMzItMjguMjgsMTAuNDItMi4xNCwyMC45MS0yLjM1LDMxLjQ3LS44OSwxNi4yMiwyLjI0LDMxLjM0LDcuNjEsNDUuNDIsMTUuODMsMjMuNjQsMTMuOCwzOC45LDM0LjAyLDQ1Ljk5LDYwLjQxLDIuNjEsOS43MSw0LjEzLDE5LjYxLDUuNDcsMjkuNTUuNjYsNC44OSwxLjMzLDkuNzcsMi4zMSwxNC42MSwxLjI4LDYuMzMsNC4wMiwxMS45Nyw3LjkzLDE3LjA3LjYuNzgsMS4yMiwxLjU2LDEuNzUsMi4zOC43NCwxLjE2LDEuMDEsMi40LjU0LDMuNzYtMS44LDUuMjktMy41OSwxMC41OC01LjQsMTUuODctLjA3LjItLjI5LjM2LS41Mi42MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNCOEJENTciIGQ9Ik00My4yMywyNjguOTJjMS42OS0uOTMsMy4zOS0xLjg5LDUuMTItMi44LDEwLjItNS4zOSwyMC4yLTExLjEzLDI5LjU3LTE3Ljg5LDIzLjg3LTE3LjIzLDQyLjQyLTM5LjA2LDU2LjM5LTY0Ljg2LDItMy42OSw0LTcuMzgsNS42NS0xMS4yNCw1LjcxLTEzLjI5LTEuOTctMjcuNzUtMTYuMjMtMzAuNC01LjQtMS0xMC41LS4wMi0xNS4xLDMuMS00LjE5LDIuODUtNy4yOSw2LjYyLTkuNDcsMTEuMTctMy4yLDYuNjktNi45MSwxMy4xLTExLjA0LDE5LjI1LTEzLjY1LDIwLjM0LTMxLjM1LDM2LjI5LTUyLjc4LDQ4LjE2LTUuMTIsMi44NC0xMC4zNSw1LjQ0LTE1Ljc1LDcuNy0xLjg3Ljc5LTEuODkuNzQtMi43NC0xLjA0LTEuOTQtNC4wOS0zLjY2LTguMjctNS4zNC0xMi40Ny0uOC0yLS40Mi0xLjk0LDEuMTMtMi43NSw2Ljc5LTMuNTUsMTMuNjctNi45MiwyMC4yMy0xMC44OSwxNy43Ni0xMC43NCwzMi4wOC0yNC44OCw0Mi41NC00Mi44MywzLjAyLTUuMTksNS44NS0xMC40OCw4Ljc4LTE1LjczLDMuMzMtNS45Nyw3LjU2LTExLjE2LDEzLjE5LTE1LjEzLDguMjQtNS44MSwxNy41Mi03LjI5LDI3LjMxLTYuNCw4LjExLjczLDE1LjQxLDMuNTksMjEuNDQsOS4xNCwxMS41MiwxMC42MSwxOC43MywyOC44NCwxMC4wNiw0Ny4wMS0xMC4zMiwyMS42My0yMy4zOCw0MS4zNC00MC4wMyw1OC42Ny0xNi4xMywxNi43OS0zNC42NywzMC4zLTU1LjIzLDQxLjE2LS42NS4zNS0xLjMzLjY0LTIuMDEuOTQtMS41LjY2LTIuODkuNDYtNC4xNy0uNTUtLjUyLS40MS0xLjAzLS44Mi0xLjUxLTEuMjctMi44MS0yLjY2LTUuNjMtNS4zMS04LjQyLTgtLjU4LS41NS0xLjMyLS45OS0xLjYyLTIuMDVaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjQjhCRDU3IiBkPSJNNi43LDIwMy4yM2MtMS4zMS01LjA0LTIuNDItMTAuMTctMy40Mi0xNS4zMy0uMjUtMS4yOC4zLTIuMjMsMS4yMS0zLjA1LDEuMTEtMS4wMSwyLjQ1LTEuNjUsMy43Ni0yLjM0LDEwLjU3LTUuNTYsMjAuMy0xMi4yNywyOC41Mi0yMSw3LjMzLTcuOCwxMi45OS0xNi43NywxNy44OS0yNi4yMywyLjU4LTQuOTcsNS4yMi05Ljg5LDguNTktMTQuNCwxMC4yOC0xMy43OSwyNC4wMy0yMi4yOCw0MC42MS0yNi4zMiwxOC4wNy00LjQsMzUuMjEtMS4zOSw1MS40NCw3LjE4LDE1LjAyLDcuOTMsMjYuMDMsMTkuNjksMzIuNjQsMzUuNDEsMi44Niw2LjgsNC4yNiwxMy45OCw1LjY5LDIxLjE1LDEuODksOS41MywyLjk4LDE5LjE3LDMuOTMsMjguODIsMS4yNiwxMi43Myw2LjA5LDIzLjc4LDE1LjMzLDMyLjgyLDQuNzcsNC42Nyw5LjU3LDkuMjksMTQuNTcsMTMuNzEsMS40LDEuMjQsMS40MiwxLjI2LjUzLDIuOC0yLjQ3LDQuMjctNC45Niw4LjU0LTcuNDQsMTIuOC0uNDYuOC0uODQsMS43My0xLjk4LjY4LTcuNzctNy4xMS0xNS45OS0xMy43Ni0yMi43OC0yMS44OS0xMC42My0xMi43NS0xNS45OC0yNy4zNy0xNi40MS00My45NS0uMzMtMTIuNzMtMi40OS0yNS4yLTcuMDctMzcuMTUtMy42MS05LjQzLTguNzUtMTcuODQtMTYuODgtMjQuMi03LjM3LTUuNzctMTUuNzYtOS4xNi0yNC44Ny0xMC45Mi03LjI2LTEuNC0xNC41NC0xLjc2LTIxLjg2LS4zMS0xMC40NywyLjA3LTE5LjE0LDcuMjgtMjYuNDgsMTQuOS01LjkxLDYuMTQtOS45NywxMy40Ni0xMy43MywyMC45OC00LjE4LDguMzYtOS40MSwxNi4wMi0xNS41MiwyMy4wOS04LjA1LDkuMzEtMTcuNDcsMTYuOTctMjguMTIsMjMuMS01LjQyLDMuMTItMTAuOTYsNi4wNS0xNi40NSw5LjA2LS40OS4yNy0uOTQuNjctMS43LjU3WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0I4QkQ1NyIgZD0iTTI0NC40MiwxODMuNzljLTIuNjItMTIuNTgtNS4xMy0yNC44MS03LjczLTM3LjAyLTEuOTgtOS4zMy00LjAxLTE4LjY2LTcuMTEtMjcuNjktNS41Ny0xNi4yMy0xNS4yMy0yOS42OS0yOC44LTQwLjE2LTE1LjExLTExLjY2LTMxLjY0LTIwLjc3LTUwLjEyLTI2LjA1LTEwLjM5LTIuOTctMjAuOTktNC4wNy0zMS43Ny0zLjkyLTE2LjM5LjIzLTMyLjMsMi44OC00Ny41LDkuMi0xNi42Nyw2LjkzLTMwLjY0LDE3LjU3LTQyLjU1LDMxLjAyLTUuNTgsNi4zLTEwLjU2LDEzLjA1LTE1LjA5LDIwLjEzLTMuNDIsNS4zNC03LjE5LDEwLjQzLTEwLjg2LDE1LjYtLjIzLjMzLS41MS42Mi0uNzUuOTItLjY5LS4xNC0uNS0uNjMtLjQ1LS45NywxLjMtOS4xMSwyLjYtMTguMjMsNS40Ny0yNy4wMywzLjI4LTEwLjA2LDguMjYtMTkuMTYsMTUuMzYtMjcuMDUsNC41OS01LjExLDkuOTQtOS4zNywxNS40Mi0xMy40NiwxNy4wMS0xMi42OCwzNS45Ny0yMC44OSw1Ni45My0yNC4yOSwyOS45OC00Ljg2LDU4LjgtMS4xMyw4Ni4xNywxMi4yNSwxNC4zOSw3LjA0LDI3LjIsMTYuMzYsMzkuMDMsMjcuMTIsNi4zOSw1LjgxLDEyLjA0LDEyLjE2LDE2LjIzLDE5Ljc0LDQuODcsOC44Miw3Ljc4LDE4LjI5LDkuMjQsMjguMjEsMi4yNywxNS4zNCwyLjkxLDMwLjc3LDEuODksNDYuMjUtLjMsNC41OS0uOTEsOS4xNi0xLjQ2LDEzLjczLS4xNCwxLjE2LS4yOCwyLjQzLTEuNTUsMy40N1oiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNCOEJENTciIGQ9Ik0yMTAuOTMsMjYyLjE1Yy0xLjIxLDEuNzMtMi43NSwzLjIyLTQuMTgsNC43OS0yLjE2LDIuMzctNC4zMiw0Ljc1LTYuNDksNy4xMi0xLjE3LDEuMjgtMS4yNCwxLjM0LTIuNTIuMjUtMy41Ny0zLjA0LTcuMS02LjE0LTEwLjYzLTkuMjMtNS4zOC00LjczLTEwLjc0LTkuNDgtMTYuMTItMTQuMjEtMS44LTEuNTgtMy42OS0zLjAyLTUuODUtNC4xLTMuODktMS45Ni03LjYxLTEuNzEtMTEuMjIuNy0xLjQ1Ljk3LTIuNzMsMi4xMi0zLjkzLDMuMzctNy43OSw4LjA2LTE2LjA5LDE1LjU5LTI0LjgsMjIuNjItMTAuNTcsOC41NC0yMS41MywxNi41Ni0zMi43LDI0LjMtMi42OCwxLjg2LTUuMzgsMi4xNC04LjM1LjYtNC44OS0yLjUzLTkuODQtNC45NC0xNC43NC03LjM4LS4wMi0uOS43LS45MiwxLjE0LTEuMTgsMjMuMjgtMTMuNDEsNDQuNS0yOS40LDYyLjM2LTQ5LjU5LDkuMTMtMTAuMzMsMTcuMjQtMjEuMzksMjMuNi0zMy42NywxLjA2LTIuMDQsMi4xOC00LjA2LDMuMzYtNi4wNC42My0xLjA2LDEuMzItMi4xMSwyLjE2LTIuOTksMi4zMi0yLjQ1LDQuOTItMS45NCw2LjE2LDEuMTcuMy43Ni41MiwxLjU2LjY4LDIuMzcsMy40OCwxNy43NywxMi4zMywzMi41OSwyNC44OSw0NS40LDQuNzksNC44OSwxMC4wMSw5LjI5LDE1LjIsMTMuNzQuNjcuNTgsMS41LDEuMDIsMS45OSwxLjk2WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0I4QkQ1NyIgZD0iTTM1LjUzLDQzLjdjMTEuMjgtMTQuMzYsMjQuOTQtMjUuNjUsNDAuODMtMzQuMzVDODYuMzgsMy44Niw5Ny4xMiwxLjEyLDEwOC40My4zMWMxMy45OC0xLjAxLDI3Ljc4LjYxLDQxLjU5LDIuNTMsMTQuODcsMi4wNywyNy4zNyw4Ljk2LDM5LDE3Ljk2LDEyLjE4LDkuNDIsMjIuMjgsMjAuNzEsMzAuODcsMzMuNDEuNzIsMS4wNywxLjQ0LDIuMTQsMS42MSwzLjYzLS45Mi0uNzMtMS44NS0xLjQ2LTIuNzYtMi4yLTE1LjA5LTEyLjE5LTMxLjQ5LTIyLjE4LTQ5LjctMjkuMDMtMTMuMTEtNC45My0yNi42Ni03Ljg3LTQwLjY4LTguNjUtMjAuOTMtMS4xNy00MC45OSwyLjc0LTYwLjQ2LDEwLjE0LTEwLjcyLDQuMDctMjAuOTksOS4xLTMwLjgzLDE1LjAxLS40MS4yNC0uNzcuNjMtMS41NS42WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0I4QkQ1NyIgZD0iTTEyOC44NSwxNjMuNzZjMCwxLjI3LS42NSwyLjk1LTEuNDQsNC41OS04LjYsMTcuODItMTkuNDEsMzQuMTMtMzMuMTIsNDguNS0xMi43MywxMy4zNC0yNy4zLDI0LjIzLTQzLjM5LDMzLjE2LTMuOTYsMi4yLTcuOTgsNC4yOC0xMS45OCw2LjQtLjcyLjM4LTEuNDguNzQtMi4yNSwxLTEuOTUuNjYtMy4yLjQtNC4zNS0xLjI1LTIuNTktMy43MS01LjA1LTcuNTEtNy41Ny0xMS4yNi0uMzQtLjUxLS4yOC0uOS4yOC0xLjE5LjQ0LS4yMy44OC0uNDUsMS4zMS0uNyw3LjAzLTMuOTUsMTQuMTMtNy44LDIxLjA5LTExLjg4LDI2LjU4LTE1LjU3LDQ2Ljc4LTM3LjEyLDYwLjYyLTY0LjYxLDEuMzMtMi42NCwyLjY1LTUuMyw0LjI5LTcuNzcsMy4wMS00LjU1LDcuMDgtNS42LDExLjk2LTMuMTMsMy4xMSwxLjU3LDQuNjEsNC4wOSw0LjU2LDguMTRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjQjhCRDU3IiBkPSJNMTA1LjI0LDMwNC40Yy4yNi0xLjIxLDEuMTUtMS41OSwxLjg1LTIuMSwxMi4xOS04Ljg0LDI0LjM3LTE3LjY4LDM2LjYtMjYuNDcsMy40MS0yLjQ1LDcuMDUtNC41NiwxMC44NS02LjM1LDYuMS0yLjg4LDExLjk3LTIuNSwxNy40OSwxLjQ3LDUuNzQsNC4xMiwxMS4yNCw4LjU1LDE2LjczLDEyLjg5LS4wNi44Ni0uNzEuOTktMS4xNywxLjI3LTUuMSwzLjAyLTEwLjI1LDUuOTQtMTUuMjgsOS4wNi0yLjE4LDEuMzUtMy45OCwxLjIzLTUuOC0uNDMtLjA2LS4wNi0uMTMtLjEtLjItLjE1LTUuMTUtMy44LTcuNC0zLjkzLTEyLjc1LS41My0yLjIyLDEuNDEtNC4zNCwyLjk4LTYuNDgsNC41MS0xLjg3LDEuMzQtMy43NCwyLjY5LTUuNTYsNC4xLTMuOTEsMy4wMy04LjE3LDQuNTEtMTMuMjcsNC4yOS02LjMzLS4yNi0xMi42Ny0uNTMtMTktLjctMS4zOS0uMDQtMi43My0uMzEtNC4wMS0uODZaIj48L3BhdGg+CiAgPC9nPgogIDxnPgogICAgPHBhdGggZmlsbD0iI0UyODc1NyIgZD0iTTEwMDUuOTIsMTczLjUxYy4wNS0xMy40LDMuMDctMjUuOTksMTAuODUtMzcuMDcsMTAuMjMtMTQuNTYsMjQuNDEtMjIuNSw0Mi4yMS0yMy42NywxNi4yOS0xLjA3LDMwLjU3LDMuOTEsNDIuNDgsMTUuMTIsOC40LDcuOSwxMy42NCwxNy42OCwxNi4xNCwyOC44NywzLjM5LDE1LjE2LDIuNzksMzAuMTUtMy42MSw0NC40Ni04LjQ2LDE4LjkxLTIzLjMsMzAuMDUtNDMuNzksMzIuOC0yOS4xOSwzLjkxLTU1Ljg2LTE0LjE1LTYyLjU0LTQ0LjM0LS42Mi0yLjgxLTEuMDctNS42Ni0xLjM0LTguNTItLjI0LTIuNTQtLjI4LTUuMDktLjQxLTcuNjRaTTEwODQuMjEsMTczLjM4Yy0uMjItMy41Mi0uMzMtNy4wNi0uOTEtMTAuNTYtLjg2LTUuMTUtMi4zMS0xMC4xLTUuMjktMTQuNDctNS4xNC03LjUyLTE1LjMxLTEwLjEzLTIzLjUtNi4wOS00Ljc5LDIuMzYtNy42OCw2LjMzLTkuNzEsMTEuMDYtMi4zLDUuMzgtMy4wNiwxMS4wOC0zLjMyLDE2Ljg1LS4zNyw4LjE5LjMxLDE2LjIzLDMuNTMsMjMuOTQsMy41NSw4LjQ5LDkuNDksMTIuNTUsMTguNzMsMTIuNDUsNC40OS0uMDUsOC4zNS0xLjYzLDExLjYxLTQuNzEsMy4yNy0zLjA5LDUuMTktNi45Niw2LjUtMTEuMTgsMS43Ni01LjYzLDIuMTEtMTEuNDYsMi4zNi0xNy4zWiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0UyODc1NyIgZD0iTTEzMTQuMjIsMjE5LjQ5Yy0xLjQyLDEuMTUtMi41NSwyLjA4LTMuNywzLTcuMDUsNS42My0xNC43Niw5LjktMjMuNzcsMTEuNDYtNy4wNSwxLjIyLTE0LC43OC0yMC42Ni0xLjg3LTExLjY0LTQuNjQtMTguMTQtMTMuNTEtMjAuNDQtMjUuNTktLjk2LTUuMDUtLjg2LTEwLjE0LjItMTUuMiwyLjAyLTkuNjUsNy44OC0xNi40NCwxNi4xMi0yMS40NCw2LjkxLTQuMTgsMTQuNDctNi43MSwyMi4yNS04LjY1LDcuNzYtMS45NCwxNS42NS0zLjE4LDIzLjYtNC4wNiwyLjk4LS4zMywzLjAzLS40LDIuNS0zLjMtMS40Ni04LjAxLTYuMTQtMTIuNDUtMTQuMTgtMTMuNTItNi43My0uOS0xMy4xLjU4LTE5LjM2LDIuODUtNC42NiwxLjY5LTkuMDQsMy45OC0xMy4zOSw2LjMyLTEuOTYsMS4wNS0xLjk5LDEuMDgtMi45OC0uNzItMy40My02LjI4LTYuODQtMTIuNTctMTAuMjMtMTguODctMS4wOC0yLjAxLTEuMDQtMi4wNC45Mi0zLjE5LDEwLjEtNS44OCwyMC43My0xMC40NCwzMi4yOC0xMi42Miw5Ljg5LTEuODcsMTkuOC0yLjI1LDI5LjY4LjAyLDEzLjg3LDMuMTksMjMuMTcsMTEuNTcsMjguMSwyNC44NSwyLjI4LDYuMTUsMy4zOCwxMi41MywzLjgzLDE5LjAzLjQ0LDYuNC40OSwxMi44MS40OCwxOS4yMy0uMDQsMTcuMTEtLjAyLDM0LjIyLS4wMiw1MS4zMiwwLC41OC0uMDUsMS4xNiwwLDEuNzMuMTIsMS4yLS40MywxLjY2LTEuNTgsMS41Ni0uNDEtLjAzLS44MiwwLTEuMjQsMC03LjU4LDAtMTUuMTcuMDItMjIuNzUtLjAxLTMuMTctLjAxLTIuNzQuNTUtMy41MS0zLjAxLS41Ni0yLjU3LTEuMDYtNS4xNS0xLjYxLTcuNzItLjA4LS4zOS0uMjYtLjc2LS41NS0xLjZaTTEzMTAuNzMsMTg3Ljg2cy0uMDQsMC0uMDYsMGMwLTIuNjMuMDMtNS4yNiwwLTcuODktLjAzLTIuMjUtLjA4LTIuMzEtMi4zOS0xLjk3LTUuNTQuODMtMTEuMDIsMS45NS0xNi4zLDMuODgtMi45NSwxLjA4LTUuNzksMi4zOC04LjI3LDQuMzQtMS45NywxLjU1LTMuNiwzLjM2LTQuNiw1LjctMi45NCw2LjkxLjU0LDEzLjk3LDcuNzcsMTUuNDIsMy43NC43NSw3LjUzLjY4LDExLjIyLS42LDQuMjMtMS40Nyw3LjU4LTQuMjEsMTAuODItNy4xOCwxLjMxLTEuMiwxLjk1LTIuNTEsMS44NS00LjMyLS4xMy0yLjQ2LS4wMy00LjkzLS4wMy03LjRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRTI4NzU3IiBkPSJNMTIxNC43LDE0Ny4xOGMtMS4yMi0uOTEtMi4zMy0xLjc3LTMuNDctMi41Ny04Ljc1LTYuMDgtMjAuODEtNS4zNi0yOC44NywxLjY0LTUuNjIsNC44OC04LjU0LDExLjIxLTkuODMsMTguMzMtMS4zMSw3LjIxLTEuMTEsMTQuNDEuODUsMjEuNTEsMS4wOCwzLjkyLDIuNzksNy41NSw1LjIzLDEwLjgyLDYuNTYsOC43OCwxNi45NSwxMS42OCwyNy4zNCw4LjM4LDMuMjQtMS4wMyw2LjI0LTIuNTgsOS4wNS00LjQ3LDEuMjItLjgyLDIuNDQtMS42NiwzLjY1LTIuNDguNzIuMjguOTEuOTYsMS4yNCwxLjUxLDMuODIsNi4zNCw3LjY0LDEyLjY5LDExLjQ0LDE5LjA0LDEuMDgsMS44LDEuMDcsMS44My0uNTgsMy4xNi03LjQ4LDYuMDEtMTYuMDEsOS43MS0yNS40MiwxMS40My0xMS40NCwyLjA5LTIyLjY4LDEuMjgtMzMuNTYtMi44NS0xNC44Ni01LjY0LTI1LjI2LTE2LjAxLTMwLjgyLTMwLjc5LTYuMzctMTYuOTQtNi43NC0zNC4yLS4wNC01MS4xMSw2Ljc1LTE3LjA1LDE5LjQ5LTI4LjAzLDM3LTMzLjM2LDExLjM0LTMuNDUsMjIuODQtMy45NiwzNC4zNi0uNjQsNi4zMywxLjgzLDEyLjA0LDQuODgsMTcuMjQsOC44OSwxLjc5LDEuMzgsMS44LDEuNDQuNDYsMy4yNi00Ljg0LDYuNTUtOS43LDEzLjA5LTE0LjU2LDE5LjYyLS4xNC4xOS0uMzUuMzQtLjcuNjZaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRTI4NzU3IiBkPSJNOTgwLjM2LDEzNC4zN2MwLDIxLjE0LDAsNDIuMjgtLjAxLDYzLjQyLDAsMi4wMS4yMiwzLjkzLDEuMTksNS43MiwxLjA3LDEuOTcsMi42NywzLjA4LDQuOTgsMy4wNC4wOCwwLC4xNywwLC4yNSwwLDEuMjguMTYsMi45NC0uNjcsMy43NS4zNS43Mi45MS42MSwyLjQ5LjgyLDMuNzgsMS4wMyw2LjMzLDIuMDUsMTIuNjYsMy4wNywxOC45OC4zNCwyLjA3LjM2LDIuMDktMS42OCwyLjc3LTIuMTkuNzMtNC40NSwxLjIxLTYuNzQsMS41Mi01LjkxLjgxLTExLjgzLjk0LTE3LjcxLS4zMS0xMC4yLTIuMTctMTYuNy04LjQzLTE5Ljk5LTE4LjE3LTEuNTktNC43LTIuNDItOS41Ny0yLjU1LTE0LjUyLS4xMy00Ljg1LS4xNi05LjctLjE2LTE0LjU2LDAtMzcuMjYsMC03NC41MiwwLTExMS43OSwwLTEuNjQtLjA0LTMuMjktLjA3LTQuOTMtLjA0LTIuMTMtLjA1LTIuMTQsMi4xOC0yLjE2LDIuMTQtLjAxLDQuMjksMCw2LjQzLDAsNy42NywwLDE1LjMzLDAsMjMsLjAyLjU4LDAsMS4xNi4wMywxLjczLDAsMS4wMS0uMDQsMS41Ni4zNCwxLjUsMS40My0uMDQuNjYsMCwxLjMyLDAsMS45NywwLDIxLjE0LDAsNDIuMjgsMCw2My40MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNFMjg3NTciIGQ9Ik0xMzc0LjE1LDEzNS40OGMwLTIxLjYzLDAtNDMuMjcsMC02NC45LDAtMy4xMy0uNDMtMy4wNCwzLjA5LTMuMDQsOS40LDAsMTguOCwwLDI4LjIsMCwuNjYsMCwxLjMyLjAzLDEuOTguMDIuOS0uMDEsMS4zOS4zNSwxLjM2LDEuMzEtLjAzLjc0LDAsMS40OCwwLDIuMjIsMCw0MS42MiwwLDgzLjI1LDAsMTI0Ljg3LDAsMS44OS0uMDQsMy43OC41Niw1LjYyLDEuMDcsMy4yNiwyLjksNS4yOSw2Ljg5LDQuOTksMy4xMi0uMjMsMy4wNi0uMDcsMy41NiwzLjE2LDEuMDMsNi41OCwyLjEzLDEzLjE0LDMuMjIsMTkuNzEuMzcsMi4yMy40MywyLjMtMS43OCwyLjk3LTguODgsMi42OC0xNy44OCwzLjExLTI2LjgyLjU5LTkuMjYtMi42MS0xNC44NC05LjEtMTcuNy0xOC4wNy0xLjk3LTYuMTctMi41Ni0xMi41NS0yLjU2LTE4Ljk5LDAtMjAuMTUsMC00MC4zMSwwLTYwLjQ2WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0UyODc1NyIgZD0iTTE0NTEuMjYsMTA0LjYyYy0xMC44NCwwLTE5LjY3LTguODMtMTkuNjctMTkuNjdzOC44My0xOS42OCwxOS42Ny0xOS42OCwxOS42OCw4LjgzLDE5LjY4LDE5LjY4LTguODMsMTkuNjctMTkuNjgsMTkuNjdaTTE0NTEuMjYsNjguNDZjLTkuMDksMC0xNi40OSw3LjQtMTYuNDksMTYuNDlzNy40LDE2LjQ5LDE2LjQ5LDE2LjQ5LDE2LjQ5LTcuNCwxNi40OS0xNi40OS03LjQtMTYuNDktMTYuNDktMTYuNDlaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRTI4NzU3IiBkPSJNMTQ0NC40MSw5Mi40NnYtMTYuNDJoNi45N2MxLjc2LDAsMy4wMy4xNSwzLjgzLjQ0Ljc5LjMsMS40My44MiwxLjksMS41OC40OC43NS43MiwxLjYxLjcyLDIuNTgsMCwxLjIzLS4zNiwyLjI1LTEuMDgsMy4wNi0uNzIuOC0xLjgxLDEuMzEtMy4yNSwxLjUxLjcyLjQyLDEuMzEuODgsMS43NywxLjM4LjQ3LjUsMS4xLDEuMzksMS44OSwyLjY3bDIsMy4yaC0zLjk3bC0yLjQtMy41N2MtLjg1LTEuMjgtMS40My0yLjA4LTEuNzUtMi40MS0uMzEtLjM0LS42NC0uNTYtMS0uNjgtLjM1LS4xMi0uOTEtLjE5LTEuNjctLjE5aC0uNjd2Ni44NWgtMy4zMVpNMTQ0Ny43Miw4Mi45OWgyLjQ1YzEuNTksMCwyLjU4LS4wNywyLjk4LS4yLjM5LS4xNC43LS4zNy45My0uNy4yMi0uMzIuMzQtLjczLjM0LTEuMjMsMC0uNTUtLjE1LTEtLjQ0LTEuMzQtLjMtLjM0LS43MS0uNTUtMS4yNS0uNjUtLjI3LS4wNC0xLjA3LS4wNi0yLjQyLS4wNmgtMi41OXY0LjE2WiI+PC9wYXRoPgogIDwvZz4KPC9zdmc+" alt="Fundación Huella Local"></a>
-    <nav class="nav-links">
-      <a href="#contexto">Ciclo del proyecto</a>
-      <a href="#actividades">Actividades</a>
-      <a href="#herramientas">Herramientas</a>
+<header class="tnav">
+  <div class="tnav-inner">
+    <button class="tnav-logo" data-view="board" type="button" aria-label="Ir al inicio"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxzdmcgaWQ9IkNhcGFfMSIgZGF0YS1uYW1lPSJDYXBhIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTQ3MC45MyAzMDUuOTgiPgogIAogIDxnPgogICAgPHBhdGggZmlsbD0iIzc4QUE2RCIgZD0iTTMzMS40LDEyOC4wMmMxLjItLjI0LDEuNjgtLjk2LDIuMjktMS40Nyw2LjE1LTUuMTksMTIuNzUtOS42MywyMC41NS0xMiw3Ljc0LTIuMzUsMTUuNTctMi42MSwyMy40NC0uNzcsOC43OCwyLjA1LDE1LjIzLDcuMTcsMTkuNTQsMTUuMDMsMi45Nyw1LjQyLDQuNTQsMTEuMjcsNS4zOCwxNy4zMy43NCw1LjMuOTYsMTAuNjQuOTUsMTUuOTktLjA0LDIxLjg4LS4wMiw0My43Ni0uMDEsNjUuNjUsMCwuNTgsMCwxLjE1LDAsMS43M3EtLjAyLDIuMzEtMi4yNywyLjM0Yy0uMDgsMC0uMTYsMC0uMjUsMC05Ljg5LDAtMTkuNzksMC0yOS42OCwwLTIuNTgsMC0yLjQzLjE3LTIuNDMtMi40LDAtMTAuOTQsMC0yMS44OCwwLTMyLjgyLDAtMTEuNDMuMDEtMjIuODcsMC0zNC4zLDAtMy43MS0uMzQtNy4zOS0xLjQtMTAuOTctMS44Ny02LjM0LTUuNjUtOS4yLTEyLjI5LTkuMzQtNC40OC0uMS04LjY2LjkyLTEyLjQ4LDMuMjktMy4yNCwyLjAxLTYuMSw0LjQ4LTguODQsNy4xMS0uOTYuOTItMSwxLjk3LTEsMy4xNC4wMSwyMy4yOC4wMiw0Ni41Ni4wMiw2OS44NCwwLDEuNTYuMDIsMy4xMy0uMDIsNC42OS0uMDQsMS43MS0uMDYsMS43NS0xLjg0LDEuNzYtMTAuMjIuMDItMjAuNDUuMDItMzAuNjcsMC0xLjgxLDAtMS44NC0uMDUtMS44NS0yLjAzLS4wMi02LjY2LS4wMy0xMy4zMy0uMDMtMTkuOTksMC00NSwwLTkwLDAtMTM0Ljk5LDAtMS44MS0uMDctMy42Mi0uMDktNS40My0uMDItMS43Ni4wMi0xLjgxLDEuNzUtMS44NiwxLjA3LS4wMywyLjE0LDAsMy4yMiwwLDkuMDcsMCwxOC4xNC0uMDEsMjcuMjEsMCwyLjI4LDAsMi4zLjAzLDIuMywyLjM0LDAsMTIuMTcuMDIsMjQuMzUtLjA0LDM2LjUyLS4wMyw2LjM0LS44OCwxMi42My0xLjIzLDE4Ljk1LS4wNC44Mi0uMTUsMS42My0uMjUsMi42N1oiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik01MDQuMzMsMjE1LjQ2Yy0uOTEsMS0xLjc5LDEuOTctMi42NiwyLjk0LTMuNiw0LTcuNjMsNy41My0xMi4yOCwxMC4yNi0xMC41Nyw2LjIyLTIxLjg4LDcuNDUtMzMuNjIsNC4zMi05LTIuNC0xNS4xOS04LjI3LTE5LjE1LTE2LjU5LTIuODMtNS45NS00LjE2LTEyLjI4LTQuODEtMTguNzgtLjQ5LTQuOTItLjU5LTkuODUtLjU4LTE0Ljc5LjAyLTIxLjE0LDAtNDIuMjgsMC02My40MiwwLS41OCwwLTEuMTUsMC0xLjczLjAyLTIuMzEuMDItMi4zMywyLjI3LTIuMzMsNy41LDAsMTUsMCwyMi41MSwwLDIuNTYsMCw1LjExLS4wMSw3LjY3LDAsMi4yNC4wMSwyLjI1LjAzLDIuMjUsMi4zNSwwLDE1LjE0LDAsMzAuMjcsMCw0NS40MSwwLDcuMjQtLjAyLDE0LjQ4LDAsMjEuNzIsMCwzLjguMzcsNy41NiwxLjQ3LDExLjIxLDEuODEsNi4wMiw1LjQ0LDguNzYsMTEuNzEsOS4wOSw2LjE5LjMyLDExLjUxLTEuNjEsMTYtNS44NC40OC0uNDUuOTUtLjkxLDEuNDEtMS4zOXE0LjUzLTQuNzcsNC41Mi0xMS4zYzAtMjIuNywwLTQ1LjQxLDAtNjguMTEsMC0uNDEsMC0uODIsMC0xLjIzLjA2LTEuODUuMDYtMS44OSwxLjk4LTEuODksMTAuMjItLjAxLDIwLjQ1LS4wMSwzMC42NywwLDIsMCwyLjAzLjA0LDIuMDQsMi4wOS4wMSw5LjMsMCwxOC41OSwwLDI3Ljg5LDAsMjcuOCwwLDU1LjYxLS4wMSw4My40MSwwLDMuMzQuNDYsMy4wOC0yLjk4LDMuMDktNy42Ny4wMS0xNS4zMywwLTIzLDAtMi4zOCwwLTIuMzYtLjAyLTIuNzItMi4zOS0uNjQtNC4yMy0xLjMxLTguNDUtMS45Ny0xMi42Ny0uMDYtLjM5LS4wMi0uODMtLjczLTEuMzFaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjNzhBQTZEIiBkPSJNODg1Ljc1LDIxOS43MWMtMS4zNS40NS0yLjA3LDEuMzgtMi45NCwyLjA5LTUuNjcsNC42MS0xMS43Niw4LjQ1LTE4Ljc4LDEwLjctNy41NiwyLjQyLTE1LjIsMi44Mi0yMi44OS43NS0xMC44OS0yLjkzLTE4LjM0LTkuOC0yMi4zMi0yMC4yNC0zLjA0LTcuOTktMy4yOC0xNi4yNC0uODMtMjQuNDYsMi40Mi04LjE0LDcuNzctMTQsMTQuODgtMTguMzcsNy4wOS00LjM2LDE0Ljg2LTcuMDIsMjIuOS04Ljk5LDcuNzctMS45LDE1LjY1LTMuMjEsMjMuNi00LjA0LjQxLS4wNC44MS0uMTQsMS4yMi0uMTcsMS4xNC0uMDksMS41My0uNjIsMS4zNi0xLjc5LTEuMTItNy40NS00LjUyLTEzLjY2LTE0LjUyLTE0Ljg2LTYuMzEtLjc1LTEyLjMuNDMtMTguMTksMi40Ny01LjE1LDEuNzgtMTAuMDEsNC4yMi0xNC43NSw2Ljg5LTEuNjQuOTItMS42OC45MS0yLjU3LS43NC0zLjM1LTYuMTQtNi42Ny0xMi4yOS0xMC4wMS0xOC40My0xLjQtMi41OC0xLjQyLTIuNiwxLjAyLTQuMDQsNi44NC00LjAyLDE0LjAzLTcuMjQsMjEuNTUtOS43OCw4LjM2LTIuODMsMTYuOTktNC4wMywyNS43NS00LjE0LDUuNjktLjA3LDExLjM1LjU1LDE2Ljg1LDIuMiwxMi4xOSwzLjY1LDIwLjUzLDExLjQ0LDI1LjEyLDIzLjI2LDMuMzIsOC41Niw0LjQxLDE3LjUsNC40MywyNi42MS4wMywxOS4zMy4wMSwzOC42Ni4wMSw1Ny45OSwwLDIuNDcuMDIsNC45NC0uMDIsNy40LS4wMiwxLjc1LS4wNSwxLjgtMS43OCwxLjgxLTguMjQuMDItMTYuNDktLjAyLTI0LjczLjA0LTEuMzguMDEtMS44NS0uNTUtMi4wOC0xLjc2LS40OS0yLjU4LTEuMDQtNS4xNi0xLjU5LTcuNzMtLjE4LS44NS0uNDUtMS42OS0uNzEtMi42N1pNODgxLjk4LDE4OC4yNWgtLjAxYzAtMi42MywwLTUuMjYsMC03Ljg5LDAtMi43Mi0uMDItMi43NC0yLjc5LTIuMy0zLjU4LjU2LTcuMTMsMS4yNy0xMC42MywyLjIxLTQuNjQsMS4yNC05LjEzLDIuODQtMTMuMDYsNS42OC0zLjk0LDIuODQtNi4wNSw2LjU1LTUuNzcsMTEuNTcuMjYsNC41NCwyLjQ2LDcuNzksNi43Nyw5LjMsMy42OCwxLjI4LDcuNDcsMS4yNywxMS4yMi40NSw1LjU0LTEuMjIsOS42NC00LjgxLDEzLjYtOC41OS42Ny0uNjQuNy0xLjQzLjY5LTIuMjctLjAyLTIuNzEsMC01LjQzLDAtOC4xNFoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik02MjcuNTQsMTgzLjU3Yy0xMC43MiwwLTIxLjQzLDAtMzIuMTUsMC0yLjkyLDAtMi45NS4wMy0yLjE5LDIuODEuMzksMS40Mi44NCwyLjg0LDEuMzcsNC4yMiwzLjcsOS41OSwxMC44NCwxNS4wOSwyMC44MSwxNi45NCwxMC42NywxLjk3LDIwLjYxLS40MiwzMC4wMi01LjUxcTIuNTctMS4zOSwzLjkxLDEuMDRjMy4wNiw1LjU1LDYuMSwxMS4xLDkuMTYsMTYuNjUuODUsMS41NSwxLjMxLDEuNTEtLjc0LDIuODMtNy44NCw1LjA2LTE2LjM2LDguNDgtMjUuNDYsMTAuNDQtMTIuMjgsMi42NC0yNC40MywyLjE1LTM2LjI4LTIuMTMtMTYuNjUtNi4wMy0yNy44OS0xNy41NS0zMy4zNS0zNC4zMS01LjMyLTE2LjMzLTUuMTktMzIuODEsMS4zLTQ4Ljc5LDcuNC0xOC4yMSwyMC43NC0zMC4wMyw0MC4yMy0zNC4xMywxMC45OS0yLjMxLDIxLjgzLTEuMTYsMzIuMTYsMy40Nyw5LjY2LDQuMzMsMTYuNDUsMTEuNjEsMjEuMDYsMjEuMDEsMy40MSw2Ljk2LDUuMTEsMTQuMzcsNS45MywyMi4wMy43NCw2LjkxLjQxLDEzLjgtLjUsMjAuNjctLjA0LjMzLS4wNy42Ni0uMTMuOTgtLjM3LDEuNzUtLjUzLDEuODgtMi4yNywxLjg4LTEwLjk2LDAtMjEuOTMsMC0zMi44OSwwLDAtLjAzLDAtLjA1LDAtLjA4Wk01OTIuNDksMTYwLjc2YzEuMDQsMCwxLjg1LDAsMi42NiwwLDcsMCwxNCwwLDIxLjAxLDAsNS4zNSwwLDEwLjcxLjAxLDE2LjA2LDAsMS44LDAsMS44Ni0uMDUsMS44NC0xLjc1LS4wNi00LjM1LTEuMDItOC40OC0zLjI3LTEyLjI0LTIuMDMtMy4zOS01LjAxLTUuNi04Ljc2LTYuODItMy41My0xLjE0LTcuMTUtMS4xOS0xMC43Ni0uNy0xMS44MiwxLjYtMTguMSwxMi41OS0xOC43OCwyMS41MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik03NTQuNjIsMTM1Ljk5YzAtMjEuMy0uMDEtNDIuNi4wMy02My45MSwwLTEuNDMtLjgyLTMuMjEuMzItNC4yNC45OS0uODksMi42OS0uMyw0LjA3LS4zLDkuMDctLjAyLDE4LjE0LDAsMjcuMiwwLC42NiwwLDEuMzIuMDIsMS45OC4wMy44MiwwLDEuMTkuNDIsMS4xOCwxLjIyLS4wMS43NCwwLDEuNDgsMCwyLjIyLDAsNDIuMDMsMCw4NC4wNiwwLDEyNi4wOSwwLDEuNzMsMCwzLjQ1LjYxLDUuMTEuOTQsMi41NywzLjIxLDQuNDksNi4xOCw0LjM3LDMuNjYtLjE0LDMuNjItLjAxLDQuMTksMy42OSwxLDYuNSwyLjA2LDEyLjk5LDMuMSwxOS40OC4zMiwxLjk2LjM1LDIuMDEtMS41MiwyLjYxLTYuMTIsMS45Ny0xMi40MSwyLjQ1LTE4LjgsMi4wNi00LjgzLS4zLTkuNDQtMS4zNS0xMy43Mi0zLjY5LTUuMjktMi44OS04LjgtNy4zMi0xMS4xMS0xMi43OS0yLjA3LTQuOTEtMy4wNS0xMC4wNi0zLjQzLTE1LjMzLS4zOC01LjI1LS4yNy0xMC41Mi0uMjctMTUuNzktLjAzLTE2Ljk0LS4wMS0zMy44OS0uMDEtNTAuODNoLS4wMVoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiM3OEFBNkQiIGQ9Ik02ODcuNSwxMzUuNDhjMC0yMS41NCwwLTQzLjA4LDAtNjQuNjMsMC0uNjYuMDMtMS4zMiwwLTEuOTctLjA0LS45NC40LTEuMzYsMS4zMy0xLjMzLjMzLjAxLjY2LDAsLjk5LDAsOS45NywwLDE5Ljk0LDAsMjkuOTEuMDEuNDEsMCwuODIuMDIsMS4yNC4wMy44MywwLDEuMTcuNDUsMS4xNSwxLjI1LS4wMS43NCwwLDEuNDgsMCwyLjIyLDAsNDEuNzcsMCw4My41NCwwLDEyNS4zMSwwLDEuODEtLjAzLDMuNjIuNTcsNS4zNywxLjAyLDIuOTcsMi44Myw1LjE1LDYuNzUsNC44NywzLjI2LS4yMywzLjE5LS4wNywzLjcsMy4yNiwxLjAxLDYuNTgsMi4xMSwxMy4xNCwzLjE5LDE5LjcxLjM1LDIuMTQuNCwyLjItMS42MSwyLjgyLTguNzgsMi43MS0xNy42OCwzLjExLTI2LjU3Ljc3LTcuNTktMi0xMy4wNS02Ljc1LTE2LjQxLTEzLjg4LTIuNzEtNS43Ni0zLjctMTEuODktNC4xMS0xOC4xNi0uMTItMS44LS4xMy0zLjYyLS4xMy01LjQyLDAtMjAuMDYsMC00MC4xMiwwLTYwLjE5WiI+PC9wYXRoPgogIDwvZz4KICA8Zz4KICAgIDxwYXRoIGZpbGw9IiNCOEJENTciIGQ9Ik0yMzQuNCwyMjIuNDFjLTEwLjMtOS40OC0xOC4wOS0yMC40My0yMS40Ni0zNC4xOS0xLjY3LTYuODEtMi41Mi0xMy43NC0zLjQ2LTIwLjY2LTEuNDItMTAuNDMtMy4xMy0yMC44LTYuNTgtMzAuODEtNC43Mi0xMy43MS0xMi41LTI1LjI3LTIzLjg3LTM0LjQxLTkuNDQtNy41OS0xOS41OC0xMy45My0zMS4xLTE3Ljg5LTguNy0yLjk5LTE3LjYyLTQuNjUtMjYuODgtNC43My05Ljk4LS4wOS0xOS43NCwxLjEzLTI5LjIzLDQuMTUtMTMuMjcsNC4yMi0yNC4zMSwxMS45Ny0zMy43NywyMi4wMy03Ljg2LDguMzYtMTQuNTQsMTcuNjUtMjEuMTgsMjYuOTctNC40OSw2LjMtOC42NiwxMi44Mi0xMy43MiwxOC43LTUuNTYsNi40Ny0xMS44MSwxMi4xNS0xOS4wNCwxNi43NC0uODMuNTMtMS42NSwxLjEtMi42MSwxLjM3Qy42LDE2OS45NywwLDE2OS42MSwwLDE2OC42N2MwLTYsLjAxLTEyLC4wOS0xOCwuMDItMS4yMi45OC0yLjA2LDEuNzItMi45MiwzLjQtMy45Miw2Ljg2LTcuNzgsMTAuMjItMTEuNzMsNC4zOS01LjE1LDcuODItMTAuOTksMTEuNzEtMTYuNSw3LjAzLTkuOTcsMTQuNDYtMTkuNjEsMjMuMzUtMjguMDMsMTQuODktMTQuMTEsMzIuMDMtMjQuMTIsNTIuMzItMjguMjgsMTAuNDItMi4xNCwyMC45MS0yLjM1LDMxLjQ3LS44OSwxNi4yMiwyLjI0LDMxLjM0LDcuNjEsNDUuNDIsMTUuODMsMjMuNjQsMTMuOCwzOC45LDM0LjAyLDQ1Ljk5LDYwLjQxLDIuNjEsOS43MSw0LjEzLDE5LjYxLDUuNDcsMjkuNTUuNjYsNC44OSwxLjMzLDkuNzcsMi4zMSwxNC42MSwxLjI4LDYuMzMsNC4wMiwxMS45Nyw3LjkzLDE3LjA3LjYuNzgsMS4yMiwxLjU2LDEuNzUsMi4zOC43NCwxLjE2LDEuMDEsMi40LjU0LDMuNzYtMS44LDUuMjktMy41OSwxMC41OC01LjQsMTUuODctLjA3LjItLjI5LjM2LS41Mi42MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNCOEJENTciIGQ9Ik00My4yMywyNjguOTJjMS42OS0uOTMsMy4zOS0xLjg5LDUuMTItMi44LDEwLjItNS4zOSwyMC4yLTExLjEzLDI5LjU3LTE3Ljg5LDIzLjg3LTE3LjIzLDQyLjQyLTM5LjA2LDU2LjM5LTY0Ljg2LDItMy42OSw0LTcuMzgsNS42NS0xMS4yNCw1LjcxLTEzLjI5LTEuOTctMjcuNzUtMTYuMjMtMzAuNC01LjQtMS0xMC41LS4wMi0xNS4xLDMuMS00LjE5LDIuODUtNy4yOSw2LjYyLTkuNDcsMTEuMTctMy4yLDYuNjktNi45MSwxMy4xLTExLjA0LDE5LjI1LTEzLjY1LDIwLjM0LTMxLjM1LDM2LjI5LTUyLjc4LDQ4LjE2LTUuMTIsMi44NC0xMC4zNSw1LjQ0LTE1Ljc1LDcuNy0xLjg3Ljc5LTEuODkuNzQtMi43NC0xLjA0LTEuOTQtNC4wOS0zLjY2LTguMjctNS4zNC0xMi40Ny0uOC0yLS40Mi0xLjk0LDEuMTMtMi43NSw2Ljc5LTMuNTUsMTMuNjctNi45MiwyMC4yMy0xMC44OSwxNy43Ni0xMC43NCwzMi4wOC0yNC44OCw0Mi41NC00Mi44MywzLjAyLTUuMTksNS44NS0xMC40OCw4Ljc4LTE1LjczLDMuMzMtNS45Nyw3LjU2LTExLjE2LDEzLjE5LTE1LjEzLDguMjQtNS44MSwxNy41Mi03LjI5LDI3LjMxLTYuNCw4LjExLjczLDE1LjQxLDMuNTksMjEuNDQsOS4xNCwxMS41MiwxMC42MSwxOC43MywyOC44NCwxMC4wNiw0Ny4wMS0xMC4zMiwyMS42My0yMy4zOCw0MS4zNC00MC4wMyw1OC42Ny0xNi4xMywxNi43OS0zNC42NywzMC4zLTU1LjIzLDQxLjE2LS42NS4zNS0xLjMzLjY0LTIuMDEuOTQtMS41LjY2LTIuODkuNDYtNC4xNy0uNTUtLjUyLS40MS0xLjAzLS44Mi0xLjUxLTEuMjctMi44MS0yLjY2LTUuNjMtNS4zMS04LjQyLTgtLjU4LS41NS0xLjMyLS45OS0xLjYyLTIuMDVaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjQjhCRDU3IiBkPSJNNi43LDIwMy4yM2MtMS4zMS01LjA0LTIuNDItMTAuMTctMy40Mi0xNS4zMy0uMjUtMS4yOC4zLTIuMjMsMS4yMS0zLjA1LDEuMTEtMS4wMSwyLjQ1LTEuNjUsMy43Ni0yLjM0LDEwLjU3LTUuNTYsMjAuMy0xMi4yNywyOC41Mi0yMSw3LjMzLTcuOCwxMi45OS0xNi43NywxNy44OS0yNi4yMywyLjU4LTQuOTcsNS4yMi05Ljg5LDguNTktMTQuNCwxMC4yOC0xMy43OSwyNC4wMy0yMi4yOCw0MC42MS0yNi4zMiwxOC4wNy00LjQsMzUuMjEtMS4zOSw1MS40NCw3LjE4LDE1LjAyLDcuOTMsMjYuMDMsMTkuNjksMzIuNjQsMzUuNDEsMi44Niw2LjgsNC4yNiwxMy45OCw1LjY5LDIxLjE1LDEuODksOS41MywyLjk4LDE5LjE3LDMuOTMsMjguODIsMS4yNiwxMi43Myw2LjA5LDIzLjc4LDE1LjMzLDMyLjgyLDQuNzcsNC42Nyw5LjU3LDkuMjksMTQuNTcsMTMuNzEsMS40LDEuMjQsMS40MiwxLjI2LjUzLDIuOC0yLjQ3LDQuMjctNC45Niw4LjU0LTcuNDQsMTIuOC0uNDYuOC0uODQsMS43My0xLjk4LjY4LTcuNzctNy4xMS0xNS45OS0xMy43Ni0yMi43OC0yMS44OS0xMC42My0xMi43NS0xNS45OC0yNy4zNy0xNi40MS00My45NS0uMzMtMTIuNzMtMi40OS0yNS4yLTcuMDctMzcuMTUtMy42MS05LjQzLTguNzUtMTcuODQtMTYuODgtMjQuMi03LjM3LTUuNzctMTUuNzYtOS4xNi0yNC44Ny0xMC45Mi03LjI2LTEuNC0xNC41NC0xLjc2LTIxLjg2LS4zMS0xMC40NywyLjA3LTE5LjE0LDcuMjgtMjYuNDgsMTQuOS01LjkxLDYuMTQtOS45NywxMy40Ni0xMy43MywyMC45OC00LjE4LDguMzYtOS40MSwxNi4wMi0xNS41MiwyMy4wOS04LjA1LDkuMzEtMTcuNDcsMTYuOTctMjguMTIsMjMuMS01LjQyLDMuMTItMTAuOTYsNi4wNS0xNi40NSw5LjA2LS40OS4yNy0uOTQuNjctMS43LjU3WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0I4QkQ1NyIgZD0iTTI0NC40MiwxODMuNzljLTIuNjItMTIuNTgtNS4xMy0yNC44MS03LjczLTM3LjAyLTEuOTgtOS4zMy00LjAxLTE4LjY2LTcuMTEtMjcuNjktNS41Ny0xNi4yMy0xNS4yMy0yOS42OS0yOC44LTQwLjE2LTE1LjExLTExLjY2LTMxLjY0LTIwLjc3LTUwLjEyLTI2LjA1LTEwLjM5LTIuOTctMjAuOTktNC4wNy0zMS43Ny0zLjkyLTE2LjM5LjIzLTMyLjMsMi44OC00Ny41LDkuMi0xNi42Nyw2LjkzLTMwLjY0LDE3LjU3LTQyLjU1LDMxLjAyLTUuNTgsNi4zLTEwLjU2LDEzLjA1LTE1LjA5LDIwLjEzLTMuNDIsNS4zNC03LjE5LDEwLjQzLTEwLjg2LDE1LjYtLjIzLjMzLS41MS42Mi0uNzUuOTItLjY5LS4xNC0uNS0uNjMtLjQ1LS45NywxLjMtOS4xMSwyLjYtMTguMjMsNS40Ny0yNy4wMywzLjI4LTEwLjA2LDguMjYtMTkuMTYsMTUuMzYtMjcuMDUsNC41OS01LjExLDkuOTQtOS4zNywxNS40Mi0xMy40NiwxNy4wMS0xMi42OCwzNS45Ny0yMC44OSw1Ni45My0yNC4yOSwyOS45OC00Ljg2LDU4LjgtMS4xMyw4Ni4xNywxMi4yNSwxNC4zOSw3LjA0LDI3LjIsMTYuMzYsMzkuMDMsMjcuMTIsNi4zOSw1LjgxLDEyLjA0LDEyLjE2LDE2LjIzLDE5Ljc0LDQuODcsOC44Miw3Ljc4LDE4LjI5LDkuMjQsMjguMjEsMi4yNywxNS4zNCwyLjkxLDMwLjc3LDEuODksNDYuMjUtLjMsNC41OS0uOTEsOS4xNi0xLjQ2LDEzLjczLS4xNCwxLjE2LS4yOCwyLjQzLTEuNTUsMy40N1oiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNCOEJENTciIGQ9Ik0yMTAuOTMsMjYyLjE1Yy0xLjIxLDEuNzMtMi43NSwzLjIyLTQuMTgsNC43OS0yLjE2LDIuMzctNC4zMiw0Ljc1LTYuNDksNy4xMi0xLjE3LDEuMjgtMS4yNCwxLjM0LTIuNTIuMjUtMy41Ny0zLjA0LTcuMS02LjE0LTEwLjYzLTkuMjMtNS4zOC00LjczLTEwLjc0LTkuNDgtMTYuMTItMTQuMjEtMS44LTEuNTgtMy42OS0zLjAyLTUuODUtNC4xLTMuODktMS45Ni03LjYxLTEuNzEtMTEuMjIuNy0xLjQ1Ljk3LTIuNzMsMi4xMi0zLjkzLDMuMzctNy43OSw4LjA2LTE2LjA5LDE1LjU5LTI0LjgsMjIuNjItMTAuNTcsOC41NC0yMS41MywxNi41Ni0zMi43LDI0LjMtMi42OCwxLjg2LTUuMzgsMi4xNC04LjM1LjYtNC44OS0yLjUzLTkuODQtNC45NC0xNC43NC03LjM4LS4wMi0uOS43LS45MiwxLjE0LTEuMTgsMjMuMjgtMTMuNDEsNDQuNS0yOS40LDYyLjM2LTQ5LjU5LDkuMTMtMTAuMzMsMTcuMjQtMjEuMzksMjMuNi0zMy42NywxLjA2LTIuMDQsMi4xOC00LjA2LDMuMzYtNi4wNC42My0xLjA2LDEuMzItMi4xMSwyLjE2LTIuOTksMi4zMi0yLjQ1LDQuOTItMS45NCw2LjE2LDEuMTcuMy43Ni41MiwxLjU2LjY4LDIuMzcsMy40OCwxNy43NywxMi4zMywzMi41OSwyNC44OSw0NS40LDQuNzksNC44OSwxMC4wMSw5LjI5LDE1LjIsMTMuNzQuNjcuNTgsMS41LDEuMDIsMS45OSwxLjk2WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0I4QkQ1NyIgZD0iTTM1LjUzLDQzLjdjMTEuMjgtMTQuMzYsMjQuOTQtMjUuNjUsNDAuODMtMzQuMzVDODYuMzgsMy44Niw5Ny4xMiwxLjEyLDEwOC40My4zMWMxMy45OC0xLjAxLDI3Ljc4LjYxLDQxLjU5LDIuNTMsMTQuODcsMi4wNywyNy4zNyw4Ljk2LDM5LDE3Ljk2LDEyLjE4LDkuNDIsMjIuMjgsMjAuNzEsMzAuODcsMzMuNDEuNzIsMS4wNywxLjQ0LDIuMTQsMS42MSwzLjYzLS45Mi0uNzMtMS44NS0xLjQ2LTIuNzYtMi4yLTE1LjA5LTEyLjE5LTMxLjQ5LTIyLjE4LTQ5LjctMjkuMDMtMTMuMTEtNC45My0yNi42Ni03Ljg3LTQwLjY4LTguNjUtMjAuOTMtMS4xNy00MC45OSwyLjc0LTYwLjQ2LDEwLjE0LTEwLjcyLDQuMDctMjAuOTksOS4xLTMwLjgzLDE1LjAxLS40MS4yNC0uNzcuNjMtMS41NS42WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0I4QkQ1NyIgZD0iTTEyOC44NSwxNjMuNzZjMCwxLjI3LS42NSwyLjk1LTEuNDQsNC41OS04LjYsMTcuODItMTkuNDEsMzQuMTMtMzMuMTIsNDguNS0xMi43MywxMy4zNC0yNy4zLDI0LjIzLTQzLjM5LDMzLjE2LTMuOTYsMi4yLTcuOTgsNC4yOC0xMS45OCw2LjQtLjcyLjM4LTEuNDguNzQtMi4yNSwxLTEuOTUuNjYtMy4yLjQtNC4zNS0xLjI1LTIuNTktMy43MS01LjA1LTcuNTEtNy41Ny0xMS4yNi0uMzQtLjUxLS4yOC0uOS4yOC0xLjE5LjQ0LS4yMy44OC0uNDUsMS4zMS0uNyw3LjAzLTMuOTUsMTQuMTMtNy44LDIxLjA5LTExLjg4LDI2LjU4LTE1LjU3LDQ2Ljc4LTM3LjEyLDYwLjYyLTY0LjYxLDEuMzMtMi42NCwyLjY1LTUuMyw0LjI5LTcuNzcsMy4wMS00LjU1LDcuMDgtNS42LDExLjk2LTMuMTMsMy4xMSwxLjU3LDQuNjEsNC4wOSw0LjU2LDguMTRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjQjhCRDU3IiBkPSJNMTA1LjI0LDMwNC40Yy4yNi0xLjIxLDEuMTUtMS41OSwxLjg1LTIuMSwxMi4xOS04Ljg0LDI0LjM3LTE3LjY4LDM2LjYtMjYuNDcsMy40MS0yLjQ1LDcuMDUtNC41NiwxMC44NS02LjM1LDYuMS0yLjg4LDExLjk3LTIuNSwxNy40OSwxLjQ3LDUuNzQsNC4xMiwxMS4yNCw4LjU1LDE2LjczLDEyLjg5LS4wNi44Ni0uNzEuOTktMS4xNywxLjI3LTUuMSwzLjAyLTEwLjI1LDUuOTQtMTUuMjgsOS4wNi0yLjE4LDEuMzUtMy45OCwxLjIzLTUuOC0uNDMtLjA2LS4wNi0uMTMtLjEtLjItLjE1LTUuMTUtMy44LTcuNC0zLjkzLTEyLjc1LS41My0yLjIyLDEuNDEtNC4zNCwyLjk4LTYuNDgsNC41MS0xLjg3LDEuMzQtMy43NCwyLjY5LTUuNTYsNC4xLTMuOTEsMy4wMy04LjE3LDQuNTEtMTMuMjcsNC4yOS02LjMzLS4yNi0xMi42Ny0uNTMtMTktLjctMS4zOS0uMDQtMi43My0uMzEtNC4wMS0uODZaIj48L3BhdGg+CiAgPC9nPgogIDxnPgogICAgPHBhdGggZmlsbD0iI0UyODc1NyIgZD0iTTEwMDUuOTIsMTczLjUxYy4wNS0xMy40LDMuMDctMjUuOTksMTAuODUtMzcuMDcsMTAuMjMtMTQuNTYsMjQuNDEtMjIuNSw0Mi4yMS0yMy42NywxNi4yOS0xLjA3LDMwLjU3LDMuOTEsNDIuNDgsMTUuMTIsOC40LDcuOSwxMy42NCwxNy42OCwxNi4xNCwyOC44NywzLjM5LDE1LjE2LDIuNzksMzAuMTUtMy42MSw0NC40Ni04LjQ2LDE4LjkxLTIzLjMsMzAuMDUtNDMuNzksMzIuOC0yOS4xOSwzLjkxLTU1Ljg2LTE0LjE1LTYyLjU0LTQ0LjM0LS42Mi0yLjgxLTEuMDctNS42Ni0xLjM0LTguNTItLjI0LTIuNTQtLjI4LTUuMDktLjQxLTcuNjRaTTEwODQuMjEsMTczLjM4Yy0uMjItMy41Mi0uMzMtNy4wNi0uOTEtMTAuNTYtLjg2LTUuMTUtMi4zMS0xMC4xLTUuMjktMTQuNDctNS4xNC03LjUyLTE1LjMxLTEwLjEzLTIzLjUtNi4wOS00Ljc5LDIuMzYtNy42OCw2LjMzLTkuNzEsMTEuMDYtMi4zLDUuMzgtMy4wNiwxMS4wOC0zLjMyLDE2Ljg1LS4zNyw4LjE5LjMxLDE2LjIzLDMuNTMsMjMuOTQsMy41NSw4LjQ5LDkuNDksMTIuNTUsMTguNzMsMTIuNDUsNC40OS0uMDUsOC4zNS0xLjYzLDExLjYxLTQuNzEsMy4yNy0zLjA5LDUuMTktNi45Niw2LjUtMTEuMTgsMS43Ni01LjYzLDIuMTEtMTEuNDYsMi4zNi0xNy4zWiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0UyODc1NyIgZD0iTTEzMTQuMjIsMjE5LjQ5Yy0xLjQyLDEuMTUtMi41NSwyLjA4LTMuNywzLTcuMDUsNS42My0xNC43Niw5LjktMjMuNzcsMTEuNDYtNy4wNSwxLjIyLTE0LC43OC0yMC42Ni0xLjg3LTExLjY0LTQuNjQtMTguMTQtMTMuNTEtMjAuNDQtMjUuNTktLjk2LTUuMDUtLjg2LTEwLjE0LjItMTUuMiwyLjAyLTkuNjUsNy44OC0xNi40NCwxNi4xMi0yMS40NCw2LjkxLTQuMTgsMTQuNDctNi43MSwyMi4yNS04LjY1LDcuNzYtMS45NCwxNS42NS0zLjE4LDIzLjYtNC4wNiwyLjk4LS4zMywzLjAzLS40LDIuNS0zLjMtMS40Ni04LjAxLTYuMTQtMTIuNDUtMTQuMTgtMTMuNTItNi43My0uOS0xMy4xLjU4LTE5LjM2LDIuODUtNC42NiwxLjY5LTkuMDQsMy45OC0xMy4zOSw2LjMyLTEuOTYsMS4wNS0xLjk5LDEuMDgtMi45OC0uNzItMy40My02LjI4LTYuODQtMTIuNTctMTAuMjMtMTguODctMS4wOC0yLjAxLTEuMDQtMi4wNC45Mi0zLjE5LDEwLjEtNS44OCwyMC43My0xMC40NCwzMi4yOC0xMi42Miw5Ljg5LTEuODcsMTkuOC0yLjI1LDI5LjY4LjAyLDEzLjg3LDMuMTksMjMuMTcsMTEuNTcsMjguMSwyNC44NSwyLjI4LDYuMTUsMy4zOCwxMi41MywzLjgzLDE5LjAzLjQ0LDYuNC40OSwxMi44MS40OCwxOS4yMy0uMDQsMTcuMTEtLjAyLDM0LjIyLS4wMiw1MS4zMiwwLC41OC0uMDUsMS4xNiwwLDEuNzMuMTIsMS4yLS40MywxLjY2LTEuNTgsMS41Ni0uNDEtLjAzLS44MiwwLTEuMjQsMC03LjU4LDAtMTUuMTcuMDItMjIuNzUtLjAxLTMuMTctLjAxLTIuNzQuNTUtMy41MS0zLjAxLS41Ni0yLjU3LTEuMDYtNS4xNS0xLjYxLTcuNzItLjA4LS4zOS0uMjYtLjc2LS41NS0xLjZaTTEzMTAuNzMsMTg3Ljg2cy0uMDQsMC0uMDYsMGMwLTIuNjMuMDMtNS4yNiwwLTcuODktLjAzLTIuMjUtLjA4LTIuMzEtMi4zOS0xLjk3LTUuNTQuODMtMTEuMDIsMS45NS0xNi4zLDMuODgtMi45NSwxLjA4LTUuNzksMi4zOC04LjI3LDQuMzQtMS45NywxLjU1LTMuNiwzLjM2LTQuNiw1LjctMi45NCw2LjkxLjU0LDEzLjk3LDcuNzcsMTUuNDIsMy43NC43NSw3LjUzLjY4LDExLjIyLS42LDQuMjMtMS40Nyw3LjU4LTQuMjEsMTAuODItNy4xOCwxLjMxLTEuMiwxLjk1LTIuNTEsMS44NS00LjMyLS4xMy0yLjQ2LS4wMy00LjkzLS4wMy03LjRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRTI4NzU3IiBkPSJNMTIxNC43LDE0Ny4xOGMtMS4yMi0uOTEtMi4zMy0xLjc3LTMuNDctMi41Ny04Ljc1LTYuMDgtMjAuODEtNS4zNi0yOC44NywxLjY0LTUuNjIsNC44OC04LjU0LDExLjIxLTkuODMsMTguMzMtMS4zMSw3LjIxLTEuMTEsMTQuNDEuODUsMjEuNTEsMS4wOCwzLjkyLDIuNzksNy41NSw1LjIzLDEwLjgyLDYuNTYsOC43OCwxNi45NSwxMS42OCwyNy4zNCw4LjM4LDMuMjQtMS4wMyw2LjI0LTIuNTgsOS4wNS00LjQ3LDEuMjItLjgyLDIuNDQtMS42NiwzLjY1LTIuNDguNzIuMjguOTEuOTYsMS4yNCwxLjUxLDMuODIsNi4zNCw3LjY0LDEyLjY5LDExLjQ0LDE5LjA0LDEuMDgsMS44LDEuMDcsMS44My0uNTgsMy4xNi03LjQ4LDYuMDEtMTYuMDEsOS43MS0yNS40MiwxMS40My0xMS40NCwyLjA5LTIyLjY4LDEuMjgtMzMuNTYtMi44NS0xNC44Ni01LjY0LTI1LjI2LTE2LjAxLTMwLjgyLTMwLjc5LTYuMzctMTYuOTQtNi43NC0zNC4yLS4wNC01MS4xMSw2Ljc1LTE3LjA1LDE5LjQ5LTI4LjAzLDM3LTMzLjM2LDExLjM0LTMuNDUsMjIuODQtMy45NiwzNC4zNi0uNjQsNi4zMywxLjgzLDEyLjA0LDQuODgsMTcuMjQsOC44OSwxLjc5LDEuMzgsMS44LDEuNDQuNDYsMy4yNi00Ljg0LDYuNTUtOS43LDEzLjA5LTE0LjU2LDE5LjYyLS4xNC4xOS0uMzUuMzQtLjcuNjZaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRTI4NzU3IiBkPSJNOTgwLjM2LDEzNC4zN2MwLDIxLjE0LDAsNDIuMjgtLjAxLDYzLjQyLDAsMi4wMS4yMiwzLjkzLDEuMTksNS43MiwxLjA3LDEuOTcsMi42NywzLjA4LDQuOTgsMy4wNC4wOCwwLC4xNywwLC4yNSwwLDEuMjguMTYsMi45NC0uNjcsMy43NS4zNS43Mi45MS42MSwyLjQ5LjgyLDMuNzgsMS4wMyw2LjMzLDIuMDUsMTIuNjYsMy4wNywxOC45OC4zNCwyLjA3LjM2LDIuMDktMS42OCwyLjc3LTIuMTkuNzMtNC40NSwxLjIxLTYuNzQsMS41Mi01LjkxLjgxLTExLjgzLjk0LTE3LjcxLS4zMS0xMC4yLTIuMTctMTYuNy04LjQzLTE5Ljk5LTE4LjE3LTEuNTktNC43LTIuNDItOS41Ny0yLjU1LTE0LjUyLS4xMy00Ljg1LS4xNi05LjctLjE2LTE0LjU2LDAtMzcuMjYsMC03NC41MiwwLTExMS43OSwwLTEuNjQtLjA0LTMuMjktLjA3LTQuOTMtLjA0LTIuMTMtLjA1LTIuMTQsMi4xOC0yLjE2LDIuMTQtLjAxLDQuMjksMCw2LjQzLDAsNy42NywwLDE1LjMzLDAsMjMsLjAyLjU4LDAsMS4xNi4wMywxLjczLDAsMS4wMS0uMDQsMS41Ni4zNCwxLjUsMS40My0uMDQuNjYsMCwxLjMyLDAsMS45NywwLDIxLjE0LDAsNDIuMjgsMCw2My40MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNFMjg3NTciIGQ9Ik0xMzc0LjE1LDEzNS40OGMwLTIxLjYzLDAtNDMuMjcsMC02NC45LDAtMy4xMy0uNDMtMy4wNCwzLjA5LTMuMDQsOS40LDAsMTguOCwwLDI4LjIsMCwuNjYsMCwxLjMyLjAzLDEuOTguMDIuOS0uMDEsMS4zOS4zNSwxLjM2LDEuMzEtLjAzLjc0LDAsMS40OCwwLDIuMjIsMCw0MS42MiwwLDgzLjI1LDAsMTI0Ljg3LDAsMS44OS0uMDQsMy43OC41Niw1LjYyLDEuMDcsMy4yNiwyLjksNS4yOSw2Ljg5LDQuOTksMy4xMi0uMjMsMy4wNi0uMDcsMy41NiwzLjE2LDEuMDMsNi41OCwyLjEzLDEzLjE0LDMuMjIsMTkuNzEuMzcsMi4yMy40MywyLjMtMS43OCwyLjk3LTguODgsMi42OC0xNy44OCwzLjExLTI2LjgyLjU5LTkuMjYtMi42MS0xNC44NC05LjEtMTcuNy0xOC4wNy0xLjk3LTYuMTctMi41Ni0xMi41NS0yLjU2LTE4Ljk5LDAtMjAuMTUsMC00MC4zMSwwLTYwLjQ2WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI0UyODc1NyIgZD0iTTE0NTEuMjYsMTA0LjYyYy0xMC44NCwwLTE5LjY3LTguODMtMTkuNjctMTkuNjdzOC44My0xOS42OCwxOS42Ny0xOS42OCwxOS42OCw4LjgzLDE5LjY4LDE5LjY4LTguODMsMTkuNjctMTkuNjgsMTkuNjdaTTE0NTEuMjYsNjguNDZjLTkuMDksMC0xNi40OSw3LjQtMTYuNDksMTYuNDlzNy40LDE2LjQ5LDE2LjQ5LDE2LjQ5LDE2LjQ5LTcuNCwxNi40OS0xNi40OS03LjQtMTYuNDktMTYuNDktMTYuNDlaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjRTI4NzU3IiBkPSJNMTQ0NC40MSw5Mi40NnYtMTYuNDJoNi45N2MxLjc2LDAsMy4wMy4xNSwzLjgzLjQ0Ljc5LjMsMS40My44MiwxLjksMS41OC40OC43NS43MiwxLjYxLjcyLDIuNTgsMCwxLjIzLS4zNiwyLjI1LTEuMDgsMy4wNi0uNzIuOC0xLjgxLDEuMzEtMy4yNSwxLjUxLjcyLjQyLDEuMzEuODgsMS43NywxLjM4LjQ3LjUsMS4xLDEuMzksMS44OSwyLjY3bDIsMy4yaC0zLjk3bC0yLjQtMy41N2MtLjg1LTEuMjgtMS40My0yLjA4LTEuNzUtMi40MS0uMzEtLjM0LS42NC0uNTYtMS0uNjgtLjM1LS4xMi0uOTEtLjE5LTEuNjctLjE5aC0uNjd2Ni44NWgtMy4zMVpNMTQ0Ny43Miw4Mi45OWgyLjQ1YzEuNTksMCwyLjU4LS4wNywyLjk4LS4yLjM5LS4xNC43LS4zNy45My0uNy4yMi0uMzIuMzQtLjczLjM0LTEuMjMsMC0uNTUtLjE1LTEtLjQ0LTEuMzQtLjMtLjM0LS43MS0uNTUtMS4yNS0uNjUtLjI3LS4wNC0xLjA3LS4wNi0yLjQyLS4wNmgtMi41OXY0LjE2WiI+PC9wYXRoPgogIDwvZz4KPC9zdmc+" alt="Fundación Huella Local"></button>
+    <nav class="tnav-nav">
+      <button data-view="board" class="is-on" type="button">Inicio</button>
+      <button data-view="ciclo" type="button"><span class="lbl-full">Ciclo del proyecto</span><span class="lbl-short">Ciclo</span></button>
+      <button data-view="actividades" type="button">Actividades</button>
+      <button data-view="herramientas" type="button">Herramientas</button>
     </nav>
+    <button class="tnav-ctx" type="button" data-hover="¿Dónde se inserta el kit?"
+      aria-label="¿Dónde se inserta el kit?">
+      <span class="material-symbols-outlined" aria-hidden="true">science</span>
+    </button>
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="hero-gradient"></div>
-  <div class="mesh-blob mesh-blob--1"></div>
-  <div class="mesh-blob mesh-blob--2"></div>
-  <div class="mesh-blob mesh-blob--3"></div>
-  <div class="mesh-blob mesh-blob--4"></div>
-  <div class="hero-tex"></div>
-  <div class="hero-ov"></div>
-  <div class="hero-inner hero-inner--split">
-    <div class="hero-copy">
-      <h1>Kit de Diálogo Territorial<br><span class="hero-h1-sub">Diseño Participativo</span></h1>
-      <p class="lead">Este kit recoge la experiencia acumulada durante diez años de trabajo en terreno
-        junto a comunidades de todo Chile. Reúne actividades y herramientas para municipios,
-        servicios públicos, organizaciones sociales y otros actores que desarrollan proyectos
-        con pertinencia territorial.</p>
-      <div class="hero-meta">
-        <a class="chip" href="#actividades"><b>12</b> actividades</a>
-        <a class="chip" href="#herramientas"><b>24</b> herramientas</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <img src="assets/img/hero/fondo.jpg" alt="Fotografía de una instancia participativa en terreno" loading="lazy">
+<main class="content">
+  <div class="viewhead" id="viewhead" hidden>
+    <h1 id="vTitle"></h1>
+    <p id="vDesc"></p>
+  </div>
+  <div class="pillrow">
+    <div class="pillslot" id="slot-actividades" hidden></div>
+    <div class="pillslot" id="slot-herramientas" hidden></div>
+  </div>
+
+  <div class="panel" id="p-board">
+    <div class="board">
+
+      <article class="tile t-intro" style="--i:0" data-view="intro">
+        <div class="mesh" aria-hidden="true"><span class="mb mb1"></span><span class="mb mb2"></span><span class="mb mb3"></span><span class="grain"></span></div>
+        <div class="photo" aria-hidden="true"><img src="assets/img/hero/fondo.jpg" alt=""></div>
+        <div class="tile-body">
+          <span class="tile-title">Kit de Diálogo Territorial</span>
+          <span class="tile-sub">Diseño Participativo</span>
+          <p class="tile-desc">Diez años de trabajo en terreno junto a comunidades de todo Chile, reunidos en actividades y herramientas para municipios, servicios públicos y organizaciones sociales.</p>
+        </div>
+      </article>
+
+      <section class="tile t-obj" style="--i:1" data-view="actividades">
+        <div class="mesh" aria-hidden="true"><span class="mb mb1"></span><span class="mb mb2"></span><span class="mb mb3"></span><span class="grain"></span></div>
+        <div class="tile-body">
+          <div class="obj-w-head"><span>Objetivos del proceso</span></div>
+          <button class="obj-w-row" data-obj="1" type="button" data-hover="Ver las actividades de este objetivo"><span class="obj-w-dot" style="background:var(--azul)"></span>Entregar información</button>
+          <button class="obj-w-row" data-obj="2" type="button" data-hover="Ver las actividades de este objetivo"><span class="obj-w-dot" style="background:var(--verde)"></span>Levantamiento de necesidades</button>
+          <button class="obj-w-row" data-obj="3" type="button" data-hover="Ver las actividades de este objetivo"><span class="obj-w-dot" style="background:var(--naranja)"></span>Validación y codiseño</button>
+        </div>
+      </section>
+
+      <button class="tile t-ciclo tile--door" style="--i:2" data-view="ciclo" type="button" data-hover="Abrir · Ciclo del proyecto">
+        <div class="mesh" aria-hidden="true"><span class="mb mb1"></span><span class="mb mb2"></span><span class="mb mb3"></span><span class="grain"></span></div>
+        <div class="tile-body">
+          <span class="tile-name">Ciclo del proyecto</span>
+          <ol class="tile-steps">
+            <li>Viabilidad</li>
+            <li>Diseño participativo</li>
+            <li>Aprobación</li>
+            <li>Ejecución</li>
+          </ol>
+        </div>
+        <span class="tile-go"><span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></span>
+      </button>
+
+      <button class="tile t-act tile--door" style="--i:3" data-view="actividades" type="button" data-hover="Abrir · 12 actividades">
+        <div class="mesh" aria-hidden="true"><span class="mb mb1"></span><span class="mb mb2"></span><span class="mb mb3"></span><span class="grain"></span></div>
+        <div class="tile-body">
+          <span class="tile-count">12</span>
+          <span class="tile-name">Actividades</span>
+          <p class="tile-desc">Guía práctica para conducir procesos de diseño participativo, con el paso a paso de cada instancia.</p>
+        </div>
+        <span class="tile-go"><span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></span>
+      </button>
+
+      <button class="tile t-her tile--door" style="--i:4" data-view="herramientas" type="button" data-hover="Abrir · 24 herramientas">
+        <div class="mesh" aria-hidden="true"><span class="mb mb1"></span><span class="mb mb2"></span><span class="mb mb3"></span><span class="grain"></span></div>
+        <div class="tile-body">
+          <span class="tile-count">24</span>
+          <span class="tile-name">Herramientas</span>
+          <ul class="her-peek">
+            <li>Invitación general</li>
+            <li>Presentación para talleres</li>
+            <li>Mapas y planos</li>
+            <li>Tabla de usos</li>
+            <li>Minuta de acuerdos</li>
+            <li class="is-more">y 19 más, todas descargables</li>
+          </ul>
+        </div>
+        <span class="tile-go"><span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></span>
+      </button>
+
     </div>
   </div>
-  <div class="hero-strip"></div>
-</section>
 
-<section id="contexto" class="sec-muted">
+<div class="panel" id="p-ciclo" hidden>
+<section id="contexto">
   <div class="wrap">
     <div class="sec-head">
       <h2>Ciclo del proyecto</h2>
@@ -366,7 +711,106 @@
       </div>
   </div>
 </section>
+</div>
 
+<div class="panel" id="p-contexto" hidden>
+<section>
+  <div class="wrap">
+
+    <div class="acc is-open" style="--i:0">
+      <button class="acc-h" type="button" aria-expanded="true">
+        <span class="acc-n">01</span>
+        <span class="acc-txt">
+          <span class="acc-t">Las tres fases de trabajo de Huella Local</span>
+          <span class="acc-s">¿En qué fase aparecen los proyectos donde se usa este kit?</span>
+        </span>
+        <span class="acc-v material-symbols-outlined" aria-hidden="true">expand_more</span>
+      </button>
+      <div class="partes">
+        <div class="parte">
+          <span class="parte-n">01</span>
+          <span class="parte-t">Vinculación</span>
+          <span class="parte-d">Ingreso al territorio, preparativos de la mesa de convergencia y
+            levantamiento de un diagnóstico participativo preliminar.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">02</span>
+          <span class="parte-t">Convergencia de actores</span>
+          <span class="parte-d">Mapeo de actores y lanzamiento de la mesa de convergencia
+            público-privada.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">03</span>
+          <span class="parte-t">Desarrollo de la alianza y ejecución</span>
+          <span class="parte-d">Instalación formal de la mesa y desarrollo de la cartera de
+            proyectos.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc" style="--i:1">
+      <button class="acc-h" type="button" aria-expanded="false">
+        <span class="acc-n">02</span>
+        <span class="acc-t">El ciclo de vida del proyecto</span>
+        <span class="acc-v material-symbols-outlined" aria-hidden="true">expand_more</span>
+      </button>
+      <div class="partes">
+        <div class="parte">
+          <span class="parte-n">01</span>
+          <span class="parte-t">Viabilidad</span>
+          <span class="parte-d">Evaluación técnica y social de la iniciativa.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">02</span>
+          <span class="parte-t">Diseño participativo</span>
+          <span class="parte-d">Etapa de desarrollo donde se realizan las instancias participativas
+            (talleres presenciales) para definir el proyecto con la comunidad.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">03</span>
+          <span class="parte-t">Aprobación</span>
+          <span class="parte-d">Procesamiento técnico de la carpeta y postulación al financiamiento
+            público.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">04</span>
+          <span class="parte-t">Ejecución</span>
+          <span class="parte-d">Construcción física de la obra.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc" style="--i:2">
+      <button class="acc-h" type="button" aria-expanded="false">
+        <span class="acc-n">03</span>
+        <span class="acc-t">Complejidad del territorio y trabajo interdisciplinario</span>
+        <span class="acc-v material-symbols-outlined" aria-hidden="true">expand_more</span>
+      </button>
+      <div class="partes">
+        <div class="parte">
+          <span class="parte-n">01</span>
+          <span class="parte-t">Manejo de expectativas (tiempos de los proyectos)</span>
+          <span class="parte-d">El proceso técnico-público entre el diseño y la ejecución de una obra
+            puede tardar hasta 2 años. El kit provee herramientas de información constante para
+            regular las expectativas de plazos de la comunidad durante la espera.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">02</span>
+          <span class="parte-t">Interdisciplina social y técnica</span>
+          <span class="parte-d">El diseño de espacio público exige coordinar al equipo de Diálogo
+            Territorial con el de Infraestructura. Interdisciplinar no implica que todos deciden
+            sobre todo, sino poner las disciplinas en común: el equipo social levanta las demandas de
+            uso (el Encargo de Arquitectura) y el equipo técnico las traduce en una propuesta
+            arquitectónica viable.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<div class="panel" id="p-actividades" hidden>
 <section id="actividades">
   <div class="wrap">
     <div class="sec-head">
@@ -381,6 +825,13 @@
       <button class="obj-tab" data-obj="3" data-desc="Contrastar las propuestas de arquitectura con la comunidad, sancionar detalles específicos de mobiliario y ratificar los acuerdos espaciales de forma simbólica y formal." type="button"><span class="obj-tab-dot"></span>Validación y codiseño</button>
     </div>
     <p class="obj-desc" id="objDesc"></p>
+
+    <div class="act-all">
+      <button class="act-pdf" id="pdfTodas" type="button">
+        <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+        <span class="lbl-todas">Descargar las 12 actividades</span>
+      </button>
+    </div>
 
     <div class="act-index" id="actIndex" role="tablist" aria-label="Índice de actividades">
       <button class="act-idx is-on" id="act-1" type="button" role="tab" aria-selected="true" aria-controls="act-panel-1" data-act="1" data-obj="1"><span class="act-idx-num">01</span><span class="act-idx-title">Convocar</span></button>
@@ -406,6 +857,10 @@
             <h3 class="act-panel-title">Convocar</h3>
             <p class="act-panel-prop">Gestionar de manera anticipada la asistencia comunitaria y de actores estratégicos clave previo al desarrollo de cada encuentro participativo.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -432,6 +887,10 @@
             <h3 class="act-panel-title">Enmarcar el proyecto</h3>
             <p class="act-panel-prop">Explicar el origen de la iniciativa, los actores involucrados, el financiamiento y los plazos de la inversión pública para regular las expectativas de tiempo de la comunidad desde el inicio.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -458,6 +917,10 @@
             <h3 class="act-panel-title">Identificación de usos y actividades</h3>
             <p class="act-panel-prop">Registrar de forma detallada cómo se utiliza el espacio que será intervenido, identificando quiénes van, qué actividades realizan, en qué horarios y qué problemas de infraestructura enfrentan.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -484,6 +947,10 @@
             <h3 class="act-panel-title">Exploración del paisaje</h3>
             <p class="act-panel-prop">Levantar ideas, percepciones, atributos y vocaciones de uso para terrenos baldíos o espacios residuales que no tienen un uso comunitario definido.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -510,6 +977,10 @@
             <h3 class="act-panel-title">Recorrido simulado</h3>
             <p class="act-panel-prop">Diagnosticar proyectos de tramos lineales extensos (como calles largas, ciclovías o paseos) dentro de una sala, cuando una caminata física real no es viable por distancia, clima o limitaciones de movilidad de los vecinos.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -536,6 +1007,10 @@
             <h3 class="act-panel-title">Trazado de recorridos cotidianos</h3>
             <p class="act-panel-prop">Ayudar a los vecinos a ubicarse espacialmente y registrar sus trayectos habituales para evaluar flujos, dinámicas y obstáculos viales sobre proyectos de circulación.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -562,6 +1037,10 @@
             <h3 class="act-panel-title">Funcionamiento del espacio</h3>
             <p class="act-panel-prop">Diagnosticar necesidades, problemas de distribución y flujos de usuarios (funcionarios vs. público general) en sala, simulando de forma práctica la habitabilidad de un edificio o equipamiento cerrado.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -588,6 +1067,10 @@
             <h3 class="act-panel-title">Proyección de espacios</h3>
             <p class="act-panel-prop">Trazar la propuesta técnica sobre el terreno real a escala 1:1 para que la comunidad evalúe y dimensione físicamente la escala, los límites y la distribución de los espacios futuros con el propio cuerpo.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -614,6 +1097,10 @@
             <h3 class="act-panel-title">Galería de referentes</h3>
             <p class="act-panel-prop">Definir la imagen estética colectiva y el carácter del proyecto mediante la evaluación visual y guiada de imágenes de otras obras públicas existentes.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -640,6 +1127,10 @@
             <h3 class="act-panel-title">Elección de elementos</h3>
             <p class="act-panel-prop">Seleccionar y validar de manera participativa el diseño, materialidad o mobiliario específico que se fabricará en obra y que resulta crítico para la propuesta arquitectónica.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -666,6 +1157,10 @@
             <h3 class="act-panel-title">Firmas y compromisos de cierre</h3>
             <p class="act-panel-prop">Formalizar la aprobación del diseño definitivo requerido para postulaciones públicas (como FNDR) y registrar de forma paralela los compromisos vecinales de uso y cuidado de la obra futura.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -692,6 +1187,10 @@
             <h3 class="act-panel-title">Validación de acuerdos</h3>
             <p class="act-panel-prop">Ratificar de manera rápida y masiva las decisiones, acuerdos e ideas críticas alcanzadas durante la jornada de trabajo plenario.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -712,8 +1211,10 @@
     </div>
   </div>
 </section>
+</div>
 
-<section id="herramientas" class="sec-muted">
+<div class="panel" id="p-herramientas" hidden>
+<section id="herramientas">
   <div class="wrap">
     <div class="sec-head">
       <h2>Herramientas</h2>
@@ -729,7 +1230,9 @@
       <h3 class="tcard-name">Invitación general</h3>
       <p class="tcard-desc">Pieza gráfica con los datos esenciales de un encuentro: qué, cuándo, dónde y para qué. El formato horizontal funciona bien impreso y pegado en muros o almacenes; el vertical, para enviar por WhatsApp, correo o redes.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche impreso</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1AitrsoZNSkGMnIptHnhytnJnbD6q6RMp?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=invitacion_01" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-invitacion-personalizada" data-cat="convocar">
@@ -740,7 +1243,9 @@
       <h3 class="tcard-name">Invitación personalizada</h3>
       <p class="tcard-desc">Carta o mensaje dirigido a una persona cuya presencia es clave para el proyecto: dirigentes vecinales, representantes de organizaciones. Va con nombre y apellido, y explica por qué su participación importa.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1bEASW8uwSAdtJO0i30cX5Rrsh3SzG96a?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=ceremonia_02" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-informativo-avances" data-cat="informar">
@@ -751,7 +1256,9 @@
       <h3 class="tcard-name">Informativo de avances</h3>
       <p class="tcard-desc">Muestra en qué etapa va el proyecto: qué pasos ya se cumplieron y cuáles vienen. Tiene tres formatos según el canal: cuadrado y vertical para WhatsApp y correo; horizontal para presentaciones.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche · presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1JDCqpRPDLsMMj1lF_KmfwUYQpDS7dPUY?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=informativo_02" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-informativo-hitos" data-cat="informar">
@@ -762,7 +1269,9 @@
       <h3 class="tcard-name">Informativo de hitos</h3>
       <p class="tcard-desc">Anuncia un hecho importante del proyecto y explica qué significa para la comunidad. Identifica el proyecto y pone el hito en contexto.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1AfXfisflKkzDW0Kc6_5cbAKejIMw7zp8?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=informativo_01" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-noticia-detallada" data-cat="informar">
@@ -773,7 +1282,9 @@
       <h3 class="tcard-name">Noticia detallada</h3>
       <p class="tcard-desc">Para cuando un hecho necesita más explicación que un informativo breve: un obstáculo en el avance, un acuerdo nuevo o un cambio en el proyecto. Más texto, más contexto.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/15eU7zHQHknMtRmsQ3AbjAtmdeTh8DIu6?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-video" data-cat="informar">
@@ -784,7 +1295,6 @@
       <h3 class="tcard-name">Video breve</h3>
       <p class="tcard-desc">Video corto que resume un proyecto o explica un proceso cuando la imagen fija no alcanza.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1-6jC9hKKt3DEui2e-sHkIJbzj0k7x3u2?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-presentacion-ip" data-cat="informar">
@@ -795,7 +1305,6 @@
       <h3 class="tcard-name">Presentación para talleres</h3>
       <p class="tcard-desc">Láminas con el contenido básico de todo taller participativo: quiénes somos, qué haremos hoy y qué viene después. Sirve de guía para conducir la sesión de principio a fin.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1Z3IRn3vV-v7ViD85pLENl1qo5ZIi5_SL?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-ciclo-vida" data-cat="informar">
@@ -806,7 +1315,9 @@
       <h3 class="tcard-name">Ciclo de vida del proyecto</h3>
       <p class="tcard-desc">Esquema que muestra las etapas que recorre un proyecto de inversión pública, desde la idea hasta la obra construida. Ayuda a entender por qué los proyectos públicos toman tiempo.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Lámina de presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1btzcwd-iWpwen5QHP3W5eEwemExZC-rT?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-linea-tiempo" data-cat="informar">
@@ -817,7 +1328,9 @@
       <h3 class="tcard-name">Línea de tiempo del proyecto</h3>
       <p class="tcard-desc">Resume la historia del proyecto a través de sus hitos: qué ha pasado, cuándo, y en qué momento estamos ahora.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Lámina de presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1RXZw2COX55Klhq8dzIalv1zAcz9alPL1?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-lamina-resumen" data-cat="informar">
@@ -828,7 +1341,9 @@
       <h3 class="tcard-name">Lámina resumen del proyecto</h3>
       <p class="tcard-desc">Póster que resume el resultado del diseño participativo: así quedará el proyecto. Se imprime en grande y se deja en un lugar visible de la comunidad.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Afiche · WhatsApp · correo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/10ZPwoqDdqxSuMVvSrWBIKlKMhg4a1RuL?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-mapas" data-cat="facilitar">
@@ -839,7 +1354,9 @@
       <h3 class="tcard-name">Mapas y planos</h3>
       <p class="tcard-desc">Planos e imágenes aéreas que muestran dónde se ubica el proyecto. Son la base de trabajo para dibujar, marcar y conversar sobre el espacio.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión · presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1hwFLgimr3quoBsGL73TcydTjBsLBsgk0?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-tabla-usos" data-cat="facilitar">
@@ -850,7 +1367,9 @@
       <h3 class="tcard-name">Tabla de usos</h3>
       <p class="tcard-desc">Cuadro simple para describir cómo se usa hoy un espacio y cómo se quiere usar mañana: quiénes van, qué hacen, en qué horarios y qué problemas encuentran.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1SZCQ-r1aUsxH7p-U9knG_40Uz6ndJV3m?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-panografia" data-cat="facilitar">
@@ -861,7 +1380,9 @@
       <h3 class="tcard-name">Panografía</h3>
       <p class="tcard-desc">Fotomontaje continuo de un recorrido largo —una calle, una ruta— impreso en pliegos y pegado en la pared. Permite recorrer el territorio dentro de la sala cuando la caminata no es posible.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Pliegos impresos</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1-h9fDh7WtmEl3l_Xl_-xuPTWZPNnIuIj?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-marcos-encuadre" data-cat="facilitar">
@@ -872,7 +1393,6 @@
       <h3 class="tcard-name">Marcos de encuadre</h3>
       <p class="tcard-desc">Marcos vacíos para mirar el paisaje a través de ellos, elegir una vista que llame la atención y ponerle una palabra: lo que ese lugar es, o lo que podría llegar a ser.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Cartón o madera</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/15VWsgX83ivqfKrIOk4LFmitxZYgrhRXP?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-paletas-votacion" data-cat="facilitar">
@@ -883,7 +1403,9 @@
       <h3 class="tcard-name">Paletas de votación</h3>
       <p class="tcard-desc">Paletas de dos colores para validar acuerdos a mano alzada, de forma rápida y visible incluso en grupos grandes.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1qyTfHwdr-Ckve7hUZZ_ED4NWs-gOWall?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-stickers" data-cat="facilitar">
@@ -894,7 +1416,9 @@
       <h3 class="tcard-name">Set de stickers</h3>
       <p class="tcard-desc">Adhesivos con elementos posibles del proyecto —árboles, juegos, luminarias— para que la comunidad los ubique sobre el plano. Cada proyecto necesita su propio set, según lo que la normativa y el presupuesto permiten.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Papel adhesivo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/16WH09PgaH_ZMefLMum6iWh69BmEMd1He?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-iconos" data-cat="facilitar">
@@ -905,7 +1429,6 @@
       <h3 class="tcard-name">Íconos</h3>
       <p class="tcard-desc">Biblioteca de imágenes simples para preparar y complementar los demás materiales del kit.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Digital</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1DdWFis74YAPzdXJtvjSVxEesInJOaG8w?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-encuesta-diseno" data-cat="facilitar">
@@ -916,7 +1439,9 @@
       <h3 class="tcard-name">Encuesta de diseño</h3>
       <p class="tcard-desc">Cuestionario breve para recoger opiniones y criterios de diseño cuando es difícil reunir a la comunidad en un taller.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión · formulario en línea</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1Ynlo3gN78gNAocq8yjfqb2qkY2NFqoms?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-etiquetas-nombres" data-cat="facilitar">
@@ -927,7 +1452,9 @@
       <h3 class="tcard-name">Etiquetas para nombres</h3>
       <p class="tcard-desc">Adhesivos para que cada participante escriba su nombre. Un gesto simple que cambia el tono de la conversación.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Papel adhesivo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1X4x5okj0uzFJxgqAnt5EwBXDNDNyAse3?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-pauta-metodologica" data-cat="registrar">
@@ -938,7 +1465,9 @@
       <h3 class="tcard-name">Pauta metodológica</h3>
       <p class="tcard-desc">Documento de planificación de cada taller: objetivos, tiempos, materiales y responsables. Es la partitura de la jornada.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">PDF</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1DDzBCtR4hx6_yn6m42VK3c3aaFs-y-bl?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-lista-asistencia" data-cat="registrar">
@@ -949,7 +1478,9 @@
       <h3 class="tcard-name">Lista de asistencia</h3>
       <p class="tcard-desc">Registro de quiénes participaron en cada actividad. Respalda el proceso y alimenta el informe de resultados.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1f27C0ce2WHLp3jgf2gAZ6jORFxQcGNgH?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-minuta" data-cat="registrar">
@@ -960,7 +1491,9 @@
       <h3 class="tcard-name">Minuta de acuerdos</h3>
       <p class="tcard-desc">Resumen escrito de una reunión: datos generales, temas tratados y acuerdos tomados. Se envía por correo para que quede respaldo formal.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Correo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1_cieDhXCrn6ImO658b2_L7MfVHXV_gHV?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-informe-resultados" data-cat="registrar">
@@ -971,7 +1504,6 @@
       <h3 class="tcard-name">Informe de resultados del taller</h3>
       <p class="tcard-desc">Ordena todo lo recogido en un taller: quiénes participaron, cómo se trabajó, qué resultados hubo y qué acuerdos se tomaron. Es el puente entre la voz de la comunidad y el encargo técnico de diseño.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Documento digital</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1T3WMb5K9Q5itK8umWFJjqJM-Y9_Vw4JV?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-encuesta-evaluacion" data-cat="registrar">
@@ -982,31 +1514,16 @@
       <h3 class="tcard-name">Encuesta de evaluación</h3>
       <p class="tcard-desc">Cuestionario final para saber si el proceso tuvo sentido para quienes participaron y qué aprendieron sobre cómo funcionan los proyectos públicos.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión · formulario en línea</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/17nJ0fF63e2UY5X4_bAFrQMFqLsIjRim_?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article></div>
   </div>
 </section>
+</div>
+</main>
 
-<footer>
-  <div class="foot-inner">
-    <div>
-      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxzdmcgaWQ9IkNhcGFfMSIgZGF0YS1uYW1lPSJDYXBhIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTQ3MC45MyAzMDUuOTgiPgogIAogIDxnPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTMzMS40LDEyOC4wMmMxLjItLjI0LDEuNjgtLjk2LDIuMjktMS40Nyw2LjE1LTUuMTksMTIuNzUtOS42MywyMC41NS0xMiw3Ljc0LTIuMzUsMTUuNTctMi42MSwyMy40NC0uNzcsOC43OCwyLjA1LDE1LjIzLDcuMTcsMTkuNTQsMTUuMDMsMi45Nyw1LjQyLDQuNTQsMTEuMjcsNS4zOCwxNy4zMy43NCw1LjMuOTYsMTAuNjQuOTUsMTUuOTktLjA0LDIxLjg4LS4wMiw0My43Ni0uMDEsNjUuNjUsMCwuNTgsMCwxLjE1LDAsMS43M3EtLjAyLDIuMzEtMi4yNywyLjM0Yy0uMDgsMC0uMTYsMC0uMjUsMC05Ljg5LDAtMTkuNzksMC0yOS42OCwwLTIuNTgsMC0yLjQzLjE3LTIuNDMtMi40LDAtMTAuOTQsMC0yMS44OCwwLTMyLjgyLDAtMTEuNDMuMDEtMjIuODcsMC0zNC4zLDAtMy43MS0uMzQtNy4zOS0xLjQtMTAuOTctMS44Ny02LjM0LTUuNjUtOS4yLTEyLjI5LTkuMzQtNC40OC0uMS04LjY2LjkyLTEyLjQ4LDMuMjktMy4yNCwyLjAxLTYuMSw0LjQ4LTguODQsNy4xMS0uOTYuOTItMSwxLjk3LTEsMy4xNC4wMSwyMy4yOC4wMiw0Ni41Ni4wMiw2OS44NCwwLDEuNTYuMDIsMy4xMy0uMDIsNC42OS0uMDQsMS43MS0uMDYsMS43NS0xLjg0LDEuNzYtMTAuMjIuMDItMjAuNDUuMDItMzAuNjcsMC0xLjgxLDAtMS44NC0uMDUtMS44NS0yLjAzLS4wMi02LjY2LS4wMy0xMy4zMy0uMDMtMTkuOTksMC00NSwwLTkwLDAtMTM0Ljk5LDAtMS44MS0uMDctMy42Mi0uMDktNS40My0uMDItMS43Ni4wMi0xLjgxLDEuNzUtMS44NiwxLjA3LS4wMywyLjE0LDAsMy4yMiwwLDkuMDcsMCwxOC4xNC0uMDEsMjcuMjEsMCwyLjI4LDAsMi4zLjAzLDIuMywyLjM0LDAsMTIuMTcuMDIsMjQuMzUtLjA0LDM2LjUyLS4wMyw2LjM0LS44OCwxMi42My0xLjIzLDE4Ljk1LS4wNC44Mi0uMTUsMS42My0uMjUsMi42N1oiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik01MDQuMzMsMjE1LjQ2Yy0uOTEsMS0xLjc5LDEuOTctMi42NiwyLjk0LTMuNiw0LTcuNjMsNy41My0xMi4yOCwxMC4yNi0xMC41Nyw2LjIyLTIxLjg4LDcuNDUtMzMuNjIsNC4zMi05LTIuNC0xNS4xOS04LjI3LTE5LjE1LTE2LjU5LTIuODMtNS45NS00LjE2LTEyLjI4LTQuODEtMTguNzgtLjQ5LTQuOTItLjU5LTkuODUtLjU4LTE0Ljc5LjAyLTIxLjE0LDAtNDIuMjgsMC02My40MiwwLS41OCwwLTEuMTUsMC0xLjczLjAyLTIuMzEuMDItMi4zMywyLjI3LTIuMzMsNy41LDAsMTUsMCwyMi41MSwwLDIuNTYsMCw1LjExLS4wMSw3LjY3LDAsMi4yNC4wMSwyLjI1LjAzLDIuMjUsMi4zNSwwLDE1LjE0LDAsMzAuMjcsMCw0NS40MSwwLDcuMjQtLjAyLDE0LjQ4LDAsMjEuNzIsMCwzLjguMzcsNy41NiwxLjQ3LDExLjIxLDEuODEsNi4wMiw1LjQ0LDguNzYsMTEuNzEsOS4wOSw2LjE5LjMyLDExLjUxLTEuNjEsMTYtNS44NC40OC0uNDUuOTUtLjkxLDEuNDEtMS4zOXE0LjUzLTQuNzcsNC41Mi0xMS4zYzAtMjIuNywwLTQ1LjQxLDAtNjguMTEsMC0uNDEsMC0uODIsMC0xLjIzLjA2LTEuODUuMDYtMS44OSwxLjk4LTEuODksMTAuMjItLjAxLDIwLjQ1LS4wMSwzMC42NywwLDIsMCwyLjAzLjA0LDIuMDQsMi4wOS4wMSw5LjMsMCwxOC41OSwwLDI3Ljg5LDAsMjcuOCwwLDU1LjYxLS4wMSw4My40MSwwLDMuMzQuNDYsMy4wOC0yLjk4LDMuMDktNy42Ny4wMS0xNS4zMywwLTIzLDAtMi4zOCwwLTIuMzYtLjAyLTIuNzItMi4zOS0uNjQtNC4yMy0xLjMxLTguNDUtMS45Ny0xMi42Ny0uMDYtLjM5LS4wMi0uODMtLjczLTEuMzFaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNODg1Ljc1LDIxOS43MWMtMS4zNS40NS0yLjA3LDEuMzgtMi45NCwyLjA5LTUuNjcsNC42MS0xMS43Niw4LjQ1LTE4Ljc4LDEwLjctNy41NiwyLjQyLTE1LjIsMi44Mi0yMi44OS43NS0xMC44OS0yLjkzLTE4LjM0LTkuOC0yMi4zMi0yMC4yNC0zLjA0LTcuOTktMy4yOC0xNi4yNC0uODMtMjQuNDYsMi40Mi04LjE0LDcuNzctMTQsMTQuODgtMTguMzcsNy4wOS00LjM2LDE0Ljg2LTcuMDIsMjIuOS04Ljk5LDcuNzctMS45LDE1LjY1LTMuMjEsMjMuNi00LjA0LjQxLS4wNC44MS0uMTQsMS4yMi0uMTcsMS4xNC0uMDksMS41My0uNjIsMS4zNi0xLjc5LTEuMTItNy40NS00LjUyLTEzLjY2LTE0LjUyLTE0Ljg2LTYuMzEtLjc1LTEyLjMuNDMtMTguMTksMi40Ny01LjE1LDEuNzgtMTAuMDEsNC4yMi0xNC43NSw2Ljg5LTEuNjQuOTItMS42OC45MS0yLjU3LS43NC0zLjM1LTYuMTQtNi42Ny0xMi4yOS0xMC4wMS0xOC40My0xLjQtMi41OC0xLjQyLTIuNiwxLjAyLTQuMDQsNi44NC00LjAyLDE0LjAzLTcuMjQsMjEuNTUtOS43OCw4LjM2LTIuODMsMTYuOTktNC4wMywyNS43NS00LjE0LDUuNjktLjA3LDExLjM1LjU1LDE2Ljg1LDIuMiwxMi4xOSwzLjY1LDIwLjUzLDExLjQ0LDI1LjEyLDIzLjI2LDMuMzIsOC41Niw0LjQxLDE3LjUsNC40MywyNi42MS4wMywxOS4zMy4wMSwzOC42Ni4wMSw1Ny45OSwwLDIuNDcuMDIsNC45NC0uMDIsNy40LS4wMiwxLjc1LS4wNSwxLjgtMS43OCwxLjgxLTguMjQuMDItMTYuNDktLjAyLTI0LjczLjA0LTEuMzguMDEtMS44NS0uNTUtMi4wOC0xLjc2LS40OS0yLjU4LTEuMDQtNS4xNi0xLjU5LTcuNzMtLjE4LS44NS0uNDUtMS42OS0uNzEtMi42N1pNODgxLjk4LDE4OC4yNWgtLjAxYzAtMi42MywwLTUuMjYsMC03Ljg5LDAtMi43Mi0uMDItMi43NC0yLjc5LTIuMy0zLjU4LjU2LTcuMTMsMS4yNy0xMC42MywyLjIxLTQuNjQsMS4yNC05LjEzLDIuODQtMTMuMDYsNS42OC0zLjk0LDIuODQtNi4wNSw2LjU1LTUuNzcsMTEuNTcuMjYsNC41NCwyLjQ2LDcuNzksNi43Nyw5LjMsMy42OCwxLjI4LDcuNDcsMS4yNywxMS4yMi40NSw1LjU0LTEuMjIsOS42NC00LjgxLDEzLjYtOC41OS42Ny0uNjQuNy0xLjQzLjY5LTIuMjctLjAyLTIuNzEsMC01LjQzLDAtOC4xNFoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik02MjcuNTQsMTgzLjU3Yy0xMC43MiwwLTIxLjQzLDAtMzIuMTUsMC0yLjkyLDAtMi45NS4wMy0yLjE5LDIuODEuMzksMS40Mi44NCwyLjg0LDEuMzcsNC4yMiwzLjcsOS41OSwxMC44NCwxNS4wOSwyMC44MSwxNi45NCwxMC42NywxLjk3LDIwLjYxLS40MiwzMC4wMi01LjUxcTIuNTctMS4zOSwzLjkxLDEuMDRjMy4wNiw1LjU1LDYuMSwxMS4xLDkuMTYsMTYuNjUuODUsMS41NSwxLjMxLDEuNTEtLjc0LDIuODMtNy44NCw1LjA2LTE2LjM2LDguNDgtMjUuNDYsMTAuNDQtMTIuMjgsMi42NC0yNC40MywyLjE1LTM2LjI4LTIuMTMtMTYuNjUtNi4wMy0yNy44OS0xNy41NS0zMy4zNS0zNC4zMS01LjMyLTE2LjMzLTUuMTktMzIuODEsMS4zLTQ4Ljc5LDcuNC0xOC4yMSwyMC43NC0zMC4wMyw0MC4yMy0zNC4xMywxMC45OS0yLjMxLDIxLjgzLTEuMTYsMzIuMTYsMy40Nyw5LjY2LDQuMzMsMTYuNDUsMTEuNjEsMjEuMDYsMjEuMDEsMy40MSw2Ljk2LDUuMTEsMTQuMzcsNS45MywyMi4wMy43NCw2LjkxLjQxLDEzLjgtLjUsMjAuNjctLjA0LjMzLS4wNy42Ni0uMTMuOTgtLjM3LDEuNzUtLjUzLDEuODgtMi4yNywxLjg4LTEwLjk2LDAtMjEuOTMsMC0zMi44OSwwLDAtLjAzLDAtLjA1LDAtLjA4Wk01OTIuNDksMTYwLjc2YzEuMDQsMCwxLjg1LDAsMi42NiwwLDcsMCwxNCwwLDIxLjAxLDAsNS4zNSwwLDEwLjcxLjAxLDE2LjA2LDAsMS44LDAsMS44Ni0uMDUsMS44NC0xLjc1LS4wNi00LjM1LTEuMDItOC40OC0zLjI3LTEyLjI0LTIuMDMtMy4zOS01LjAxLTUuNi04Ljc2LTYuODItMy41My0xLjE0LTcuMTUtMS4xOS0xMC43Ni0uNy0xMS44MiwxLjYtMTguMSwxMi41OS0xOC43OCwyMS41MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik03NTQuNjIsMTM1Ljk5YzAtMjEuMy0uMDEtNDIuNi4wMy02My45MSwwLTEuNDMtLjgyLTMuMjEuMzItNC4yNC45OS0uODksMi42OS0uMyw0LjA3LS4zLDkuMDctLjAyLDE4LjE0LDAsMjcuMiwwLC42NiwwLDEuMzIuMDIsMS45OC4wMy44MiwwLDEuMTkuNDIsMS4xOCwxLjIyLS4wMS43NCwwLDEuNDgsMCwyLjIyLDAsNDIuMDMsMCw4NC4wNiwwLDEyNi4wOSwwLDEuNzMsMCwzLjQ1LjYxLDUuMTEuOTQsMi41NywzLjIxLDQuNDksNi4xOCw0LjM3LDMuNjYtLjE0LDMuNjItLjAxLDQuMTksMy42OSwxLDYuNSwyLjA2LDEyLjk5LDMuMSwxOS40OC4zMiwxLjk2LjM1LDIuMDEtMS41MiwyLjYxLTYuMTIsMS45Ny0xMi40MSwyLjQ1LTE4LjgsMi4wNi00LjgzLS4zLTkuNDQtMS4zNS0xMy43Mi0zLjY5LTUuMjktMi44OS04LjgtNy4zMi0xMS4xMS0xMi43OS0yLjA3LTQuOTEtMy4wNS0xMC4wNi0zLjQzLTE1LjMzLS4zOC01LjI1LS4yNy0xMC41Mi0uMjctMTUuNzktLjAzLTE2Ljk0LS4wMS0zMy44OS0uMDEtNTAuODNoLS4wMVoiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik02ODcuNSwxMzUuNDhjMC0yMS41NCwwLTQzLjA4LDAtNjQuNjMsMC0uNjYuMDMtMS4zMiwwLTEuOTctLjA0LS45NC40LTEuMzYsMS4zMy0xLjMzLjMzLjAxLjY2LDAsLjk5LDAsOS45NywwLDE5Ljk0LDAsMjkuOTEuMDEuNDEsMCwuODIuMDIsMS4yNC4wMy44MywwLDEuMTcuNDUsMS4xNSwxLjI1LS4wMS43NCwwLDEuNDgsMCwyLjIyLDAsNDEuNzcsMCw4My41NCwwLDEyNS4zMSwwLDEuODEtLjAzLDMuNjIuNTcsNS4zNywxLjAyLDIuOTcsMi44Myw1LjE1LDYuNzUsNC44NywzLjI2LS4yMywzLjE5LS4wNywzLjcsMy4yNiwxLjAxLDYuNTgsMi4xMSwxMy4xNCwzLjE5LDE5LjcxLjM1LDIuMTQuNCwyLjItMS42MSwyLjgyLTguNzgsMi43MS0xNy42OCwzLjExLTI2LjU3Ljc3LTcuNTktMi0xMy4wNS02Ljc1LTE2LjQxLTEzLjg4LTIuNzEtNS43Ni0zLjctMTEuODktNC4xMS0xOC4xNi0uMTItMS44LS4xMy0zLjYyLS4xMy01LjQyLDAtMjAuMDYsMC00MC4xMiwwLTYwLjE5WiI+PC9wYXRoPgogIDwvZz4KICA8Zz4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0yMzQuNCwyMjIuNDFjLTEwLjMtOS40OC0xOC4wOS0yMC40My0yMS40Ni0zNC4xOS0xLjY3LTYuODEtMi41Mi0xMy43NC0zLjQ2LTIwLjY2LTEuNDItMTAuNDMtMy4xMy0yMC44LTYuNTgtMzAuODEtNC43Mi0xMy43MS0xMi41LTI1LjI3LTIzLjg3LTM0LjQxLTkuNDQtNy41OS0xOS41OC0xMy45My0zMS4xLTE3Ljg5LTguNy0yLjk5LTE3LjYyLTQuNjUtMjYuODgtNC43My05Ljk4LS4wOS0xOS43NCwxLjEzLTI5LjIzLDQuMTUtMTMuMjcsNC4yMi0yNC4zMSwxMS45Ny0zMy43NywyMi4wMy03Ljg2LDguMzYtMTQuNTQsMTcuNjUtMjEuMTgsMjYuOTctNC40OSw2LjMtOC42NiwxMi44Mi0xMy43MiwxOC43LTUuNTYsNi40Ny0xMS44MSwxMi4xNS0xOS4wNCwxNi43NC0uODMuNTMtMS42NSwxLjEtMi42MSwxLjM3Qy42LDE2OS45NywwLDE2OS42MSwwLDE2OC42N2MwLTYsLjAxLTEyLC4wOS0xOCwuMDItMS4yMi45OC0yLjA2LDEuNzItMi45MiwzLjQtMy45Miw2Ljg2LTcuNzgsMTAuMjItMTEuNzMsNC4zOS01LjE1LDcuODItMTAuOTksMTEuNzEtMTYuNSw3LjAzLTkuOTcsMTQuNDYtMTkuNjEsMjMuMzUtMjguMDMsMTQuODktMTQuMTEsMzIuMDMtMjQuMTIsNTIuMzItMjguMjgsMTAuNDItMi4xNCwyMC45MS0yLjM1LDMxLjQ3LS44OSwxNi4yMiwyLjI0LDMxLjM0LDcuNjEsNDUuNDIsMTUuODMsMjMuNjQsMTMuOCwzOC45LDM0LjAyLDQ1Ljk5LDYwLjQxLDIuNjEsOS43MSw0LjEzLDE5LjYxLDUuNDcsMjkuNTUuNjYsNC44OSwxLjMzLDkuNzcsMi4zMSwxNC42MSwxLjI4LDYuMzMsNC4wMiwxMS45Nyw3LjkzLDE3LjA3LjYuNzgsMS4yMiwxLjU2LDEuNzUsMi4zOC43NCwxLjE2LDEuMDEsMi40LjU0LDMuNzYtMS44LDUuMjktMy41OSwxMC41OC01LjQsMTUuODctLjA3LjItLjI5LjM2LS41Mi42MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik00My4yMywyNjguOTJjMS42OS0uOTMsMy4zOS0xLjg5LDUuMTItMi44LDEwLjItNS4zOSwyMC4yLTExLjEzLDI5LjU3LTE3Ljg5LDIzLjg3LTE3LjIzLDQyLjQyLTM5LjA2LDU2LjM5LTY0Ljg2LDItMy42OSw0LTcuMzgsNS42NS0xMS4yNCw1LjcxLTEzLjI5LTEuOTctMjcuNzUtMTYuMjMtMzAuNC01LjQtMS0xMC41LS4wMi0xNS4xLDMuMS00LjE5LDIuODUtNy4yOSw2LjYyLTkuNDcsMTEuMTctMy4yLDYuNjktNi45MSwxMy4xLTExLjA0LDE5LjI1LTEzLjY1LDIwLjM0LTMxLjM1LDM2LjI5LTUyLjc4LDQ4LjE2LTUuMTIsMi44NC0xMC4zNSw1LjQ0LTE1Ljc1LDcuNy0xLjg3Ljc5LTEuODkuNzQtMi43NC0xLjA0LTEuOTQtNC4wOS0zLjY2LTguMjctNS4zNC0xMi40Ny0uOC0yLS40Mi0xLjk0LDEuMTMtMi43NSw2Ljc5LTMuNTUsMTMuNjctNi45MiwyMC4yMy0xMC44OSwxNy43Ni0xMC43NCwzMi4wOC0yNC44OCw0Mi41NC00Mi44MywzLjAyLTUuMTksNS44NS0xMC40OCw4Ljc4LTE1LjczLDMuMzMtNS45Nyw3LjU2LTExLjE2LDEzLjE5LTE1LjEzLDguMjQtNS44MSwxNy41Mi03LjI5LDI3LjMxLTYuNCw4LjExLjczLDE1LjQxLDMuNTksMjEuNDQsOS4xNCwxMS41MiwxMC42MSwxOC43MywyOC44NCwxMC4wNiw0Ny4wMS0xMC4zMiwyMS42My0yMy4zOCw0MS4zNC00MC4wMyw1OC42Ny0xNi4xMywxNi43OS0zNC42NywzMC4zLTU1LjIzLDQxLjE2LS42NS4zNS0xLjMzLjY0LTIuMDEuOTQtMS41LjY2LTIuODkuNDYtNC4xNy0uNTUtLjUyLS40MS0xLjAzLS44Mi0xLjUxLTEuMjctMi44MS0yLjY2LTUuNjMtNS4zMS04LjQyLTgtLjU4LS41NS0xLjMyLS45OS0xLjYyLTIuMDVaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNNi43LDIwMy4yM2MtMS4zMS01LjA0LTIuNDItMTAuMTctMy40Mi0xNS4zMy0uMjUtMS4yOC4zLTIuMjMsMS4yMS0zLjA1LDEuMTEtMS4wMSwyLjQ1LTEuNjUsMy43Ni0yLjM0LDEwLjU3LTUuNTYsMjAuMy0xMi4yNywyOC41Mi0yMSw3LjMzLTcuOCwxMi45OS0xNi43NywxNy44OS0yNi4yMywyLjU4LTQuOTcsNS4yMi05Ljg5LDguNTktMTQuNCwxMC4yOC0xMy43OSwyNC4wMy0yMi4yOCw0MC42MS0yNi4zMiwxOC4wNy00LjQsMzUuMjEtMS4zOSw1MS40NCw3LjE4LDE1LjAyLDcuOTMsMjYuMDMsMTkuNjksMzIuNjQsMzUuNDEsMi44Niw2LjgsNC4yNiwxMy45OCw1LjY5LDIxLjE1LDEuODksOS41MywyLjk4LDE5LjE3LDMuOTMsMjguODIsMS4yNiwxMi43Myw2LjA5LDIzLjc4LDE1LjMzLDMyLjgyLDQuNzcsNC42Nyw5LjU3LDkuMjksMTQuNTcsMTMuNzEsMS40LDEuMjQsMS40MiwxLjI2LjUzLDIuOC0yLjQ3LDQuMjctNC45Niw4LjU0LTcuNDQsMTIuOC0uNDYuOC0uODQsMS43My0xLjk4LjY4LTcuNzctNy4xMS0xNS45OS0xMy43Ni0yMi43OC0yMS44OS0xMC42My0xMi43NS0xNS45OC0yNy4zNy0xNi40MS00My45NS0uMzMtMTIuNzMtMi40OS0yNS4yLTcuMDctMzcuMTUtMy42MS05LjQzLTguNzUtMTcuODQtMTYuODgtMjQuMi03LjM3LTUuNzctMTUuNzYtOS4xNi0yNC44Ny0xMC45Mi03LjI2LTEuNC0xNC41NC0xLjc2LTIxLjg2LS4zMS0xMC40NywyLjA3LTE5LjE0LDcuMjgtMjYuNDgsMTQuOS01LjkxLDYuMTQtOS45NywxMy40Ni0xMy43MywyMC45OC00LjE4LDguMzYtOS40MSwxNi4wMi0xNS41MiwyMy4wOS04LjA1LDkuMzEtMTcuNDcsMTYuOTctMjguMTIsMjMuMS01LjQyLDMuMTItMTAuOTYsNi4wNS0xNi40NSw5LjA2LS40OS4yNy0uOTQuNjctMS43LjU3WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTI0NC40MiwxODMuNzljLTIuNjItMTIuNTgtNS4xMy0yNC44MS03LjczLTM3LjAyLTEuOTgtOS4zMy00LjAxLTE4LjY2LTcuMTEtMjcuNjktNS41Ny0xNi4yMy0xNS4yMy0yOS42OS0yOC44LTQwLjE2LTE1LjExLTExLjY2LTMxLjY0LTIwLjc3LTUwLjEyLTI2LjA1LTEwLjM5LTIuOTctMjAuOTktNC4wNy0zMS43Ny0zLjkyLTE2LjM5LjIzLTMyLjMsMi44OC00Ny41LDkuMi0xNi42Nyw2LjkzLTMwLjY0LDE3LjU3LTQyLjU1LDMxLjAyLTUuNTgsNi4zLTEwLjU2LDEzLjA1LTE1LjA5LDIwLjEzLTMuNDIsNS4zNC03LjE5LDEwLjQzLTEwLjg2LDE1LjYtLjIzLjMzLS41MS42Mi0uNzUuOTItLjY5LS4xNC0uNS0uNjMtLjQ1LS45NywxLjMtOS4xMSwyLjYtMTguMjMsNS40Ny0yNy4wMywzLjI4LTEwLjA2LDguMjYtMTkuMTYsMTUuMzYtMjcuMDUsNC41OS01LjExLDkuOTQtOS4zNywxNS40Mi0xMy40NiwxNy4wMS0xMi42OCwzNS45Ny0yMC44OSw1Ni45My0yNC4yOSwyOS45OC00Ljg2LDU4LjgtMS4xMyw4Ni4xNywxMi4yNSwxNC4zOSw3LjA0LDI3LjIsMTYuMzYsMzkuMDMsMjcuMTIsNi4zOSw1LjgxLDEyLjA0LDEyLjE2LDE2LjIzLDE5Ljc0LDQuODcsOC44Miw3Ljc4LDE4LjI5LDkuMjQsMjguMjEsMi4yNywxNS4zNCwyLjkxLDMwLjc3LDEuODksNDYuMjUtLjMsNC41OS0uOTEsOS4xNi0xLjQ2LDEzLjczLS4xNCwxLjE2LS4yOCwyLjQzLTEuNTUsMy40N1oiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0yMTAuOTMsMjYyLjE1Yy0xLjIxLDEuNzMtMi43NSwzLjIyLTQuMTgsNC43OS0yLjE2LDIuMzctNC4zMiw0Ljc1LTYuNDksNy4xMi0xLjE3LDEuMjgtMS4yNCwxLjM0LTIuNTIuMjUtMy41Ny0zLjA0LTcuMS02LjE0LTEwLjYzLTkuMjMtNS4zOC00LjczLTEwLjc0LTkuNDgtMTYuMTItMTQuMjEtMS44LTEuNTgtMy42OS0zLjAyLTUuODUtNC4xLTMuODktMS45Ni03LjYxLTEuNzEtMTEuMjIuNy0xLjQ1Ljk3LTIuNzMsMi4xMi0zLjkzLDMuMzctNy43OSw4LjA2LTE2LjA5LDE1LjU5LTI0LjgsMjIuNjItMTAuNTcsOC41NC0yMS41MywxNi41Ni0zMi43LDI0LjMtMi42OCwxLjg2LTUuMzgsMi4xNC04LjM1LjYtNC44OS0yLjUzLTkuODQtNC45NC0xNC43NC03LjM4LS4wMi0uOS43LS45MiwxLjE0LTEuMTgsMjMuMjgtMTMuNDEsNDQuNS0yOS40LDYyLjM2LTQ5LjU5LDkuMTMtMTAuMzMsMTcuMjQtMjEuMzksMjMuNi0zMy42NywxLjA2LTIuMDQsMi4xOC00LjA2LDMuMzYtNi4wNC42My0xLjA2LDEuMzItMi4xMSwyLjE2LTIuOTksMi4zMi0yLjQ1LDQuOTItMS45NCw2LjE2LDEuMTcuMy43Ni41MiwxLjU2LjY4LDIuMzcsMy40OCwxNy43NywxMi4zMywzMi41OSwyNC44OSw0NS40LDQuNzksNC44OSwxMC4wMSw5LjI5LDE1LjIsMTMuNzQuNjcuNTgsMS41LDEuMDIsMS45OSwxLjk2WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTM1LjUzLDQzLjdjMTEuMjgtMTQuMzYsMjQuOTQtMjUuNjUsNDAuODMtMzQuMzVDODYuMzgsMy44Niw5Ny4xMiwxLjEyLDEwOC40My4zMWMxMy45OC0xLjAxLDI3Ljc4LjYxLDQxLjU5LDIuNTMsMTQuODcsMi4wNywyNy4zNyw4Ljk2LDM5LDE3Ljk2LDEyLjE4LDkuNDIsMjIuMjgsMjAuNzEsMzAuODcsMzMuNDEuNzIsMS4wNywxLjQ0LDIuMTQsMS42MSwzLjYzLS45Mi0uNzMtMS44NS0xLjQ2LTIuNzYtMi4yLTE1LjA5LTEyLjE5LTMxLjQ5LTIyLjE4LTQ5LjctMjkuMDMtMTMuMTEtNC45My0yNi42Ni03Ljg3LTQwLjY4LTguNjUtMjAuOTMtMS4xNy00MC45OSwyLjc0LTYwLjQ2LDEwLjE0LTEwLjcyLDQuMDctMjAuOTksOS4xLTMwLjgzLDE1LjAxLS40MS4yNC0uNzcuNjMtMS41NS42WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTEyOC44NSwxNjMuNzZjMCwxLjI3LS42NSwyLjk1LTEuNDQsNC41OS04LjYsMTcuODItMTkuNDEsMzQuMTMtMzMuMTIsNDguNS0xMi43MywxMy4zNC0yNy4zLDI0LjIzLTQzLjM5LDMzLjE2LTMuOTYsMi4yLTcuOTgsNC4yOC0xMS45OCw2LjQtLjcyLjM4LTEuNDguNzQtMi4yNSwxLTEuOTUuNjYtMy4yLjQtNC4zNS0xLjI1LTIuNTktMy43MS01LjA1LTcuNTEtNy41Ny0xMS4yNi0uMzQtLjUxLS4yOC0uOS4yOC0xLjE5LjQ0LS4yMy44OC0uNDUsMS4zMS0uNyw3LjAzLTMuOTUsMTQuMTMtNy44LDIxLjA5LTExLjg4LDI2LjU4LTE1LjU3LDQ2Ljc4LTM3LjEyLDYwLjYyLTY0LjYxLDEuMzMtMi42NCwyLjY1LTUuMyw0LjI5LTcuNzcsMy4wMS00LjU1LDcuMDgtNS42LDExLjk2LTMuMTMsMy4xMSwxLjU3LDQuNjEsNC4wOSw0LjU2LDguMTRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMTA1LjI0LDMwNC40Yy4yNi0xLjIxLDEuMTUtMS41OSwxLjg1LTIuMSwxMi4xOS04Ljg0LDI0LjM3LTE3LjY4LDM2LjYtMjYuNDcsMy40MS0yLjQ1LDcuMDUtNC41NiwxMC44NS02LjM1LDYuMS0yLjg4LDExLjk3LTIuNSwxNy40OSwxLjQ3LDUuNzQsNC4xMiwxMS4yNCw4LjU1LDE2LjczLDEyLjg5LS4wNi44Ni0uNzEuOTktMS4xNywxLjI3LTUuMSwzLjAyLTEwLjI1LDUuOTQtMTUuMjgsOS4wNi0yLjE4LDEuMzUtMy45OCwxLjIzLTUuOC0uNDMtLjA2LS4wNi0uMTMtLjEtLjItLjE1LTUuMTUtMy44LTcuNC0zLjkzLTEyLjc1LS41My0yLjIyLDEuNDEtNC4zNCwyLjk4LTYuNDgsNC41MS0xLjg3LDEuMzQtMy43NCwyLjY5LTUuNTYsNC4xLTMuOTEsMy4wMy04LjE3LDQuNTEtMTMuMjcsNC4yOS02LjMzLS4yNi0xMi42Ny0uNTMtMTktLjctMS4zOS0uMDQtMi43My0uMzEtNC4wMS0uODZaIj48L3BhdGg+CiAgPC9nPgogIDxnPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTEwMDUuOTIsMTczLjUxYy4wNS0xMy40LDMuMDctMjUuOTksMTAuODUtMzcuMDcsMTAuMjMtMTQuNTYsMjQuNDEtMjIuNSw0Mi4yMS0yMy42NywxNi4yOS0xLjA3LDMwLjU3LDMuOTEsNDIuNDgsMTUuMTIsOC40LDcuOSwxMy42NCwxNy42OCwxNi4xNCwyOC44NywzLjM5LDE1LjE2LDIuNzksMzAuMTUtMy42MSw0NC40Ni04LjQ2LDE4LjkxLTIzLjMsMzAuMDUtNDMuNzksMzIuOC0yOS4xOSwzLjkxLTU1Ljg2LTE0LjE1LTYyLjU0LTQ0LjM0LS42Mi0yLjgxLTEuMDctNS42Ni0xLjM0LTguNTItLjI0LTIuNTQtLjI4LTUuMDktLjQxLTcuNjRaTTEwODQuMjEsMTczLjM4Yy0uMjItMy41Mi0uMzMtNy4wNi0uOTEtMTAuNTYtLjg2LTUuMTUtMi4zMS0xMC4xLTUuMjktMTQuNDctNS4xNC03LjUyLTE1LjMxLTEwLjEzLTIzLjUtNi4wOS00Ljc5LDIuMzYtNy42OCw2LjMzLTkuNzEsMTEuMDYtMi4zLDUuMzgtMy4wNiwxMS4wOC0zLjMyLDE2Ljg1LS4zNyw4LjE5LjMxLDE2LjIzLDMuNTMsMjMuOTQsMy41NSw4LjQ5LDkuNDksMTIuNTUsMTguNzMsMTIuNDUsNC40OS0uMDUsOC4zNS0xLjYzLDExLjYxLTQuNzEsMy4yNy0zLjA5LDUuMTktNi45Niw2LjUtMTEuMTgsMS43Ni01LjYzLDIuMTEtMTEuNDYsMi4zNi0xNy4zWiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTEzMTQuMjIsMjE5LjQ5Yy0xLjQyLDEuMTUtMi41NSwyLjA4LTMuNywzLTcuMDUsNS42My0xNC43Niw5LjktMjMuNzcsMTEuNDYtNy4wNSwxLjIyLTE0LC43OC0yMC42Ni0xLjg3LTExLjY0LTQuNjQtMTguMTQtMTMuNTEtMjAuNDQtMjUuNTktLjk2LTUuMDUtLjg2LTEwLjE0LjItMTUuMiwyLjAyLTkuNjUsNy44OC0xNi40NCwxNi4xMi0yMS40NCw2LjkxLTQuMTgsMTQuNDctNi43MSwyMi4yNS04LjY1LDcuNzYtMS45NCwxNS42NS0zLjE4LDIzLjYtNC4wNiwyLjk4LS4zMywzLjAzLS40LDIuNS0zLjMtMS40Ni04LjAxLTYuMTQtMTIuNDUtMTQuMTgtMTMuNTItNi43My0uOS0xMy4xLjU4LTE5LjM2LDIuODUtNC42NiwxLjY5LTkuMDQsMy45OC0xMy4zOSw2LjMyLTEuOTYsMS4wNS0xLjk5LDEuMDgtMi45OC0uNzItMy40My02LjI4LTYuODQtMTIuNTctMTAuMjMtMTguODctMS4wOC0yLjAxLTEuMDQtMi4wNC45Mi0zLjE5LDEwLjEtNS44OCwyMC43My0xMC40NCwzMi4yOC0xMi42Miw5Ljg5LTEuODcsMTkuOC0yLjI1LDI5LjY4LjAyLDEzLjg3LDMuMTksMjMuMTcsMTEuNTcsMjguMSwyNC44NSwyLjI4LDYuMTUsMy4zOCwxMi41MywzLjgzLDE5LjAzLjQ0LDYuNC40OSwxMi44MS40OCwxOS4yMy0uMDQsMTcuMTEtLjAyLDM0LjIyLS4wMiw1MS4zMiwwLC41OC0uMDUsMS4xNiwwLDEuNzMuMTIsMS4yLS40MywxLjY2LTEuNTgsMS41Ni0uNDEtLjAzLS44MiwwLTEuMjQsMC03LjU4LDAtMTUuMTcuMDItMjIuNzUtLjAxLTMuMTctLjAxLTIuNzQuNTUtMy41MS0zLjAxLS41Ni0yLjU3LTEuMDYtNS4xNS0xLjYxLTcuNzItLjA4LS4zOS0uMjYtLjc2LS41NS0xLjZaTTEzMTAuNzMsMTg3Ljg2cy0uMDQsMC0uMDYsMGMwLTIuNjMuMDMtNS4yNiwwLTcuODktLjAzLTIuMjUtLjA4LTIuMzEtMi4zOS0xLjk3LTUuNTQuODMtMTEuMDIsMS45NS0xNi4zLDMuODgtMi45NSwxLjA4LTUuNzksMi4zOC04LjI3LDQuMzQtMS45NywxLjU1LTMuNiwzLjM2LTQuNiw1LjctMi45NCw2LjkxLjU0LDEzLjk3LDcuNzcsMTUuNDIsMy43NC43NSw3LjUzLjY4LDExLjIyLS42LDQuMjMtMS40Nyw3LjU4LTQuMjEsMTAuODItNy4xOCwxLjMxLTEuMiwxLjk1LTIuNTEsMS44NS00LjMyLS4xMy0yLjQ2LS4wMy00LjkzLS4wMy03LjRaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMTIxNC43LDE0Ny4xOGMtMS4yMi0uOTEtMi4zMy0xLjc3LTMuNDctMi41Ny04Ljc1LTYuMDgtMjAuODEtNS4zNi0yOC44NywxLjY0LTUuNjIsNC44OC04LjU0LDExLjIxLTkuODMsMTguMzMtMS4zMSw3LjIxLTEuMTEsMTQuNDEuODUsMjEuNTEsMS4wOCwzLjkyLDIuNzksNy41NSw1LjIzLDEwLjgyLDYuNTYsOC43OCwxNi45NSwxMS42OCwyNy4zNCw4LjM4LDMuMjQtMS4wMyw2LjI0LTIuNTgsOS4wNS00LjQ3LDEuMjItLjgyLDIuNDQtMS42NiwzLjY1LTIuNDguNzIuMjguOTEuOTYsMS4yNCwxLjUxLDMuODIsNi4zNCw3LjY0LDEyLjY5LDExLjQ0LDE5LjA0LDEuMDgsMS44LDEuMDcsMS44My0uNTgsMy4xNi03LjQ4LDYuMDEtMTYuMDEsOS43MS0yNS40MiwxMS40My0xMS40NCwyLjA5LTIyLjY4LDEuMjgtMzMuNTYtMi44NS0xNC44Ni01LjY0LTI1LjI2LTE2LjAxLTMwLjgyLTMwLjc5LTYuMzctMTYuOTQtNi43NC0zNC4yLS4wNC01MS4xMSw2Ljc1LTE3LjA1LDE5LjQ5LTI4LjAzLDM3LTMzLjM2LDExLjM0LTMuNDUsMjIuODQtMy45NiwzNC4zNi0uNjQsNi4zMywxLjgzLDEyLjA0LDQuODgsMTcuMjQsOC44OSwxLjc5LDEuMzgsMS44LDEuNDQuNDYsMy4yNi00Ljg0LDYuNTUtOS43LDEzLjA5LTE0LjU2LDE5LjYyLS4xNC4xOS0uMzUuMzQtLjcuNjZaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNOTgwLjM2LDEzNC4zN2MwLDIxLjE0LDAsNDIuMjgtLjAxLDYzLjQyLDAsMi4wMS4yMiwzLjkzLDEuMTksNS43MiwxLjA3LDEuOTcsMi42NywzLjA4LDQuOTgsMy4wNC4wOCwwLC4xNywwLC4yNSwwLDEuMjguMTYsMi45NC0uNjcsMy43NS4zNS43Mi45MS42MSwyLjQ5LjgyLDMuNzgsMS4wMyw2LjMzLDIuMDUsMTIuNjYsMy4wNywxOC45OC4zNCwyLjA3LjM2LDIuMDktMS42OCwyLjc3LTIuMTkuNzMtNC40NSwxLjIxLTYuNzQsMS41Mi01LjkxLjgxLTExLjgzLjk0LTE3LjcxLS4zMS0xMC4yLTIuMTctMTYuNy04LjQzLTE5Ljk5LTE4LjE3LTEuNTktNC43LTIuNDItOS41Ny0yLjU1LTE0LjUyLS4xMy00Ljg1LS4xNi05LjctLjE2LTE0LjU2LDAtMzcuMjYsMC03NC41MiwwLTExMS43OSwwLTEuNjQtLjA0LTMuMjktLjA3LTQuOTMtLjA0LTIuMTMtLjA1LTIuMTQsMi4xOC0yLjE2LDIuMTQtLjAxLDQuMjksMCw2LjQzLDAsNy42NywwLDE1LjMzLDAsMjMsLjAyLjU4LDAsMS4xNi4wMywxLjczLDAsMS4wMS0uMDQsMS41Ni4zNCwxLjUsMS40My0uMDQuNjYsMCwxLjMyLDAsMS45NywwLDIxLjE0LDAsNDIuMjgsMCw2My40MloiPjwvcGF0aD4KICAgIDxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0xMzc0LjE1LDEzNS40OGMwLTIxLjYzLDAtNDMuMjcsMC02NC45LDAtMy4xMy0uNDMtMy4wNCwzLjA5LTMuMDQsOS40LDAsMTguOCwwLDI4LjIsMCwuNjYsMCwxLjMyLjAzLDEuOTguMDIuOS0uMDEsMS4zOS4zNSwxLjM2LDEuMzEtLjAzLjc0LDAsMS40OCwwLDIuMjIsMCw0MS42MiwwLDgzLjI1LDAsMTI0Ljg3LDAsMS44OS0uMDQsMy43OC41Niw1LjYyLDEuMDcsMy4yNiwyLjksNS4yOSw2Ljg5LDQuOTksMy4xMi0uMjMsMy4wNi0uMDcsMy41NiwzLjE2LDEuMDMsNi41OCwyLjEzLDEzLjE0LDMuMjIsMTkuNzEuMzcsMi4yMy40MywyLjMtMS43OCwyLjk3LTguODgsMi42OC0xNy44OCwzLjExLTI2LjgyLjU5LTkuMjYtMi42MS0xNC44NC05LjEtMTcuNy0xOC4wNy0xLjk3LTYuMTctMi41Ni0xMi41NS0yLjU2LTE4Ljk5LDAtMjAuMTUsMC00MC4zMSwwLTYwLjQ2WiI+PC9wYXRoPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTE0NTEuMjYsMTA0LjYyYy0xMC44NCwwLTE5LjY3LTguODMtMTkuNjctMTkuNjdzOC44My0xOS42OCwxOS42Ny0xOS42OCwxOS42OCw4LjgzLDE5LjY4LDE5LjY4LTguODMsMTkuNjctMTkuNjgsMTkuNjdaTTE0NTEuMjYsNjguNDZjLTkuMDksMC0xNi40OSw3LjQtMTYuNDksMTYuNDlzNy40LDE2LjQ5LDE2LjQ5LDE2LjQ5LDE2LjQ5LTcuNCwxNi40OS0xNi40OS03LjQtMTYuNDktMTYuNDktMTYuNDlaIj48L3BhdGg+CiAgICA8cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMTQ0NC40MSw5Mi40NnYtMTYuNDJoNi45N2MxLjc2LDAsMy4wMy4xNSwzLjgzLjQ0Ljc5LjMsMS40My44MiwxLjksMS41OC40OC43NS43MiwxLjYxLjcyLDIuNTgsMCwxLjIzLS4zNiwyLjI1LTEuMDgsMy4wNi0uNzIuOC0xLjgxLDEuMzEtMy4yNSwxLjUxLjcyLjQyLDEuMzEuODgsMS43NywxLjM4LjQ3LjUsMS4xLDEuMzksMS44OSwyLjY3bDIsMy4yaC0zLjk3bC0yLjQtMy41N2MtLjg1LTEuMjgtMS40My0yLjA4LTEuNzUtMi40MS0uMzEtLjM0LS42NC0uNTYtMS0uNjgtLjM1LS4xMi0uOTEtLjE5LTEuNjctLjE5aC0uNjd2Ni44NWgtMy4zMVpNMTQ0Ny43Miw4Mi45OWgyLjQ1YzEuNTksMCwyLjU4LS4wNywyLjk4LS4yLjM5LS4xNC43LS4zNy45My0uNy4yMi0uMzIuMzQtLjczLjM0LTEuMjMsMC0uNTUtLjE1LTEtLjQ0LTEuMzQtLjMtLjM0LS43MS0uNTUtMS4yNS0uNjUtLjI3LS4wNC0xLjA3LS4wNi0yLjQyLS4wNmgtMi41OXY0LjE2WiI+PC9wYXRoPgogIDwvZz4KPC9zdmc+" alt="Fundación Huella Local">
-      <p class="tag">Impulsamos el desarrollo equitativo de los territorios de Chile a través de la
-        colaboración público-privada.</p>
-    </div>
-    <div class="foot-meta">
-      Kit de Diálogo Territorial<br>
-      www.huellalocal.cl
-    </div>
-  </div>
-  <div class="foot-note">© 2026 Fundación Huella Local · Santiago, Chile</div>
-  <div class="foot-strip">
-    <span style="background:var(--verde)"></span>
-    <span style="background:var(--amarillo)"></span>
-    <span style="background:var(--naranja)"></span>
-  </div>
-</footer>
-
+<div class="hovertip" id="hovertip"></div>
 <script>
 (function(){
   // índice de actividades: seleccionar una actividad y mostrar su card de detalle
@@ -1262,6 +1779,454 @@
     io.observe(wrap);
   } else {
     revelar();
+  }
+})();
+</script>
+<script>
+(function(){
+  var META = {
+    contexto: ["¿Dónde se inserta el kit?","Cómo trabaja la fundación, cómo avanza cada proyecto y los desafíos del terreno."],
+    ciclo: ["Ciclo del proyecto","Toda iniciativa de infraestructura o espacio público atraviesa cuatro etapas."],
+    actividades: ["Actividades","Guía práctica para conducir procesos de diseño participativo, situando a las personas en el centro de cada decisión."],
+    herramientas: ["Herramientas","Material descargable para organizar el trabajo, recoger distintas perspectivas y facilitar la construcción conjunta."]
+  };
+  var panels = {
+    board: document.getElementById("p-board"),
+    contexto: document.getElementById("p-contexto"),
+    ciclo: document.getElementById("p-ciclo"),
+    actividades: document.getElementById("p-actividades"),
+    herramientas: document.getElementById("p-herramientas")
+  };
+  var slots = {
+    actividades: document.getElementById("slot-actividades"),
+    herramientas: document.getElementById("slot-herramientas")
+  };
+  var grid = document.querySelector(".board");
+  var navs = [].slice.call(document.querySelectorAll(".tnav-nav button[data-view]"));
+  var ctxBtn = document.querySelector(".tnav-ctx");
+  var tiles = [].slice.call(document.querySelectorAll(".board .tile"));
+  var viewhead = document.getElementById("viewhead");
+  var vTitle = document.getElementById("vTitle");
+  var vDesc = document.getElementById("vDesc");
+  var current = "board";
+
+  var af = document.getElementById("actFilters");
+  if(af) slots.actividades.appendChild(af);
+  var tf = document.getElementById("toolFilters");
+  if(tf) slots.herramientas.appendChild(tf);
+
+  var OBJ = {"1":"Entregar información","2":"Levantamiento de necesidades","3":"Validación y codiseño"};
+  [].forEach.call(document.querySelectorAll(".act-idx"), function(b){
+    b.setAttribute("data-hover", OBJ[b.getAttribute("data-obj")]);
+  });
+  [].forEach.call(document.querySelectorAll(".tcard"), function(c){
+    var n = c.querySelector(".tcard-name");
+    if(n) c.setAttribute("data-hover", n.textContent.trim() + " · descargable");
+  });
+
+  function clearPreview(){
+    grid.classList.remove("is-preview");
+    tiles.forEach(function(t){ t.classList.remove("is-match"); });
+  }
+  function sync(v){
+    navs.forEach(function(b){ b.classList.toggle("is-on", b.getAttribute("data-view") === v); });
+    if(ctxBtn) ctxBtn.classList.toggle("is-on", v === "contexto");
+    for(var k in slots){ slots[k].hidden = (k !== v); }
+    if(v === "board"){
+      viewhead.hidden = true;
+    } else {
+      viewhead.hidden = false;
+      vTitle.textContent = META[v][0];
+      vDesc.textContent = META[v][1];
+    }
+  }
+  function go(v){
+    if(v === current || !panels[v]) return;
+    var out = panels[current], inn = panels[v];
+    clearPreview();
+    out.classList.add("is-leaving");
+    setTimeout(function(){
+      out.classList.remove("is-leaving");
+      out.hidden = true;
+      inn.hidden = false;
+      inn.classList.add("is-entering");
+      window.scrollTo(0, 0);
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){ inn.classList.remove("is-entering"); });
+      });
+      current = v;
+      sync(v);
+    }, 190);
+  }
+
+  // el menú de arriba navega, y sobre el inicio previsualiza apagando lo que no corresponde
+  navs.forEach(function(b){
+    var v = b.getAttribute("data-view");
+    b.addEventListener("click", function(){ go(v); });
+    b.addEventListener("mouseenter", function(){
+      if(current !== "board" || v === "board") { clearPreview(); return; }
+      grid.classList.add("is-preview");
+      tiles.forEach(function(t){ t.classList.toggle("is-match", t.getAttribute("data-view") === v); });
+    });
+    b.addEventListener("mouseleave", clearPreview);
+  });
+  if(ctxBtn) ctxBtn.addEventListener("click", function(){ go(current === "contexto" ? "board" : "contexto"); });
+  var logo = document.querySelector(".tnav-logo");
+  if(logo) logo.addEventListener("click", function(){ go("board"); });
+
+  // vista de contexto: tres bloques desplegables, uno abierto a la vez
+  (function(){
+    var accs = [].slice.call(document.querySelectorAll("#p-contexto .acc"));
+    if(!accs.length) return;
+    accs.forEach(function(a){
+      a.querySelector(".acc-h").addEventListener("click", function(){
+        var abrir = !a.classList.contains("is-open");
+        accs.forEach(function(x){
+          var on = (x === a && abrir);
+          x.classList.toggle("is-open", on);
+          x.querySelector(".acc-h").setAttribute("aria-expanded", String(on));
+        });
+      });
+    });
+  })();
+
+  [].forEach.call(document.querySelectorAll(".tile--door"), function(t){
+    t.addEventListener("click", function(){ go(t.getAttribute("data-view")); });
+  });
+
+  [].forEach.call(document.querySelectorAll(".obj-w-row"), function(r){
+    r.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var o = r.getAttribute("data-obj");
+      go("actividades");
+      setTimeout(function(){
+        var tab = document.querySelector("#actFilters .obj-tab[data-obj=\"" + o + "\"]");
+        if(tab) tab.click();
+      }, 250);
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && current !== "board") go("board");
+  });
+
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest ? ev.target.closest("a[data-tool]") : null;
+    if(!a || current === "herramientas") return;
+    ev.preventDefault();
+    var id = a.getAttribute("data-tool");
+    go("herramientas");
+    setTimeout(function(){
+      var card = document.getElementById(id);
+      if(!card) return;
+      card.scrollIntoView({behavior:"smooth", block:"center"});
+      card.classList.add("is-hi");
+      setTimeout(function(){ card.classList.remove("is-hi"); }, 2600);
+    }, 430);
+  }, true);
+
+  var tip = document.getElementById("hovertip");
+  var tipOn = false;
+  document.addEventListener("mousemove", function(e){
+    var el = e.target.closest ? e.target.closest("[data-hover]") : null;
+    if(!el){
+      if(tipOn){ tip.classList.remove("is-on"); tipOn = false; }
+      return;
+    }
+    var txt = el.getAttribute("data-hover");
+    if(tip.textContent !== txt) tip.textContent = txt;
+    var x = e.clientX + 16, y = e.clientY + 18;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    if(x + w > window.innerWidth - 12) x = e.clientX - w - 12;
+    if(y + h > window.innerHeight - 12) y = e.clientY - h - 12;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+    if(!tipOn){ tip.classList.add("is-on"); tipOn = true; }
+  });
+  document.addEventListener("mouseleave", function(){ tip.classList.remove("is-on"); tipOn = false; });
+
+  sync("board");
+})();
+</script>
+<script>
+/* ═══ Ficha PDF de cada actividad ═══
+   La hoja se dibuja en un canvas tamaño carta y se empaqueta en un PDF de una
+   página escrito a mano (un JPEG a página completa). Sin librerías: así el kit
+   no depende de ningún CDN y la tipografía de marca se conserva tal cual. */
+(function(){
+  var PANELES = [].slice.call(document.querySelectorAll('.act-panel'));
+  if(!PANELES.length) return;
+
+  var AZUL='#7A80A3', VERDE='#8DC899', NARANJA='#E28757', CARBON='#4D4E56', GRIS='#8A8C9A';
+  var W=816, H=1056, S=3;                 // carta vertical a 96 dpi, dibujada a 3x
+  var MARGEN=58, ANCHO=W-MARGEN*2, FRANJA=20;
+  var COLOR_OBJ={'1':AZUL,'2':VERDE,'3':NARANJA};
+
+  // ---- lectura del panel ----
+  function textoLimpio(el){
+    var c = el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.material-symbols-outlined'), function(i){ i.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function datos(panel){
+    var listas = panel.querySelectorAll('.act-tools .tool-list');
+    var chips = function(l){ return l ? [].map.call(l.querySelectorAll('.tool-chip'), textoLimpio) : []; };
+    return {
+      num: textoLimpio(panel.querySelector('.act-panel-num')),
+      obj: textoLimpio(panel.querySelector('.act-panel-obj')),
+      objN: panel.getAttribute('data-obj'),
+      titulo: textoLimpio(panel.querySelector('.act-panel-title')),
+      proposito: textoLimpio(panel.querySelector('.act-panel-prop')),
+      pasos: [].map.call(panel.querySelectorAll('.steps li p'), textoLimpio),
+      herramientas: chips(listas[0]),
+      materiales: chips(listas[1])
+    };
+  }
+
+  // ---- utilidades de dibujo ----
+  function fuente(ctx, peso, tam){ ctx.font = peso+' '+tam+'px Montserrat, sans-serif'; }
+  function cortar(ctx, texto, ancho){
+    var palabras = texto.split(' '), lineas=[], linea='';
+    palabras.forEach(function(p){
+      var prueba = linea ? linea+' '+p : p;
+      if(ctx.measureText(prueba).width > ancho && linea){ lineas.push(linea); linea=p; }
+      else linea = prueba;
+    });
+    if(linea) lineas.push(linea);
+    return lineas;
+  }
+  function parrafo(ctx, texto, x, y, ancho, alto){
+    cortar(ctx, texto, ancho).forEach(function(l){ ctx.fillText(l, x, y); y += alto; });
+    return y;
+  }
+  function caja(ctx, x, y, an, al, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+an, y, x+an, y+al, r);
+    ctx.arcTo(x+an, y+al, x, y+al, r);
+    ctx.arcTo(x, y+al, x, y, r);
+    ctx.arcTo(x, y, x+an, y, r);
+    ctx.closePath();
+  }
+
+  // ---- la hoja ----
+  function dibujar(d, logo){
+    var cv = document.createElement('canvas');
+    cv.width = W*S; cv.height = H*S;
+    var ctx = cv.getContext('2d');
+    ctx.scale(S,S);
+    ctx.textBaseline='alphabetic';
+
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=AZUL;    ctx.fillRect(0,0,W,FRANJA);
+    ctx.fillStyle=NARANJA; ctx.fillRect(0,H-FRANJA,W,FRANJA);
+
+    if(logo){
+      var an=126, al=an*(logo.naturalHeight/logo.naturalWidth||0.208);
+      ctx.drawImage(logo, W-MARGEN-an, FRANJA+30, an, al);
+    }
+
+    var color = COLOR_OBJ[d.objN] || GRIS;
+    var y = FRANJA+82;
+
+    // encabezado: número, objetivo, título y propósito
+    ctx.fillStyle=color; caja(ctx, MARGEN, y, 40, 40, 9); ctx.fill();
+    fuente(ctx,700,15); ctx.fillStyle='#fff'; ctx.textAlign='center';
+    ctx.fillText(d.num, MARGEN+20, y+25); ctx.textAlign='left';
+
+    var xt = MARGEN+56, at = ANCHO-56;
+    fuente(ctx,700,11.5); ctx.fillStyle = d.objN==='2' ? CARBON : color;
+    ctx.fillText(d.obj, xt, y+13);
+    fuente(ctx,700,25); ctx.fillStyle=CARBON;
+    y = parrafo(ctx, d.titulo, xt, y+42, at, 30) + 4;
+    fuente(ctx,400,12.5); ctx.fillStyle=CARBON;
+    y = parrafo(ctx, d.proposito, xt, y, at, 19) + 14;
+
+    ctx.fillStyle='rgba(122,128,163,0.30)'; ctx.fillRect(MARGEN, y, ANCHO, 1);
+    y += 34;
+
+    // cómo se hace
+    fuente(ctx,700,13); ctx.fillStyle=CARBON;
+    ctx.fillText('Cómo se hace', MARGEN, y); y += 26;
+    d.pasos.forEach(function(p,i){
+      ctx.fillStyle=color; ctx.beginPath();
+      ctx.arc(MARGEN+11, y-4, 11, 0, Math.PI*2); ctx.fill();
+      fuente(ctx,700,11); ctx.fillStyle='#fff'; ctx.textAlign='center';
+      ctx.fillText(String(i+1), MARGEN+11, y); ctx.textAlign='left';
+      fuente(ctx,400,12.5); ctx.fillStyle=CARBON;
+      y = parrafo(ctx, p, MARGEN+34, y, ANCHO-34, 19) + 14;
+    });
+
+    // herramientas y materiales
+    function fila(titulo, items){
+      if(!items.length) return;
+      y += 12;
+      fuente(ctx,700,13); ctx.fillStyle=CARBON;
+      ctx.fillText(titulo, MARGEN, y); y += 22;
+      var x = MARGEN;
+      items.forEach(function(t){
+        fuente(ctx,600,11.5);
+        var an = ctx.measureText(t).width + 24;
+        if(x+an > MARGEN+ANCHO){ x = MARGEN; y += 32; }
+        ctx.fillStyle='#F7F8F9'; caja(ctx, x, y-15, an, 26, 7); ctx.fill();
+        ctx.strokeStyle='rgba(122,128,163,0.30)'; ctx.lineWidth=1; ctx.stroke();
+        ctx.fillStyle=CARBON; ctx.fillText(t, x+12, y+3);
+        x += an+8;
+      });
+      y += 30;
+    }
+    fila('Herramientas', d.herramientas);
+    fila('Materiales', d.materiales);
+
+    // pie
+    fuente(ctx,600,10.5); ctx.fillStyle=GRIS;
+    ctx.fillText('Kit de Diálogo Territorial · Fundación Huella Local', MARGEN, H-FRANJA-22);
+
+    return cv;
+  }
+
+  // ---- empaquetado PDF (una página por hoja, cada una un JPEG) ----
+  function armarPDF(hojas, anchoPt, altoPt){
+    var partes=[], largo=0;
+    function agregar(x){
+      var b = (typeof x === 'string') ? new TextEncoder().encode(x) : x;
+      partes.push(b); largo += b.length; return b;
+    }
+    var pos={};
+    function objeto(n, cuerpo, flujo){
+      pos[n]=largo;
+      agregar(n+' 0 obj\n'+cuerpo+'\n');
+      if(flujo){ agregar('stream\n'); agregar(flujo); agregar('\nendstream\n'); }
+      agregar('endobj\n');
+    }
+    agregar('%PDF-1.4\n');
+    agregar(new Uint8Array([0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+    // 1 catálogo y 2 páginas; después tres objetos por hoja: página, contenido e imagen
+    var contenido = 'q '+anchoPt+' 0 0 '+altoPt+' 0 0 cm /I0 Do Q';
+    var kids = hojas.map(function(_,i){ return (3+i*3)+' 0 R'; }).join(' ');
+    objeto(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    objeto(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+hojas.length+' >>');
+    hojas.forEach(function(jpeg,i){
+      var nPag=3+i*3, nCont=nPag+1, nImg=nPag+2;
+      objeto(nPag,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+anchoPt+' '+altoPt+
+                  '] /Resources << /XObject << /I0 '+nImg+' 0 R >> >> /Contents '+nCont+' 0 R >>');
+      objeto(nCont,'<< /Length '+contenido.length+' >>', contenido);
+      objeto(nImg,'<< /Type /XObject /Subtype /Image /Width '+jpeg.ancho+' /Height '+jpeg.alto+
+                  ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+
+                  jpeg.bytes.length+' >>', jpeg.bytes);
+    });
+    var total = 2 + hojas.length*3;
+    var inicioXref = largo;
+    var xref = 'xref\n0 '+(total+1)+'\n0000000000 65535 f \n';
+    for(var n=1; n<=total; n++){
+      xref += ('0000000000'+pos[n]).slice(-10)+' 00000 n \n';
+    }
+    agregar(xref);
+    agregar('trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+inicioXref+'\n%%EOF\n');
+
+    var salida = new Uint8Array(largo), i=0;
+    partes.forEach(function(b){ salida.set(b, i); i += b.length; });
+    return salida;
+  }
+
+  function bytesDeDataURL(url){
+    var bin = atob(url.split(',')[1]), b = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i);
+    return b;
+  }
+
+  var logoCargado = null;
+  function cargarLogo(){
+    if(logoCargado) return Promise.resolve(logoCargado);
+    var src = document.querySelector('.tnav-logo img');
+    if(!src) return Promise.resolve(null);
+    return new Promise(function(r){
+      var img = new Image();
+      img.onload = function(){ logoCargado = img; r(img); };
+      img.onerror = function(){ r(null); };
+      img.src = src.src;
+    });
+  }
+
+  function nombreArchivo(d){
+    var t = d.titulo.normalize('NFD').replace(/[̀-ͯ]/g,'')
+             .replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return 'Actividad-'+d.num+'-'+t+'.pdf';
+  }
+
+  function listo(){
+    return Promise.all([cargarLogo(), (document.fonts && document.fonts.ready) || Promise.resolve()])
+      .then(function(res){ return res[0]; });
+  }
+  function hoja(cv, calidad){
+    return {bytes: bytesDeDataURL(cv.toDataURL('image/jpeg', calidad)), ancho:cv.width, alto:cv.height};
+  }
+
+  function generar(panel){
+    var d = datos(panel);
+    return listo().then(function(logo){
+      var cv = dibujar(d, logo);
+      return {pdf: armarPDF([hoja(cv, 0.92)], 612, 792), nombre:nombreArchivo(d), hoja:cv};
+    });
+  }
+
+  /* El compendio dibuja las doce fichas: se arma hoja por hoja cediendo el hilo
+     entre cada una para que el botón alcance a mostrar el avance. La calidad baja
+     un punto porque son doce JPEG dentro de un mismo archivo. */
+  function generarTodas(alAvanzar){
+    return listo().then(function(logo){
+      var hojas = [];
+      return PANELES.reduce(function(cadena, panel, i){
+        return cadena.then(function(){
+          hojas.push(hoja(dibujar(datos(panel), logo), 0.82));
+          if(alAvanzar) alAvanzar(i+1, PANELES.length);
+          return new Promise(function(r){ setTimeout(r, 0); });
+        });
+      }, Promise.resolve()).then(function(){
+        return {pdf: armarPDF(hojas, 612, 792), nombre:'Kit-Dialogo-Territorial-Actividades.pdf'};
+      });
+    });
+  }
+
+  window.__pdfActividad = generar;   // usados también para verificar desde consola
+  window.__pdfTodas = generarTodas;
+
+  function descargar(r){
+    var url = URL.createObjectURL(new Blob([r.pdf], {type:'application/pdf'}));
+    var a = document.createElement('a');
+    a.href = url; a.download = r.nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+
+  PANELES.forEach(function(panel){
+    var btn = panel.querySelector('.act-pdf');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      btn.disabled = true;
+      generar(panel).then(function(r){
+        descargar(r);
+        btn.disabled = false;
+      }).catch(function(){ btn.disabled = false; });
+    });
+  });
+
+  var btnTodas = document.getElementById('pdfTodas');
+  if(btnTodas){
+    var lbl = btnTodas.querySelector('.lbl-todas');
+    var textoBase = lbl.textContent;
+    btnTodas.addEventListener('click', function(){
+      btnTodas.disabled = true;
+      lbl.textContent = 'Armando 0/'+PANELES.length+'…';
+      generarTodas(function(hechas, total){
+        lbl.textContent = 'Armando '+hechas+'/'+total+'…';
+      }).then(function(r){
+        descargar(r);
+      }).catch(function(){}).then(function(){
+        lbl.textContent = textoBase;
+        btnTodas.disabled = false;
+      });
+    });
   }
 })();
 </script>

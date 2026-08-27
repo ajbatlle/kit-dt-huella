@@ -101,16 +101,40 @@
   .sec-head p strong{color:var(--azul);font-weight:700}
 
   #contexto .sec-head{margin-bottom:20px}
-  .cycle2{margin-top:8px}
-  .cycle2-svg{width:100%;height:auto;display:block}
-  .cycle2-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:8px;text-align:center}
-  .cycle2-item h4{font-size:15.5px;font-weight:700;color:var(--carbon);margin-bottom:6px}
-  .cycle2-item p{font-size:13px;line-height:1.55}
-  .cycle2-item.is-active h4{color:var(--azul)}
-  .cycle-badge{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;color:var(--azul);
-    background:rgba(122,128,163,.14);border-radius:999px;padding:4px 10px}
-  @media(max-width:760px){.cycle2-svg{display:none}
-    .cycle2-labels{grid-template-columns:1fr;text-align:left;gap:18px}}
+  /* el gap es el largo del conector: con 16px no hay recorrido visible */
+  .etapas{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+  /* el conector se genera por JS a partir de la posición real de las tarjetas */
+  .etapas-conector{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+    pointer-events:none;z-index:0}
+  .etapas-conector path{fill:none;stroke:var(--azul);stroke-width:2;stroke-dasharray:5 6;
+    stroke-linecap:round;opacity:.5}
+  /* revelación progresiva: los efectos se combinan desde JS según data-revelar */
+  @keyframes revEscala{from{transform:scale(.88)}to{transform:none}}
+  @keyframes revDestenir{from{filter:saturate(0) contrast(.75)}to{filter:none}}
+  @keyframes revDesvanecer{from{opacity:0}to{opacity:1}}
+  /* pulso en bucle: recorrido de la línea o respiración suave */
+  @keyframes pulsoRecorrido{to{stroke-dashoffset:-44}}
+  @keyframes pulsoSuave{0%,100%{opacity:.25}50%{opacity:.9}}
+  .etapas-conector.es-pulso path{animation:pulsoRecorrido 1.6s linear infinite}
+  .etapas-conector.es-suave path{animation:pulsoSuave 3.4s ease-in-out infinite}
+  @media(prefers-reduced-motion:reduce){
+    .etapa{animation:none!important}
+    .etapas-conector path{animation:none!important;transition:none!important}
+  }
+  .etapa{position:relative;z-index:1;background:#fff;border:1px solid var(--border);
+    border-radius:10px;padding:26px 24px;display:flex;flex-direction:column}
+  /* un color de la paleta por tarjeta; cicla cada cuatro por si se añaden pasos */
+  .etapa{--acento:var(--azul)}
+  .etapa:nth-of-type(4n+2){--acento:var(--verde)}
+  .etapa:nth-of-type(4n+3){--acento:var(--amarillo)}
+  .etapa:nth-of-type(4n+4){--acento:var(--naranja)}
+  .etapa-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .etapa-num{font-size:34px;font-weight:700;line-height:1;color:var(--acento)}
+  .etapa-head .material-symbols-outlined{font-size:26px;color:var(--acento)}
+  .etapa-title{font-size:17px;font-weight:700;color:var(--carbon);line-height:1.2;margin-bottom:8px}
+  .etapa-desc{font-size:13.5px;line-height:1.6;color:var(--text)}
+  @media(max-width:900px){.etapas{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.etapas{grid-template-columns:1fr}}
 
   .obj-tabs{display:flex;flex-wrap:wrap;gap:26px;border-bottom:1px solid var(--border);margin-bottom:12px}
   .obj-tab{font-family:var(--font);font-size:13.5px;font-weight:600;color:var(--gray-400);
@@ -163,6 +187,16 @@
   .act-panel-num{flex:none;font-size:16px;font-weight:700;color:#fff;background:var(--gray-400);
     width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-top:2px}
   .act-panel-obj{font-size:12.5px;font-weight:700;color:var(--azul)}
+  .act-pdf{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--font);font-size:12.5px;font-weight:700;color:var(--carbon);
+    background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 13px;
+    cursor:pointer;transition:.14s;white-space:nowrap}
+  .act-pdf:hover{border-color:var(--naranja);color:var(--naranja)}
+  .act-pdf[disabled]{opacity:.55;cursor:progress}
+  .act-pdf .material-symbols-outlined{font-size:16px}
+  @media(max-width:620px){.act-pdf .lbl-pdf{display:none}}
+  .act-all{display:flex;justify-content:flex-end;margin:0 0 18px}
+  .act-all .act-pdf{margin:0}
   .act-panel-title{font-size:22px;font-weight:700;color:var(--carbon);line-height:1.18;margin:4px 0 8px}
   .act-panel-prop{font-size:14.5px;line-height:1.6;color:var(--text);max-width:80ch}
   .act-panel[data-obj="1"] .act-panel-num{background:var(--azul)}
@@ -228,6 +262,14 @@
   .tcard-cta .material-symbols-outlined{font-size:16px}
   .tcard-cta:hover{color:var(--azul-slate)}
   .tcard-cta--pending{color:var(--gray-400);font-weight:600;font-style:italic}
+  /* herramientas que tienen plantilla en el editor: descarga y edición conviven al pie */
+  .tcard-acciones{margin-top:auto;padding-top:4px;display:flex;align-items:center;
+    gap:18px;flex-wrap:wrap}
+  .tcard-acciones .tcard-cta{margin-top:0;padding-top:0}
+  .tcard-editar{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;
+    color:var(--naranja);text-decoration:none;transition:.15s}
+  .tcard-editar:hover{color:var(--carbon)}
+  .tcard-editar .material-symbols-outlined{font-size:16px}
   .tool-meta{display:flex;flex-direction:column;gap:5px}
   .tool-meta-label{font-size:11.5px;font-weight:700;color:var(--gray-400)}
   .tool-meta-val{font-size:13px;line-height:1.55}
@@ -274,6 +316,14 @@
     background:none;border:none;padding:8px 13px;border-radius:7px;cursor:pointer;transition:.14s;white-space:nowrap}
   .tnav-nav button:hover{color:var(--carbon);background:rgba(122,128,163,.1)}
   .tnav-nav button.is-on{color:var(--azul)}
+  /* acceso a "¿dónde se inserta el kit?": solo ícono, mismo tamaño en todos los anchos
+     para que el menú y los márgenes no se muevan nunca */
+  .tnav-ctx{margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;font-family:var(--font);color:var(--gray-400);background:none;
+    border:1px solid var(--border);border-radius:7px;padding:0;cursor:pointer;transition:.14s}
+  .tnav-ctx:hover{color:var(--azul);border-color:var(--azul-slate);background:rgba(122,128,163,.07)}
+  .tnav-ctx.is-on{color:#fff;background:var(--carbon);border-color:var(--carbon)}
+  .tnav-ctx .material-symbols-outlined{font-size:18px}
 
   .content{padding:24px 30px 44px}
   .viewhead{margin-bottom:22px}
@@ -330,19 +380,15 @@
   .tile-steps li{font-size:13px;font-weight:600;color:var(--gray-400);padding-left:16px;position:relative}
   .tile-steps li::before{content:'';position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;
     background:rgba(122,128,163,.35)}
-  .tile-steps li.is-here{color:var(--carbon)}
-  .tile-steps li.is-here::before{background:var(--naranja)}
 
   .t-obj .tile-body{padding:0;justify-content:flex-end}
   .obj-w-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 16px}
   .obj-w-head span{font-size:20px;font-weight:700;line-height:1.15;color:var(--carbon)}
-  .obj-w-head b{font-size:20px;font-weight:700;color:var(--azul)}
   .obj-w-row{display:flex;align-items:center;gap:10px;width:100%;font-family:var(--font);font-size:13px;
     font-weight:600;color:var(--carbon);background:none;border:none;border-top:1px solid var(--border);
     padding:13px 22px;cursor:pointer;text-align:left;transition:.14s}
   .obj-w-row:hover{background:var(--gray-50);color:var(--azul)}
   .obj-w-dot{width:9px;height:9px;border-radius:50%;flex:none}
-  .obj-w-row em{margin-left:auto;font-style:normal;font-size:12px;color:var(--gray-400);font-weight:700}
 
   .her-peek{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:6px;padding-right:42px}
   .her-peek li{font-size:12.5px;font-weight:600;color:var(--carbon);opacity:.7;
@@ -405,9 +451,7 @@
   .tile-desc{color:rgba(255,255,255,.88)}
   .tile-steps li{color:rgba(255,255,255,.62)}
   .tile-steps li::before{background:rgba(255,255,255,.32)}
-  .tile-steps li.is-here{color:#fff}
   .obj-w-head span{color:#fff}
-  .obj-w-head b{color:rgba(255,255,255,.7)}
   .obj-w-row{color:rgba(255,255,255,.9);border-top-color:rgba(255,255,255,.16)}
   .obj-w-row:hover{background:rgba(255,255,255,.12);color:#fff}
   .obj-w-row em{color:rgba(255,255,255,.6)}
@@ -438,6 +482,7 @@
   /* actividades: el índice pasa a columna lateral para que la ficha quede siempre a la vista */
   #p-actividades .wrap{display:grid;grid-template-columns:288px minmax(0,1fr);gap:16px;align-items:start}
   #p-actividades .obj-desc{grid-column:1 / -1;margin:0}
+  #p-actividades .act-all{grid-column:1 / -1;margin:0 0 2px}
   #p-actividades .act-index{grid-template-columns:1fr;gap:8px;margin:0;
     position:sticky;top:74px;max-height:calc(100vh - 92px);overflow-y:auto;scrollbar-width:thin}
   #p-actividades .act-detail{margin:0}
@@ -448,6 +493,56 @@
   }
   .tcard,.act-detail,.act-idx{border-radius:10px}
 
+  /* ═══ ¿dónde se inserta el kit? ═══ */
+  /* tres bloques que se despliegan; solo uno abierto a la vez */
+  #p-contexto .wrap{display:flex;flex-direction:column;gap:10px;min-height:calc(100vh - 250px)}
+  .acc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);
+    border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);
+    animation:tileIn .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+  .acc.is-open{flex:1}
+  .acc-h{display:flex;align-items:center;gap:16px;width:100%;padding:17px 22px;
+    font-family:var(--font);background:none;border:none;cursor:pointer;text-align:left;
+    transition:background .15s}
+  .acc-h:hover{background:var(--gray-50)}
+  .acc-n{flex:none;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;
+    justify-content:center;font-size:14px;font-weight:700;color:var(--naranja);
+    border:1.5px solid rgba(226,135,87,.5);transition:.18s}
+  .acc.is-open .acc-n{background:var(--naranja);border-color:var(--naranja);color:#fff}
+  .acc-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .acc-t{font-size:17px;font-weight:700;color:var(--carbon);line-height:1.2}
+  .acc-s{font-size:12.5px;font-weight:600;color:var(--gray-400);line-height:1.35}
+  .acc-v{margin-left:auto;display:flex;color:var(--naranja);transition:transform .25s}
+  .acc.is-open .acc-v{transform:rotate(180deg)}
+
+  /* las partes de cada bloque: columnas separadas por filetes, sin cajas dentro de la caja */
+  .partes{display:none;border-top:1px solid var(--border)}
+  .acc.is-open .partes{display:flex;flex:1;animation:accIn .3s ease both}
+  @keyframes accIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.acc.is-open .partes{animation:none}}
+  .parte{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px;
+    padding:20px 22px 22px;border-left:1px solid var(--border);transition:background .15s}
+  .parte:first-child{border-left:none}
+  .parte:hover{background:var(--gray-50)}
+  /* el número arriba y el texto abajo: la columna ocupa el alto del bloque abierto */
+  .parte-n{margin-bottom:auto;font-size:30px;font-weight:700;line-height:1;color:var(--naranja)}
+  .parte-t{font-size:15px;font-weight:700;color:var(--carbon);line-height:1.25}
+  .parte-d{font-size:12.5px;line-height:1.6;color:var(--text)}
+
+  @media(max-height:820px){
+    .acc-h{padding:14px 20px}
+    .parte{padding:16px 20px 18px;gap:7px}
+    .parte-n{font-size:26px}
+  }
+  @media(max-width:900px){
+    #p-contexto .wrap{min-height:0}
+    .partes{flex-wrap:wrap}
+    .parte{flex:1 1 45%;border-left:none;border-top:1px solid var(--border)}
+    .parte:first-child,.parte:nth-child(2){border-top:none}
+  }
+  @media(max-width:560px){
+    .parte{flex:1 1 100%}
+    .parte:nth-child(2){border-top:1px solid var(--border)}
+  }
   @media(max-width:1000px){
     .tnav-inner{padding:0 20px;gap:16px}
     .content{padding:20px 20px 36px}
@@ -463,6 +558,9 @@
     .tnav-nav button{font-size:12.5px;padding:7px 10px}
     .lbl-full{display:none}
     .lbl-short{display:inline}
+    /* en dos filas el acceso se ancla arriba a la derecha, a la altura del logo */
+    .tnav-inner{position:relative}
+    .tnav-ctx{position:absolute;top:7px;right:16px;margin:0}
   }
   @media(max-width:620px){
     .board{grid-template-columns:1fr;grid-auto-rows:auto}
@@ -485,6 +583,10 @@
       <button data-view="actividades" type="button">Actividades</button>
       <button data-view="herramientas" type="button">Herramientas</button>
     </nav>
+    <button class="tnav-ctx" type="button" data-hover="¿Dónde se inserta el kit?"
+      aria-label="¿Dónde se inserta el kit?">
+      <span class="material-symbols-outlined" aria-hidden="true">science</span>
+    </button>
   </div>
 </header>
 
@@ -514,10 +616,10 @@
       <section class="tile t-obj" style="--i:1" data-view="actividades">
         <div class="mesh" aria-hidden="true"><span class="mb mb1"></span><span class="mb mb2"></span><span class="mb mb3"></span><span class="grain"></span></div>
         <div class="tile-body">
-          <div class="obj-w-head"><span>Objetivos del proceso</span><b>3</b></div>
-          <button class="obj-w-row" data-obj="1" type="button" data-hover="Ver las 2 actividades de este objetivo"><span class="obj-w-dot" style="background:var(--azul)"></span>Entregar información<em>2</em></button>
-          <button class="obj-w-row" data-obj="2" type="button" data-hover="Ver las 5 actividades de este objetivo"><span class="obj-w-dot" style="background:var(--verde)"></span>Levantamiento de necesidades<em>5</em></button>
-          <button class="obj-w-row" data-obj="3" type="button" data-hover="Ver las 5 actividades de este objetivo"><span class="obj-w-dot" style="background:var(--naranja)"></span>Validación y codiseño<em>5</em></button>
+          <div class="obj-w-head"><span>Objetivos del proceso</span></div>
+          <button class="obj-w-row" data-obj="1" type="button" data-hover="Ver las actividades de este objetivo"><span class="obj-w-dot" style="background:var(--azul)"></span>Entregar información</button>
+          <button class="obj-w-row" data-obj="2" type="button" data-hover="Ver las actividades de este objetivo"><span class="obj-w-dot" style="background:var(--verde)"></span>Levantamiento de necesidades</button>
+          <button class="obj-w-row" data-obj="3" type="button" data-hover="Ver las actividades de este objetivo"><span class="obj-w-dot" style="background:var(--naranja)"></span>Validación y codiseño</button>
         </div>
       </section>
 
@@ -527,7 +629,7 @@
           <span class="tile-name">Ciclo del proyecto</span>
           <ol class="tile-steps">
             <li>Viabilidad</li>
-            <li class="is-here">Diseño participativo</li>
+            <li>Diseño participativo</li>
             <li>Aprobación</li>
             <li>Ejecución</li>
           </ol>
@@ -573,40 +675,137 @@
       <p>Toda iniciativa de infraestructura o espacio público atraviesa cuatro etapas.</p>
     </div>
 
-    <div class="cycle2">
-      <svg class="cycle2-svg" viewBox="0 0 1040 220" aria-hidden="true">
-        <path d="M180,130 Q286.5,58 393,130" fill="none" stroke="#8DC899" stroke-width="12" stroke-linecap="round"/>
-        <path d="M433,130 Q539.5,202 646,130" fill="none" stroke="#FECC52" stroke-width="12" stroke-linecap="round"/>
-        <path d="M686,130 Q793,58 900,130" fill="none" stroke="#E28757" stroke-width="12" stroke-linecap="round"/>
-        <circle cx="140" cy="130" r="40" fill="#fff" stroke="#4D4E56" stroke-width="2.5"/>
-        <text x="140" y="139" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="26" fill="#4D4E56">1</text>
-        <circle cx="393" cy="130" r="40" fill="#7A80A3" stroke="#7A80A3" stroke-width="2.5"/>
-        <text x="393" y="139" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="26" fill="#fff">2</text>
-        <circle cx="646" cy="130" r="40" fill="#fff" stroke="#4D4E56" stroke-width="2.5"/>
-        <text x="646" y="139" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="26" fill="#4D4E56">3</text>
-        <circle cx="900" cy="130" r="40" fill="#fff" stroke="#4D4E56" stroke-width="2.5"/>
-        <text x="900" y="139" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="26" fill="#4D4E56">4</text>
-      </svg>
-      <div class="cycle2-labels">
-        <div class="cycle2-item">
-          <h4>Viabilidad</h4>
-          <p>Evaluación técnica y social para determinar si el proyecto es viable.</p>
+      <div class="etapas" data-revelar="escala destenir desvanecimiento" data-orden="normal" data-desfase="120" data-pulso="pulso">
+        <article class="etapa">
+          <div class="etapa-head">
+            <span class="etapa-num">01</span>
+            <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+          </div>
+          <h3 class="etapa-title">Viabilidad</h3>
+          <p class="etapa-desc">Evaluación técnica y social para determinar si el proyecto es viable.</p>
+        </article>
+        <article class="etapa">
+          <div class="etapa-head">
+            <span class="etapa-num">02</span>
+            <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+          </div>
+          <h3 class="etapa-title">Diseño participativo</h3>
+          <p class="etapa-desc">Etapa de trabajo con la comunidad, cuyas necesidades, opiniones y vida cotidiana definen el diseño final de la obra.</p>
+        </article>
+        <article class="etapa">
+          <div class="etapa-head">
+            <span class="etapa-num">03</span>
+            <span class="material-symbols-outlined" aria-hidden="true">approval</span>
+          </div>
+          <h3 class="etapa-title">Aprobación</h3>
+          <p class="etapa-desc">Postulación a financiamiento público y obtención de las firmas técnicas requeridas.</p>
+        </article>
+        <article class="etapa">
+          <div class="etapa-head">
+            <span class="etapa-num">04</span>
+            <span class="material-symbols-outlined" aria-hidden="true">construction</span>
+          </div>
+          <h3 class="etapa-title">Ejecución</h3>
+          <p class="etapa-desc">Construcción física del proyecto.</p>
+        </article>
+      </div>
+  </div>
+</section>
+</div>
+
+<div class="panel" id="p-contexto" hidden>
+<section>
+  <div class="wrap">
+
+    <div class="acc is-open" style="--i:0">
+      <button class="acc-h" type="button" aria-expanded="true">
+        <span class="acc-n">01</span>
+        <span class="acc-txt">
+          <span class="acc-t">Las tres fases de trabajo de Huella Local</span>
+          <span class="acc-s">¿En qué fase aparecen los proyectos donde se usa este kit?</span>
+        </span>
+        <span class="acc-v material-symbols-outlined" aria-hidden="true">expand_more</span>
+      </button>
+      <div class="partes">
+        <div class="parte">
+          <span class="parte-n">01</span>
+          <span class="parte-t">Vinculación</span>
+          <span class="parte-d">Ingreso al territorio, preparativos de la mesa de convergencia y
+            levantamiento de un diagnóstico participativo preliminar.</span>
         </div>
-        <div class="cycle2-item is-active">
-          <h4>Diseño participativo</h4>
-          <p>Etapa de trabajo con la comunidad, cuyas necesidades, opiniones y vida cotidiana definen el diseño final de la obra.</p>
-          <span class="cycle-badge">Aquí se aplica este kit</span>
+        <div class="parte">
+          <span class="parte-n">02</span>
+          <span class="parte-t">Convergencia de actores</span>
+          <span class="parte-d">Mapeo de actores y lanzamiento de la mesa de convergencia
+            público-privada.</span>
         </div>
-        <div class="cycle2-item">
-          <h4>Aprobación</h4>
-          <p>Postulación a financiamiento público y obtención de las firmas técnicas requeridas.</p>
-        </div>
-        <div class="cycle2-item">
-          <h4>Ejecución</h4>
-          <p>Construcción física del proyecto.</p>
+        <div class="parte">
+          <span class="parte-n">03</span>
+          <span class="parte-t">Desarrollo de la alianza y ejecución</span>
+          <span class="parte-d">Instalación formal de la mesa y desarrollo de la cartera de
+            proyectos.</span>
         </div>
       </div>
     </div>
+
+    <div class="acc" style="--i:1">
+      <button class="acc-h" type="button" aria-expanded="false">
+        <span class="acc-n">02</span>
+        <span class="acc-t">El ciclo de vida del proyecto</span>
+        <span class="acc-v material-symbols-outlined" aria-hidden="true">expand_more</span>
+      </button>
+      <div class="partes">
+        <div class="parte">
+          <span class="parte-n">01</span>
+          <span class="parte-t">Viabilidad</span>
+          <span class="parte-d">Evaluación técnica y social de la iniciativa.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">02</span>
+          <span class="parte-t">Diseño participativo</span>
+          <span class="parte-d">Etapa de desarrollo donde se realizan las instancias participativas
+            (talleres presenciales) para definir el proyecto con la comunidad.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">03</span>
+          <span class="parte-t">Aprobación</span>
+          <span class="parte-d">Procesamiento técnico de la carpeta y postulación al financiamiento
+            público.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">04</span>
+          <span class="parte-t">Ejecución</span>
+          <span class="parte-d">Construcción física de la obra.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc" style="--i:2">
+      <button class="acc-h" type="button" aria-expanded="false">
+        <span class="acc-n">03</span>
+        <span class="acc-t">Complejidad del territorio y trabajo interdisciplinario</span>
+        <span class="acc-v material-symbols-outlined" aria-hidden="true">expand_more</span>
+      </button>
+      <div class="partes">
+        <div class="parte">
+          <span class="parte-n">01</span>
+          <span class="parte-t">Manejo de expectativas (tiempos de los proyectos)</span>
+          <span class="parte-d">El proceso técnico-público entre el diseño y la ejecución de una obra
+            puede tardar hasta 2 años. El kit provee herramientas de información constante para
+            regular las expectativas de plazos de la comunidad durante la espera.</span>
+        </div>
+        <div class="parte">
+          <span class="parte-n">02</span>
+          <span class="parte-t">Interdisciplina social y técnica</span>
+          <span class="parte-d">El diseño de espacio público exige coordinar al equipo de Diálogo
+            Territorial con el de Infraestructura. Interdisciplinar no implica que todos deciden
+            sobre todo, sino poner las disciplinas en común: el equipo social levanta las demandas de
+            uso (el Encargo de Arquitectura) y el equipo técnico las traduce en una propuesta
+            arquitectónica viable.</span>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 </div>
@@ -626,6 +825,13 @@
       <button class="obj-tab" data-obj="3" data-desc="Contrastar las propuestas de arquitectura con la comunidad, sancionar detalles específicos de mobiliario y ratificar los acuerdos espaciales de forma simbólica y formal." type="button"><span class="obj-tab-dot"></span>Validación y codiseño</button>
     </div>
     <p class="obj-desc" id="objDesc"></p>
+
+    <div class="act-all">
+      <button class="act-pdf" id="pdfTodas" type="button">
+        <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+        <span class="lbl-todas">Descargar las 12 actividades</span>
+      </button>
+    </div>
 
     <div class="act-index" id="actIndex" role="tablist" aria-label="Índice de actividades">
       <button class="act-idx is-on" id="act-1" type="button" role="tab" aria-selected="true" aria-controls="act-panel-1" data-act="1" data-obj="1"><span class="act-idx-num">01</span><span class="act-idx-title">Convocar</span></button>
@@ -651,6 +857,10 @@
             <h3 class="act-panel-title">Convocar</h3>
             <p class="act-panel-prop">Gestionar de manera anticipada la asistencia comunitaria y de actores estratégicos clave previo al desarrollo de cada encuentro participativo.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -677,6 +887,10 @@
             <h3 class="act-panel-title">Enmarcar el proyecto</h3>
             <p class="act-panel-prop">Explicar el origen de la iniciativa, los actores involucrados, el financiamiento y los plazos de la inversión pública para regular las expectativas de tiempo de la comunidad desde el inicio.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -703,6 +917,10 @@
             <h3 class="act-panel-title">Identificación de usos y actividades</h3>
             <p class="act-panel-prop">Registrar de forma detallada cómo se utiliza el espacio que será intervenido, identificando quiénes van, qué actividades realizan, en qué horarios y qué problemas de infraestructura enfrentan.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -729,6 +947,10 @@
             <h3 class="act-panel-title">Exploración del paisaje</h3>
             <p class="act-panel-prop">Levantar ideas, percepciones, atributos y vocaciones de uso para terrenos baldíos o espacios residuales que no tienen un uso comunitario definido.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -755,6 +977,10 @@
             <h3 class="act-panel-title">Recorrido simulado</h3>
             <p class="act-panel-prop">Diagnosticar proyectos de tramos lineales extensos (como calles largas, ciclovías o paseos) dentro de una sala, cuando una caminata física real no es viable por distancia, clima o limitaciones de movilidad de los vecinos.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -781,6 +1007,10 @@
             <h3 class="act-panel-title">Trazado de recorridos cotidianos</h3>
             <p class="act-panel-prop">Ayudar a los vecinos a ubicarse espacialmente y registrar sus trayectos habituales para evaluar flujos, dinámicas y obstáculos viales sobre proyectos de circulación.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -807,6 +1037,10 @@
             <h3 class="act-panel-title">Funcionamiento del espacio</h3>
             <p class="act-panel-prop">Diagnosticar necesidades, problemas de distribución y flujos de usuarios (funcionarios vs. público general) en sala, simulando de forma práctica la habitabilidad de un edificio o equipamiento cerrado.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -833,6 +1067,10 @@
             <h3 class="act-panel-title">Proyección de espacios</h3>
             <p class="act-panel-prop">Trazar la propuesta técnica sobre el terreno real a escala 1:1 para que la comunidad evalúe y dimensione físicamente la escala, los límites y la distribución de los espacios futuros con el propio cuerpo.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -859,6 +1097,10 @@
             <h3 class="act-panel-title">Galería de referentes</h3>
             <p class="act-panel-prop">Definir la imagen estética colectiva y el carácter del proyecto mediante la evaluación visual y guiada de imágenes de otras obras públicas existentes.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -885,6 +1127,10 @@
             <h3 class="act-panel-title">Elección de elementos</h3>
             <p class="act-panel-prop">Seleccionar y validar de manera participativa el diseño, materialidad o mobiliario específico que se fabricará en obra y que resulta crítico para la propuesta arquitectónica.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -911,6 +1157,10 @@
             <h3 class="act-panel-title">Firmas y compromisos de cierre</h3>
             <p class="act-panel-prop">Formalizar la aprobación del diseño definitivo requerido para postulaciones públicas (como FNDR) y registrar de forma paralela los compromisos vecinales de uso y cuidado de la obra futura.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -937,6 +1187,10 @@
             <h3 class="act-panel-title">Validación de acuerdos</h3>
             <p class="act-panel-prop">Ratificar de manera rápida y masiva las decisiones, acuerdos e ideas críticas alcanzadas durante la jornada de trabajo plenario.</p>
           </div>
+          <button class="act-pdf" type="button">
+            <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            <span class="lbl-pdf">Descargar PDF</span>
+          </button>
         </div>
         <div class="act-grid">
           <div class="act-steps">
@@ -976,7 +1230,9 @@
       <h3 class="tcard-name">Invitación general</h3>
       <p class="tcard-desc">Pieza gráfica con los datos esenciales de un encuentro: qué, cuándo, dónde y para qué. El formato horizontal funciona bien impreso y pegado en muros o almacenes; el vertical, para enviar por WhatsApp, correo o redes.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche impreso</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1AitrsoZNSkGMnIptHnhytnJnbD6q6RMp?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=invitacion_01" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-invitacion-personalizada" data-cat="convocar">
@@ -987,7 +1243,9 @@
       <h3 class="tcard-name">Invitación personalizada</h3>
       <p class="tcard-desc">Carta o mensaje dirigido a una persona cuya presencia es clave para el proyecto: dirigentes vecinales, representantes de organizaciones. Va con nombre y apellido, y explica por qué su participación importa.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1bEASW8uwSAdtJO0i30cX5Rrsh3SzG96a?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=ceremonia_02" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-informativo-avances" data-cat="informar">
@@ -998,7 +1256,9 @@
       <h3 class="tcard-name">Informativo de avances</h3>
       <p class="tcard-desc">Muestra en qué etapa va el proyecto: qué pasos ya se cumplieron y cuáles vienen. Tiene tres formatos según el canal: cuadrado y vertical para WhatsApp y correo; horizontal para presentaciones.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche · presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1JDCqpRPDLsMMj1lF_KmfwUYQpDS7dPUY?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=informativo_02" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-informativo-hitos" data-cat="informar">
@@ -1009,7 +1269,9 @@
       <h3 class="tcard-name">Informativo de hitos</h3>
       <p class="tcard-desc">Anuncia un hecho importante del proyecto y explica qué significa para la comunidad. Identifica el proyecto y pone el hito en contexto.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1AfXfisflKkzDW0Kc6_5cbAKejIMw7zp8?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=informativo_01" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-noticia-detallada" data-cat="informar">
@@ -1020,7 +1282,9 @@
       <h3 class="tcard-name">Noticia detallada</h3>
       <p class="tcard-desc">Para cuando un hecho necesita más explicación que un informativo breve: un obstáculo en el avance, un acuerdo nuevo o un cambio en el proyecto. Más texto, más contexto.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo · afiche</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/15eU7zHQHknMtRmsQ3AbjAtmdeTh8DIu6?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-video" data-cat="informar">
@@ -1031,7 +1295,6 @@
       <h3 class="tcard-name">Video breve</h3>
       <p class="tcard-desc">Video corto que resume un proyecto o explica un proceso cuando la imagen fija no alcanza.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">WhatsApp · correo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1-6jC9hKKt3DEui2e-sHkIJbzj0k7x3u2?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-presentacion-ip" data-cat="informar">
@@ -1042,7 +1305,6 @@
       <h3 class="tcard-name">Presentación para talleres</h3>
       <p class="tcard-desc">Láminas con el contenido básico de todo taller participativo: quiénes somos, qué haremos hoy y qué viene después. Sirve de guía para conducir la sesión de principio a fin.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1Z3IRn3vV-v7ViD85pLENl1qo5ZIi5_SL?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-ciclo-vida" data-cat="informar">
@@ -1053,7 +1315,9 @@
       <h3 class="tcard-name">Ciclo de vida del proyecto</h3>
       <p class="tcard-desc">Esquema que muestra las etapas que recorre un proyecto de inversión pública, desde la idea hasta la obra construida. Ayuda a entender por qué los proyectos públicos toman tiempo.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Lámina de presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1btzcwd-iWpwen5QHP3W5eEwemExZC-rT?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-linea-tiempo" data-cat="informar">
@@ -1064,7 +1328,9 @@
       <h3 class="tcard-name">Línea de tiempo del proyecto</h3>
       <p class="tcard-desc">Resume la historia del proyecto a través de sus hitos: qué ha pasado, cuándo, y en qué momento estamos ahora.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Lámina de presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1RXZw2COX55Klhq8dzIalv1zAcz9alPL1?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-lamina-resumen" data-cat="informar">
@@ -1075,7 +1341,9 @@
       <h3 class="tcard-name">Lámina resumen del proyecto</h3>
       <p class="tcard-desc">Póster que resume el resultado del diseño participativo: así quedará el proyecto. Se imprime en grande y se deja en un lugar visible de la comunidad.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Afiche · WhatsApp · correo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/10ZPwoqDdqxSuMVvSrWBIKlKMhg4a1RuL?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-mapas" data-cat="facilitar">
@@ -1086,7 +1354,9 @@
       <h3 class="tcard-name">Mapas y planos</h3>
       <p class="tcard-desc">Planos e imágenes aéreas que muestran dónde se ubica el proyecto. Son la base de trabajo para dibujar, marcar y conversar sobre el espacio.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión · presentación</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1hwFLgimr3quoBsGL73TcydTjBsLBsgk0?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-tabla-usos" data-cat="facilitar">
@@ -1097,7 +1367,9 @@
       <h3 class="tcard-name">Tabla de usos</h3>
       <p class="tcard-desc">Cuadro simple para describir cómo se usa hoy un espacio y cómo se quiere usar mañana: quiénes van, qué hacen, en qué horarios y qué problemas encuentran.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1SZCQ-r1aUsxH7p-U9knG_40Uz6ndJV3m?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-panografia" data-cat="facilitar">
@@ -1108,7 +1380,9 @@
       <h3 class="tcard-name">Panografía</h3>
       <p class="tcard-desc">Fotomontaje continuo de un recorrido largo —una calle, una ruta— impreso en pliegos y pegado en la pared. Permite recorrer el territorio dentro de la sala cuando la caminata no es posible.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Pliegos impresos</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1-h9fDh7WtmEl3l_Xl_-xuPTWZPNnIuIj?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-marcos-encuadre" data-cat="facilitar">
@@ -1119,7 +1393,6 @@
       <h3 class="tcard-name">Marcos de encuadre</h3>
       <p class="tcard-desc">Marcos vacíos para mirar el paisaje a través de ellos, elegir una vista que llame la atención y ponerle una palabra: lo que ese lugar es, o lo que podría llegar a ser.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Cartón o madera</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/15VWsgX83ivqfKrIOk4LFmitxZYgrhRXP?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-paletas-votacion" data-cat="facilitar">
@@ -1130,7 +1403,9 @@
       <h3 class="tcard-name">Paletas de votación</h3>
       <p class="tcard-desc">Paletas de dos colores para validar acuerdos a mano alzada, de forma rápida y visible incluso en grupos grandes.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1qyTfHwdr-Ckve7hUZZ_ED4NWs-gOWall?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-stickers" data-cat="facilitar">
@@ -1141,7 +1416,9 @@
       <h3 class="tcard-name">Set de stickers</h3>
       <p class="tcard-desc">Adhesivos con elementos posibles del proyecto —árboles, juegos, luminarias— para que la comunidad los ubique sobre el plano. Cada proyecto necesita su propio set, según lo que la normativa y el presupuesto permiten.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Papel adhesivo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/16WH09PgaH_ZMefLMum6iWh69BmEMd1He?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-iconos" data-cat="facilitar">
@@ -1152,7 +1429,6 @@
       <h3 class="tcard-name">Íconos</h3>
       <p class="tcard-desc">Biblioteca de imágenes simples para preparar y complementar los demás materiales del kit.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Digital</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1DdWFis74YAPzdXJtvjSVxEesInJOaG8w?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-encuesta-diseno" data-cat="facilitar">
@@ -1163,7 +1439,9 @@
       <h3 class="tcard-name">Encuesta de diseño</h3>
       <p class="tcard-desc">Cuestionario breve para recoger opiniones y criterios de diseño cuando es difícil reunir a la comunidad en un taller.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión · formulario en línea</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1Ynlo3gN78gNAocq8yjfqb2qkY2NFqoms?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-etiquetas-nombres" data-cat="facilitar">
@@ -1174,7 +1452,9 @@
       <h3 class="tcard-name">Etiquetas para nombres</h3>
       <p class="tcard-desc">Adhesivos para que cada participante escriba su nombre. Un gesto simple que cambia el tono de la conversación.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Papel adhesivo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1X4x5okj0uzFJxgqAnt5EwBXDNDNyAse3?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-pauta-metodologica" data-cat="registrar">
@@ -1185,7 +1465,9 @@
       <h3 class="tcard-name">Pauta metodológica</h3>
       <p class="tcard-desc">Documento de planificación de cada taller: objetivos, tiempos, materiales y responsables. Es la partitura de la jornada.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">PDF</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1DDzBCtR4hx6_yn6m42VK3c3aaFs-y-bl?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-lista-asistencia" data-cat="registrar">
@@ -1196,7 +1478,9 @@
       <h3 class="tcard-name">Lista de asistencia</h3>
       <p class="tcard-desc">Registro de quiénes participaron en cada actividad. Respalda el proceso y alimenta el informe de resultados.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1f27C0ce2WHLp3jgf2gAZ6jORFxQcGNgH?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-minuta" data-cat="registrar">
@@ -1207,7 +1491,9 @@
       <h3 class="tcard-name">Minuta de acuerdos</h3>
       <p class="tcard-desc">Resumen escrito de una reunión: datos generales, temas tratados y acuerdos tomados. Se envía por correo para que quede respaldo formal.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Correo</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1_cieDhXCrn6ImO658b2_L7MfVHXV_gHV?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article>
 
     <article class="tcard" id="t-informe-resultados" data-cat="registrar">
@@ -1218,7 +1504,6 @@
       <h3 class="tcard-name">Informe de resultados del taller</h3>
       <p class="tcard-desc">Ordena todo lo recogido en un taller: quiénes participaron, cómo se trabajó, qué resultados hubo y qué acuerdos se tomaron. Es el puente entre la voz de la comunidad y el encargo técnico de diseño.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Documento digital</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/1T3WMb5K9Q5itK8umWFJjqJM-Y9_Vw4JV?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
     </article>
 
     <article class="tcard" id="t-encuesta-evaluacion" data-cat="registrar">
@@ -1229,7 +1514,9 @@
       <h3 class="tcard-name">Encuesta de evaluación</h3>
       <p class="tcard-desc">Cuestionario final para saber si el proceso tuvo sentido para quienes participaron y qué aprendieron sobre cómo funcionan los proyectos públicos.</p>
       <div class="tool-meta"><span class="tool-meta-label">Formato</span><span class="tool-meta-val">Impresión · formulario en línea</span></div>
-      <a class="tcard-cta" href="https://drive.google.com/drive/folders/17nJ0fF63e2UY5X4_bAFrQMFqLsIjRim_?usp=sharing" target="_blank" rel="noopener">Descargar<span class="material-symbols-outlined" aria-hidden="true">download</span></a>
+      <div class="tcard-acciones">
+        <a class="tcard-editar" href="editor-huella/index.html?plantilla=lamina_ip" target="_blank" rel="noopener">Editar<span class="material-symbols-outlined" aria-hidden="true">edit_square</span></a>
+      </div>
     </article></div>
   </div>
 </section>
@@ -1322,16 +1609,190 @@
     }
   });
 })();
+
+// Conector del ciclo del proyecto.
+// No es un gráfico estático: mide las tarjetas después del maquetado y genera la ruta
+// a partir de sus posiciones reales. Se mantiene correcto sea cual sea el número de
+// pasos, de columnas o la altura de la tarjeta, y se regenera solo si cambia el
+// espaciado, se añade un paso, se edita un título o se redimensiona el navegador.
+(function(){
+  var wrap = document.querySelector('.etapas');
+  if(!wrap || !window.ResizeObserver) return;
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'etapas-conector');
+  svg.setAttribute('aria-hidden', 'true');
+  var ruta = document.createElementNS(NS, 'path');
+  svg.appendChild(ruta);
+  wrap.insertBefore(svg, wrap.firstChild);
+
+  // en el tablero la vista nace oculta; guardamos si la última medición fue válida
+  // para detectar el paso de oculto a visible y disparar ahí la revelación
+  var teniaMedida = true;
+
+  function trazar(){
+    var tarjetas = [].slice.call(wrap.querySelectorAll('.etapa'));
+    var caja = wrap.getBoundingClientRect();
+    // el panel puede estar oculto: sin medidas no hay ruta que trazar
+    if(tarjetas.length < 2 || !caja.width || !caja.height){
+      ruta.setAttribute('d', '');
+      teniaMedida = false;
+      return;
+    }
+    if(!teniaMedida){
+      teniaMedida = true;
+      if(!revelado) requestAnimationFrame(revelar);
+    }
+    svg.setAttribute('viewBox', '0 0 ' + caja.width + ' ' + caja.height);
+
+    var d = '';
+    for(var i = 0; i < tarjetas.length - 1; i++){
+      var a = tarjetas[i].getBoundingClientRect();
+      var b = tarjetas[i + 1].getBoundingClientRect();
+
+      if(Math.abs(a.top - b.top) < 2){
+        // misma fila: tramo horizontal al centro vertical. Promediamos el centro de
+        // ambas tarjetas por si alguna vez no comparten alto
+        var y = ((a.top + a.height / 2) + (b.top + b.height / 2)) / 2 - caja.top;
+        var xa = a.right - caja.left, xb = b.left - caja.left;
+        if(xb - xa > 2) d += 'M' + xa + ' ' + y + 'H' + xb;
+      } else {
+        // cambio de fila: baja por el centro, cruza el pasillo y entra por arriba
+        var ax = a.left + a.width / 2 - caja.left, ay = a.bottom - caja.top;
+        var bx = b.left + b.width / 2 - caja.left, by = b.top - caja.top;
+        if(by - ay < 2) continue;
+        if(Math.abs(bx - ax) < 2){
+          d += 'M' + ax + ' ' + ay + 'V' + by;
+        } else {
+          var ym = (ay + by) / 2;
+          var dir = bx > ax ? 1 : -1;
+          var r = Math.min(12, Math.abs(bx - ax) / 2, ym - ay, by - ym);
+          d += 'M' + ax + ' ' + ay +
+               'V' + (ym - r) +
+               'Q' + ax + ' ' + ym + ' ' + (ax + dir * r) + ' ' + ym +
+               'H' + (bx - dir * r) +
+               'Q' + bx + ' ' + ym + ' ' + bx + ' ' + (ym + r) +
+               'V' + by;
+        }
+      }
+    }
+    ruta.setAttribute('d', d);
+  }
+
+  var encolado = false;
+  function pedir(){
+    if(encolado) return;
+    encolado = true;
+    requestAnimationFrame(function(){ encolado = false; trazar(); });
+  }
+
+  // observa el contenedor y cada tarjeta: cubre reflujo de columnas y cambios de alto
+  var ro = new ResizeObserver(pedir);
+  function observar(){
+    ro.disconnect();
+    ro.observe(wrap);
+    [].forEach.call(wrap.querySelectorAll('.etapa'), function(t){ ro.observe(t); });
+  }
+  new MutationObserver(function(){ observar(); pedir(); })
+    .observe(wrap, {childList: true, subtree: true, characterData: true});
+
+  window.addEventListener('resize', pedir);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(pedir);
+  observar();
+  pedir();
+
+  // ── revelación progresiva y pulso ──
+  // Se configura con atributos en .etapas:
+  //   data-revelar  escala | destenir | desvanecimiento   (combinables, separados por espacio)
+  //   data-orden    normal | inverso                      (sentido de la revelación)
+  //   data-desfase  milisegundos entre una tarjeta y la siguiente
+  //   data-pulso    pulso | suave | ninguno               (bucle de la línea)
+  var EFECTOS = {escala:'revEscala', destenir:'revDestenir', desvanecimiento:'revDesvanecer'};
+  var DUR = 620, EASE = 'cubic-bezier(.2,.7,.3,1)';
+  // el panel del tablero entra con su propia transición de 220ms: sin esta espera
+  // el escalonado ocurre debajo de ese fundido y no se percibe
+  var ESPERA = 220;
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revelado = false;
+
+  function opcion(nombre, porDefecto){
+    var v = wrap.getAttribute('data-' + nombre);
+    return v === null || v === '' ? porDefecto : v;
+  }
+
+  function activarPulso(){
+    svg.classList.remove('es-pulso', 'es-suave');
+    if(quieto) return;
+    var modo = opcion('pulso', 'suave');
+    if(modo === 'pulso') svg.classList.add('es-pulso');
+    else if(modo === 'suave') svg.classList.add('es-suave');
+  }
+
+  function soltarLinea(){
+    ruta.style.transition = '';
+    ruta.style.strokeDasharray = '';
+    ruta.style.strokeDashoffset = '';
+    activarPulso();
+  }
+
+  function dibujarLinea(espera){
+    var L = ruta.getTotalLength ? ruta.getTotalLength() : 0;
+    if(!L){ activarPulso(); return; }
+    var dur = Math.min(1400, Math.max(500, L * 1.2));
+    ruta.style.transition = 'none';
+    ruta.style.strokeDasharray = L + ' ' + L;
+    ruta.style.strokeDashoffset = L;
+    ruta.getBoundingClientRect(); // fuerza el estado inicial antes de animar
+    ruta.style.transition = 'stroke-dashoffset ' + dur + 'ms ' + EASE + ' ' + espera + 'ms';
+    ruta.style.strokeDashoffset = '0';
+    setTimeout(soltarLinea, espera + dur + 80);
+  }
+
+  function revelar(){
+    if(revelado) return;
+    revelado = true;
+    trazar(); // asegura que exista ruta antes de medir su largo
+    if(quieto){ return; }
+
+    var efectos = opcion('revelar', 'escala destenir desvanecimiento')
+      .split(/\s+/).filter(function(e){ return EFECTOS[e]; });
+    var desfase = parseInt(opcion('desfase', '90'), 10) || 0;
+    var tarjetas = [].slice.call(wrap.querySelectorAll('.etapa'));
+    if(opcion('orden', 'normal') === 'inverso') tarjetas.reverse();
+
+    if(efectos.length){
+      tarjetas.forEach(function(t, i){
+        t.style.animation = efectos.map(function(e){
+          return EFECTOS[e] + ' ' + DUR + 'ms ' + EASE + ' ' + (ESPERA + i * desfase) + 'ms backwards';
+        }).join(',');
+      });
+    }
+    // la línea empieza a trazarse cuando ya asomaron las tarjetas
+    dibujarLinea(ESPERA + Math.max(0, (tarjetas.length - 1) * desfase + DUR * 0.4));
+  }
+
+  if(window.IntersectionObserver){
+    var io = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); revelar(); } });
+    }, {threshold: 0.15});
+    io.observe(wrap);
+  } else {
+    revelar();
+  }
+})();
 </script>
 <script>
 (function(){
   var META = {
+    contexto: ["¿Dónde se inserta el kit?","Cómo trabaja la fundación, cómo avanza cada proyecto y los desafíos del terreno."],
     ciclo: ["Ciclo del proyecto","Toda iniciativa de infraestructura o espacio público atraviesa cuatro etapas."],
     actividades: ["Actividades","Guía práctica para conducir procesos de diseño participativo, situando a las personas en el centro de cada decisión."],
     herramientas: ["Herramientas","Material descargable para organizar el trabajo, recoger distintas perspectivas y facilitar la construcción conjunta."]
   };
   var panels = {
     board: document.getElementById("p-board"),
+    contexto: document.getElementById("p-contexto"),
     ciclo: document.getElementById("p-ciclo"),
     actividades: document.getElementById("p-actividades"),
     herramientas: document.getElementById("p-herramientas")
@@ -1342,6 +1803,7 @@
   };
   var grid = document.querySelector(".board");
   var navs = [].slice.call(document.querySelectorAll(".tnav-nav button[data-view]"));
+  var ctxBtn = document.querySelector(".tnav-ctx");
   var tiles = [].slice.call(document.querySelectorAll(".board .tile"));
   var viewhead = document.getElementById("viewhead");
   var vTitle = document.getElementById("vTitle");
@@ -1368,6 +1830,7 @@
   }
   function sync(v){
     navs.forEach(function(b){ b.classList.toggle("is-on", b.getAttribute("data-view") === v); });
+    if(ctxBtn) ctxBtn.classList.toggle("is-on", v === "contexto");
     for(var k in slots){ slots[k].hidden = (k !== v); }
     if(v === "board"){
       viewhead.hidden = true;
@@ -1407,8 +1870,25 @@
     });
     b.addEventListener("mouseleave", clearPreview);
   });
+  if(ctxBtn) ctxBtn.addEventListener("click", function(){ go(current === "contexto" ? "board" : "contexto"); });
   var logo = document.querySelector(".tnav-logo");
   if(logo) logo.addEventListener("click", function(){ go("board"); });
+
+  // vista de contexto: tres bloques desplegables, uno abierto a la vez
+  (function(){
+    var accs = [].slice.call(document.querySelectorAll("#p-contexto .acc"));
+    if(!accs.length) return;
+    accs.forEach(function(a){
+      a.querySelector(".acc-h").addEventListener("click", function(){
+        var abrir = !a.classList.contains("is-open");
+        accs.forEach(function(x){
+          var on = (x === a && abrir);
+          x.classList.toggle("is-open", on);
+          x.querySelector(".acc-h").setAttribute("aria-expanded", String(on));
+        });
+      });
+    });
+  })();
 
   [].forEach.call(document.querySelectorAll(".tile--door"), function(t){
     t.addEventListener("click", function(){ go(t.getAttribute("data-view")); });
@@ -1466,6 +1946,288 @@
   document.addEventListener("mouseleave", function(){ tip.classList.remove("is-on"); tipOn = false; });
 
   sync("board");
+})();
+</script>
+<script>
+/* ═══ Ficha PDF de cada actividad ═══
+   La hoja se dibuja en un canvas tamaño carta y se empaqueta en un PDF de una
+   página escrito a mano (un JPEG a página completa). Sin librerías: así el kit
+   no depende de ningún CDN y la tipografía de marca se conserva tal cual. */
+(function(){
+  var PANELES = [].slice.call(document.querySelectorAll('.act-panel'));
+  if(!PANELES.length) return;
+
+  var AZUL='#7A80A3', VERDE='#8DC899', NARANJA='#E28757', CARBON='#4D4E56', GRIS='#8A8C9A';
+  var W=816, H=1056, S=3;                 // carta vertical a 96 dpi, dibujada a 3x
+  var MARGEN=58, ANCHO=W-MARGEN*2, FRANJA=20;
+  var COLOR_OBJ={'1':AZUL,'2':VERDE,'3':NARANJA};
+
+  // ---- lectura del panel ----
+  function textoLimpio(el){
+    var c = el.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.material-symbols-outlined'), function(i){ i.remove(); });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  function datos(panel){
+    var listas = panel.querySelectorAll('.act-tools .tool-list');
+    var chips = function(l){ return l ? [].map.call(l.querySelectorAll('.tool-chip'), textoLimpio) : []; };
+    return {
+      num: textoLimpio(panel.querySelector('.act-panel-num')),
+      obj: textoLimpio(panel.querySelector('.act-panel-obj')),
+      objN: panel.getAttribute('data-obj'),
+      titulo: textoLimpio(panel.querySelector('.act-panel-title')),
+      proposito: textoLimpio(panel.querySelector('.act-panel-prop')),
+      pasos: [].map.call(panel.querySelectorAll('.steps li p'), textoLimpio),
+      herramientas: chips(listas[0]),
+      materiales: chips(listas[1])
+    };
+  }
+
+  // ---- utilidades de dibujo ----
+  function fuente(ctx, peso, tam){ ctx.font = peso+' '+tam+'px Montserrat, sans-serif'; }
+  function cortar(ctx, texto, ancho){
+    var palabras = texto.split(' '), lineas=[], linea='';
+    palabras.forEach(function(p){
+      var prueba = linea ? linea+' '+p : p;
+      if(ctx.measureText(prueba).width > ancho && linea){ lineas.push(linea); linea=p; }
+      else linea = prueba;
+    });
+    if(linea) lineas.push(linea);
+    return lineas;
+  }
+  function parrafo(ctx, texto, x, y, ancho, alto){
+    cortar(ctx, texto, ancho).forEach(function(l){ ctx.fillText(l, x, y); y += alto; });
+    return y;
+  }
+  function caja(ctx, x, y, an, al, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+an, y, x+an, y+al, r);
+    ctx.arcTo(x+an, y+al, x, y+al, r);
+    ctx.arcTo(x, y+al, x, y, r);
+    ctx.arcTo(x, y, x+an, y, r);
+    ctx.closePath();
+  }
+
+  // ---- la hoja ----
+  function dibujar(d, logo){
+    var cv = document.createElement('canvas');
+    cv.width = W*S; cv.height = H*S;
+    var ctx = cv.getContext('2d');
+    ctx.scale(S,S);
+    ctx.textBaseline='alphabetic';
+
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=AZUL;    ctx.fillRect(0,0,W,FRANJA);
+    ctx.fillStyle=NARANJA; ctx.fillRect(0,H-FRANJA,W,FRANJA);
+
+    if(logo){
+      var an=126, al=an*(logo.naturalHeight/logo.naturalWidth||0.208);
+      ctx.drawImage(logo, W-MARGEN-an, FRANJA+30, an, al);
+    }
+
+    var color = COLOR_OBJ[d.objN] || GRIS;
+    var y = FRANJA+82;
+
+    // encabezado: número, objetivo, título y propósito
+    ctx.fillStyle=color; caja(ctx, MARGEN, y, 40, 40, 9); ctx.fill();
+    fuente(ctx,700,15); ctx.fillStyle='#fff'; ctx.textAlign='center';
+    ctx.fillText(d.num, MARGEN+20, y+25); ctx.textAlign='left';
+
+    var xt = MARGEN+56, at = ANCHO-56;
+    fuente(ctx,700,11.5); ctx.fillStyle = d.objN==='2' ? CARBON : color;
+    ctx.fillText(d.obj, xt, y+13);
+    fuente(ctx,700,25); ctx.fillStyle=CARBON;
+    y = parrafo(ctx, d.titulo, xt, y+42, at, 30) + 4;
+    fuente(ctx,400,12.5); ctx.fillStyle=CARBON;
+    y = parrafo(ctx, d.proposito, xt, y, at, 19) + 14;
+
+    ctx.fillStyle='rgba(122,128,163,0.30)'; ctx.fillRect(MARGEN, y, ANCHO, 1);
+    y += 34;
+
+    // cómo se hace
+    fuente(ctx,700,13); ctx.fillStyle=CARBON;
+    ctx.fillText('Cómo se hace', MARGEN, y); y += 26;
+    d.pasos.forEach(function(p,i){
+      ctx.fillStyle=color; ctx.beginPath();
+      ctx.arc(MARGEN+11, y-4, 11, 0, Math.PI*2); ctx.fill();
+      fuente(ctx,700,11); ctx.fillStyle='#fff'; ctx.textAlign='center';
+      ctx.fillText(String(i+1), MARGEN+11, y); ctx.textAlign='left';
+      fuente(ctx,400,12.5); ctx.fillStyle=CARBON;
+      y = parrafo(ctx, p, MARGEN+34, y, ANCHO-34, 19) + 14;
+    });
+
+    // herramientas y materiales
+    function fila(titulo, items){
+      if(!items.length) return;
+      y += 12;
+      fuente(ctx,700,13); ctx.fillStyle=CARBON;
+      ctx.fillText(titulo, MARGEN, y); y += 22;
+      var x = MARGEN;
+      items.forEach(function(t){
+        fuente(ctx,600,11.5);
+        var an = ctx.measureText(t).width + 24;
+        if(x+an > MARGEN+ANCHO){ x = MARGEN; y += 32; }
+        ctx.fillStyle='#F7F8F9'; caja(ctx, x, y-15, an, 26, 7); ctx.fill();
+        ctx.strokeStyle='rgba(122,128,163,0.30)'; ctx.lineWidth=1; ctx.stroke();
+        ctx.fillStyle=CARBON; ctx.fillText(t, x+12, y+3);
+        x += an+8;
+      });
+      y += 30;
+    }
+    fila('Herramientas', d.herramientas);
+    fila('Materiales', d.materiales);
+
+    // pie
+    fuente(ctx,600,10.5); ctx.fillStyle=GRIS;
+    ctx.fillText('Kit de Diálogo Territorial · Fundación Huella Local', MARGEN, H-FRANJA-22);
+
+    return cv;
+  }
+
+  // ---- empaquetado PDF (una página por hoja, cada una un JPEG) ----
+  function armarPDF(hojas, anchoPt, altoPt){
+    var partes=[], largo=0;
+    function agregar(x){
+      var b = (typeof x === 'string') ? new TextEncoder().encode(x) : x;
+      partes.push(b); largo += b.length; return b;
+    }
+    var pos={};
+    function objeto(n, cuerpo, flujo){
+      pos[n]=largo;
+      agregar(n+' 0 obj\n'+cuerpo+'\n');
+      if(flujo){ agregar('stream\n'); agregar(flujo); agregar('\nendstream\n'); }
+      agregar('endobj\n');
+    }
+    agregar('%PDF-1.4\n');
+    agregar(new Uint8Array([0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+    // 1 catálogo y 2 páginas; después tres objetos por hoja: página, contenido e imagen
+    var contenido = 'q '+anchoPt+' 0 0 '+altoPt+' 0 0 cm /I0 Do Q';
+    var kids = hojas.map(function(_,i){ return (3+i*3)+' 0 R'; }).join(' ');
+    objeto(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    objeto(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+hojas.length+' >>');
+    hojas.forEach(function(jpeg,i){
+      var nPag=3+i*3, nCont=nPag+1, nImg=nPag+2;
+      objeto(nPag,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+anchoPt+' '+altoPt+
+                  '] /Resources << /XObject << /I0 '+nImg+' 0 R >> >> /Contents '+nCont+' 0 R >>');
+      objeto(nCont,'<< /Length '+contenido.length+' >>', contenido);
+      objeto(nImg,'<< /Type /XObject /Subtype /Image /Width '+jpeg.ancho+' /Height '+jpeg.alto+
+                  ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+
+                  jpeg.bytes.length+' >>', jpeg.bytes);
+    });
+    var total = 2 + hojas.length*3;
+    var inicioXref = largo;
+    var xref = 'xref\n0 '+(total+1)+'\n0000000000 65535 f \n';
+    for(var n=1; n<=total; n++){
+      xref += ('0000000000'+pos[n]).slice(-10)+' 00000 n \n';
+    }
+    agregar(xref);
+    agregar('trailer\n<< /Size '+(total+1)+' /Root 1 0 R >>\nstartxref\n'+inicioXref+'\n%%EOF\n');
+
+    var salida = new Uint8Array(largo), i=0;
+    partes.forEach(function(b){ salida.set(b, i); i += b.length; });
+    return salida;
+  }
+
+  function bytesDeDataURL(url){
+    var bin = atob(url.split(',')[1]), b = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i);
+    return b;
+  }
+
+  var logoCargado = null;
+  function cargarLogo(){
+    if(logoCargado) return Promise.resolve(logoCargado);
+    var src = document.querySelector('.tnav-logo img');
+    if(!src) return Promise.resolve(null);
+    return new Promise(function(r){
+      var img = new Image();
+      img.onload = function(){ logoCargado = img; r(img); };
+      img.onerror = function(){ r(null); };
+      img.src = src.src;
+    });
+  }
+
+  function nombreArchivo(d){
+    var t = d.titulo.normalize('NFD').replace(/[̀-ͯ]/g,'')
+             .replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return 'Actividad-'+d.num+'-'+t+'.pdf';
+  }
+
+  function listo(){
+    return Promise.all([cargarLogo(), (document.fonts && document.fonts.ready) || Promise.resolve()])
+      .then(function(res){ return res[0]; });
+  }
+  function hoja(cv, calidad){
+    return {bytes: bytesDeDataURL(cv.toDataURL('image/jpeg', calidad)), ancho:cv.width, alto:cv.height};
+  }
+
+  function generar(panel){
+    var d = datos(panel);
+    return listo().then(function(logo){
+      var cv = dibujar(d, logo);
+      return {pdf: armarPDF([hoja(cv, 0.92)], 612, 792), nombre:nombreArchivo(d), hoja:cv};
+    });
+  }
+
+  /* El compendio dibuja las doce fichas: se arma hoja por hoja cediendo el hilo
+     entre cada una para que el botón alcance a mostrar el avance. La calidad baja
+     un punto porque son doce JPEG dentro de un mismo archivo. */
+  function generarTodas(alAvanzar){
+    return listo().then(function(logo){
+      var hojas = [];
+      return PANELES.reduce(function(cadena, panel, i){
+        return cadena.then(function(){
+          hojas.push(hoja(dibujar(datos(panel), logo), 0.82));
+          if(alAvanzar) alAvanzar(i+1, PANELES.length);
+          return new Promise(function(r){ setTimeout(r, 0); });
+        });
+      }, Promise.resolve()).then(function(){
+        return {pdf: armarPDF(hojas, 612, 792), nombre:'Kit-Dialogo-Territorial-Actividades.pdf'};
+      });
+    });
+  }
+
+  window.__pdfActividad = generar;   // usados también para verificar desde consola
+  window.__pdfTodas = generarTodas;
+
+  function descargar(r){
+    var url = URL.createObjectURL(new Blob([r.pdf], {type:'application/pdf'}));
+    var a = document.createElement('a');
+    a.href = url; a.download = r.nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+
+  PANELES.forEach(function(panel){
+    var btn = panel.querySelector('.act-pdf');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      btn.disabled = true;
+      generar(panel).then(function(r){
+        descargar(r);
+        btn.disabled = false;
+      }).catch(function(){ btn.disabled = false; });
+    });
+  });
+
+  var btnTodas = document.getElementById('pdfTodas');
+  if(btnTodas){
+    var lbl = btnTodas.querySelector('.lbl-todas');
+    var textoBase = lbl.textContent;
+    btnTodas.addEventListener('click', function(){
+      btnTodas.disabled = true;
+      lbl.textContent = 'Armando 0/'+PANELES.length+'…';
+      generarTodas(function(hechas, total){
+        lbl.textContent = 'Armando '+hechas+'/'+total+'…';
+      }).then(function(r){
+        descargar(r);
+      }).catch(function(){}).then(function(){
+        lbl.textContent = textoBase;
+        btnTodas.disabled = false;
+      });
+    });
+  }
 })();
 </script>
 </body>
